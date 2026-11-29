@@ -9,7 +9,7 @@
 conops:
   id: CONOPS-EWTW-ECS-001
   version: '0.1.4'
-  date: 2026-11-14
+  date: 2026-11-24
   title: How the environmental control system of the eWTW is operated, by phase and by failure case
   knot: KNOT-EWTW-SRC-001
   serves: KNU-EWTW-SRC-001-01
