@@ -1,4 +1,6 @@
 # Generated 2026-11-14 - Claude Fable 5.2 - candidates after ruling R2 of KNOT-EWTW-NRG-001
+# Amended 2026-11-29 - Claude Opus 5.5 - the first candidate restated in review: two fifths of
+# the essential load is the share of the flight-control service, L09 and L10 together, not of L10
 # RBS candidates of the core-systems group, eWTW-PBS-020 - one file per product node
 # (CM-002, clarification C2.1): the candidate below affects three chapters of that group
 # and no node outside it, so it belongs to the set of the group and not to the aircraft.
@@ -16,9 +18,9 @@ group_risk_candidates:
 
 candidates:
   - id: null
-    item: "the power to move the flight controls is over two fifths of the nominal essential load and its least certain figure"
+    item: "the flight-control service, loads L09 and L10 together, is over two fifths of the nominal essential load, and L10, the power to move the minimum set of surfaces, is its least certain figure"
     affects: [eWTW-PBS-024-000, eWTW-PBS-027-000, eWTW-PBS-029-000]
-    evidence_note: "ELA-EWTW-ESS-001 0.1.0, what the budget shows, item 2: load L10, filed under S-ATLAS 029, is the power to move the minimum set of surfaces; whether the surfaces keep hydraulic power is open"
+    evidence_note: "ELA-EWTW-ESS-001 0.1.0, what the budget shows, item 2, and the table of continuous load by service: the service flight-controls, loads L09 and L10, is 43 % of the nominal load of 4190 W; L10 alone, 1500 W, is 35.8 %. L10, filed under S-ATLAS 029, is the power to move the minimum set of surfaces, and L09, under 027, the flight control computers and actuator electronics. Whether the surfaces keep hydraulic power is open"
     evidence:
       file: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/ELA-EWTW-ESS-001/README.md
     raised: null
