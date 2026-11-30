@@ -170,7 +170,7 @@ knot:
   - id: M11
     class: mandatory
     text: 'For the loss of the normally supplied ice protection, the loss of normal electrical generation included: each surface affected, the protection and the thrust that remain, the annunciation, the procedure and the ice assumed are identified, and continued safe flight and landing is shown, with the exit trajectory where an exit is credited. On a part whose protection has failed the ice is that of an unprotected part, or one half of it where the failure is announced and the procedure asks to leave icing as soon as possible, unless the agency agrees another amount'
-    source: 'EASA AMC 25.21(g), Appendix 1, A1.3, read in part on 2026-11-27, and CS 25.1309 (research record of 2026-11-27, statement 55). The half is a factor on ice and is no time, no power and no endurance; the text is one means of compliance. The first sentence is worded by the reviewer and by a second reader and is no quotation of a rule. It bears on assumption A6 of ELA-EWTW-ESS-001'
+    source: 'EASA AMC 25.21(g), Appendix 1, A1.3, read in part on 2026-11-27, and CS 25.1309 (research record of 2026-11-27, statement 55). The half is a factor on ice and is no time, no power and no endurance; the text is one means of compliance. The first sentence is worded by the reviewer and by a second reader and is no quotation of a rule. It bears on assumption A6 of ELA-EWTW-ESS-001. A derived criterion, so identified by the authority on 2026-11-30: it applies CS 25.1309 and that means of compliance to the loss of the normally supplied protection, and no rule states it in these words'
     weight: null
     threshold: null
     state: PROPOSED
