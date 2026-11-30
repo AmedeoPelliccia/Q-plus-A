@@ -265,7 +265,7 @@ knot:
     - action: create
       taxonomy: '029'
       element: 'actuation power installation for doors: electromechanical actuators, their controllers and feeders'
-      key: actuation-power-installation
+      key: actuation-power-doors
   criteria:
   - id: J1
     class: mandatory
