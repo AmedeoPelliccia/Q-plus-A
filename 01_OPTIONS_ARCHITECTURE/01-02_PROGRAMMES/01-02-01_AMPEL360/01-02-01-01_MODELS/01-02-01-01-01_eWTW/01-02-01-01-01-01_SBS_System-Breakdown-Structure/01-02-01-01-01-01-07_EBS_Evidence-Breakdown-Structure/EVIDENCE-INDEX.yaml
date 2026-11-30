@@ -582,6 +582,64 @@ rows:
     citedBy:
       - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ECS-001.yaml
 
+  - class: analysis-or-test-record
+    subject: KNOT-EWTW-ACT-001
+    path: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/KNOT-EWTW-ACT-001_actuation-and-utility-power_2026-11-28.md
+    status: on-disk
+    note: >
+      Research record: actuation and utility power, as accepted on review from four reports
+      of 2026-11-28, an assessment of them and a cross-check of one of them with its
+      addendum by the producer of another, with four rulings of the author of the same day.
+      Thirty-seven statements, thirty of them read by two readers; twenty-one more as
+      reported; eleven report that a search found nothing. It holds a table by function and
+      aircraft, twelve mandatory criteria and one traded, all proposed, and no margin. It
+      gives no load for the eWTW: L10 and E04 keep their values, and the technology of each
+      function stays open. The reviewer is the producer of one report and of the assessment,
+      and the second reader is the producer of report D and of the cross-check, one lineage.
+    citedBy:
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ACT-001.yaml
+
+  - class: analysis-or-test-record
+    subject: KNOT-EWTW-ACT-001
+    path: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/PHS-EWTW-ACT-001/README.md
+    status: on-disk
+    note: >
+      Actuation power by function and phase 0.1.0: a candidate calculation of class D, the
+      script and the CSV of report D of 2026-11-28 kept byte for byte, with their hashes,
+      assumptions and limits. 18 windows by three options by 16 functions or accounting rows,
+      864 rows. Its values describe the power of motion under the assumptions it declares.
+      Admitted by the author on 2026-11-28 for sensitivities, not for sizing; L10 and E04 keep
+      their values. Not a figure of record; it states no conformity.
+    citedBy:
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ACT-001.yaml
+
+  - class: analysis-or-test-record
+    subject: KNOT-EWTW-ACT-001
+    path: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/XCK-EWTW-ACT-001/README.md
+    status: on-disk
+    note: >
+      Cross-check of report A 0.1.0 and its addendum, of 2026-11-28, by the producer of report
+      D, kept byte for byte with its script and their hashes. Admitted by the author beside
+      the worksheet of report D, as one lineage of research. It reads report A against its
+      sources; the research record carries what the review accepted from it. Not a research
+      record and not a figure of record. XCK names a cross-check: one report read against its
+      sources by another producer. This one checks report A 0.1.0, not 0.2.1, and shares
+      its lineage with the worksheet of report D (decision of the authority, 2026-11-30).
+    citedBy:
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ACT-001.yaml
+
+  - class: analysis-or-test-record
+    subject: KNOT-EWTW-ACT-001
+    path: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/RIN-EWTW-ACT-001/README.md
+    status: on-disk
+    note: >
+      Inputs of the research record of 2026-11-28, deposited byte for byte on 2026-11-30 by
+      decision of the authority: report A 0.2.1, from which the record is generated, the
+      assessment 0.3.1, the generator and its source, and two scripts of checks. Not a
+      research record and not a figure of record.
+    citedBy:
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/KNOT-EWTW-ACT-001_actuation-and-utility-power_2026-11-28.md
+
   - class: migration-or-completion-record
     subject: F24
     path: 01-02-01-01-01-01-11_TPuBS_Technical-Publications-Breakdown-Structure/TPuBS-EWTW-021_withdrawal_2026-11-18.md
