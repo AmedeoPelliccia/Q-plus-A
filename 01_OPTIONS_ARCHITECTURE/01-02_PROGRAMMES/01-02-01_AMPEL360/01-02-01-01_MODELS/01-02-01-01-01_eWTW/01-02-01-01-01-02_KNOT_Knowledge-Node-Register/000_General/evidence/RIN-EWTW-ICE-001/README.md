@@ -1,6 +1,6 @@
 # RIN-EWTW-ICE-001 — inputs of the research on `KNOT-EWTW-ICE-001`
 
-**Deposited:** 2026-11-30 · **Prefix:** `RIN`, research inputs: what a research record was built from, kept byte for byte. The prefix is proposed and waits for the authority
+**Deposited:** 2026-11-30 · **Prefix:** `RIN`, research inputs: what a research record was built from, kept byte for byte. Defined in [CM-004 §2](../../../AMPEL360-KNOT-CM-004_Knowledge-Nodes-and-Units.md)
 
 Inputs of the research record of 2026-11-27, deposited as received where the ruling on documents with a notice admits them. Report C, and the audit of the arbitration with its cover note, its script of replay and the table of loads by phase that report B produced and the audit replays. Not deposited: report A and the two issues of the assessment, which carry data of the four documents of EASA now excluded; report B, which cites a special condition whose notice is to be verified. None is a research record or a figure of record; the record says what the review accepted from them. Producers other than Claude were not named to the reviewer.
 

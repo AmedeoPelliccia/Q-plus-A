@@ -7,7 +7,7 @@ knot:
   raised_at: null
   question: 'Which technology powers each actuated function of the eWTW — central hydraulic systems with electric pumps, local electro-hydraulic units, or electromechanical actuators?'
   context: >-
-    The model lists actuation and utility power as an open decision. It says that the electric environmental control system does not decide the fate of hydraulics, and that the technology is allocated function by function. No record holds the decision. The propulsors of the eWTW are electric and its gas turbines drive generators; whether a turbogenerator also drives a hydraulic pump is part of the choice. The essential-loads analysis finds that the flight controls decide its total: their service, loads L09 and L10 together, is over two fifths of the nominal load, and L10, the power to move the minimum set of surfaces, is its least certain figure, an assumption that stands for that power whatever the technology. The choice of this KNOT sets that figure, the peaks the network has to give, and what stays powered after the loss of the normal sources. Each option assigns one technology to one function; a ruling selects one option for every function and may combine technologies. The research has to say what aircraft in service do function by function, what each technology weighs and draws, and what a jam and the loss of a power source ask of each.
+    The model lists actuation and utility power as an open decision. It says that the electric environmental control system does not decide the fate of hydraulics, and that the technology is allocated function by function. No record holds the decision. The propulsors of the eWTW are electric and its gas turbines drive generators; whether a turbogenerator also drives a hydraulic pump is part of the choice. The essential-loads analysis finds that the flight controls decide its total: their service, loads L09 and L10 together, is over two fifths of the nominal load, and L10, the power to move the minimum set of surfaces, is its least certain figure, an assumption that stands for that power whatever the technology. The choice of this KNOT sets that figure, the peaks the network has to give, and what stays powered after the loss of the normal sources. Each option assigns one technology to one function; a ruling selects one option for every function and may combine technologies. The research has to say what aircraft in service do function by function, what each technology weighs and draws, and what a jam and the loss of a power source ask of each. The research record, its worksheet and its assessment name three families: A, central hydraulic systems, is every option ending in -H; B, local electro-hydraulic units, every option ending in -L; C, electromechanical actuators, every option ending in -E (review of 2026-11-30).
   effectivity:
   - model: eWTW
     variants: []
@@ -269,84 +269,84 @@ knot:
   criteria:
   - id: J1
     class: mandatory
-    text: 'Continued safe flight and landing after a jam of a control surface or a pilot control at any position normally met, from take-off to landing, with further failures of a combined probability of 1/1000 or less, conditional on the jam; a jam just before landing shown extremely improbable only by the exception of the guidance. Applies to options A, B and C'
+    text: 'Continued safe flight and landing after a jam of a control surface or a pilot control at any position normally met, from take-off to landing, with further failures of a combined probability of 1/1000 or less, conditional on the jam; a jam just before landing shown extremely improbable only by the exception of the guidance. Applies to every option'
     source: 'EASA CS 25.671(c)(3) and AMC 25.671 §7.c (research record of 2026-11-28, statement 18). The exception of the FAA for jams just before touchdown, Amendment 25-152, differs: EASA is the basis of design, and the difference of the FAA is recorded for a validation (decision of the authority, 2026-11-30)'
     weight: null
     threshold: null
     state: PROPOSED
   - id: J2
     class: mandatory
-    text: 'Continued safe flight and landing after the other failures of CS 25.671(c), and control with all engines failed. Applies to options A, B and C'
+    text: 'Continued safe flight and landing after the other failures of CS 25.671(c), and control with all engines failed. Applies to every option'
     source: 'EASA CS 25.671(c) and (d) (research record of 2026-11-28, statements 18 and 33); paragraph (d) as the cross-check reads it'
     weight: null
     threshold: null
     state: PROPOSED
   - id: J3
     class: mandatory
-    text: 'Warning, counteraction and the single-failure cases of stability augmentation and power-operated systems. Applies to options A, B and C'
+    text: 'Warning, counteraction and the single-failure cases of stability augmentation and power-operated systems. Applies to every option'
     source: EASA CS 25.672 (research record of 2026-11-28, statement 33)
     weight: null
     threshold: null
     state: PROPOSED
   - id: J4
     class: mandatory
-    text: 'Trim and high lift: the cases of CS 25.677, 25.697, 25.699 and 25.701, a jammed side and asymmetry included. Applies to options A, B and C'
+    text: 'Trim and high lift: the cases of CS 25.677, 25.697, 25.699 and 25.701, a jammed side and asymmetry included. Applies to every option'
     source: 'EASA CS 25.677, 25.697, 25.699 and 25.701 (research record of 2026-11-28, statement 33); CS 25.699 as reported'
     weight: null
     threshold: null
     state: PROPOSED
   - id: J5
     class: mandatory
-    text: 'Extension of the gear after any reasonably probable failure of the normal system or the loss of any single source of hydraulic, electric or equivalent energy; positive locking; indication of position and aural warning. Applies to options A, B and C'
+    text: 'Extension of the gear after any reasonably probable failure of the normal system or the loss of any single source of hydraulic, electric or equivalent energy; positive locking; indication of position and aural warning. Applies to every option'
     source: EASA CS 25.729(c) and (e) (research record of 2026-11-28, statement 32)
     weight: null
     threshold: null
     state: PROPOSED
   - id: J6
     class: mandatory
-    text: 'Braking after the failure of a connecting element or the loss of one source of brake energy: a braked roll stopping distance of not more than twice that obtained in determining the landing distance; a parking brake; anti-skid where installed; the kinetic energy of CS 25.735(f); an indication of worn brakes; where stored energy is credited, its usable amount indicated, at least six full applications with anti-skid not operating and a complete stop with anti-skid operating. Applies to options A, B and C'
+    text: 'Braking after the failure of a connecting element or the loss of one source of brake energy: a braked roll stopping distance of not more than twice that obtained in determining the landing distance; a parking brake; anti-skid where installed; the kinetic energy of CS 25.735(f); an indication of worn brakes; where stored energy is credited, its usable amount indicated, at least six full applications with anti-skid not operating and a complete stop with anti-skid operating. Applies to every option'
     source: EASA CS 25.735(b), (f) and (h) and AMC 25.735 (research record of 2026-11-28, statement 32)
     weight: null
     threshold: null
     state: PROPOSED
   - id: J7
     class: mandatory
-    text: 'Steering: no single failure gives a hazardous position of the nose wheel. Applies to options A, B and C'
+    text: 'Steering: no single failure gives a hazardous position of the nose wheel. Applies to every option'
     source: EASA CS 25.745(c) (research record of 2026-11-28, statement 32)
     weight: null
     threshold: null
     state: PROPOSED
   - id: J8
     class: mandatory
-    text: 'Where a hydraulic fluid is carried, local units included: the rule on hydraulic systems, with fire protection where the fluid is flammable. Applies to options A and B'
+    text: 'Where a hydraulic fluid is carried, local units included: the rule on hydraulic systems, with fire protection where the fluid is flammable. Applies to the options that carry a fluid, those ending in -H and -L'
     source: 'EASA CS 25.1435 (research record of 2026-11-28, statement 35); paragraph (b)(4) as the cross-check reads it'
     weight: null
     threshold: null
     state: PROPOSED
   - id: J9
     class: mandatory
-    text: 'Flight controls signalled electrically. Applies to options A, B and C'
+    text: 'Flight controls signalled electrically. Applies to every option'
     source: 'Assumption A3 of ELA-EWTW-ESS-001 and model README section 3 row 7, a doctrine of the programme (P2) (research record of 2026-11-28, criteria)'
     weight: null
     threshold: null
     state: PROPOSED
   - id: J10
     class: mandatory
-    text: 'The technology allocated function by function; no option ruled for every function by default. Applies to options A, B and C'
+    text: 'The technology allocated function by function; no option ruled for every function by default. Applies to every option'
     source: 'Model README section 3 row 8 and the question of this KNOT, a doctrine of the programme (P2) (research record of 2026-11-28, criteria)'
     weight: null
     threshold: null
     state: PROPOSED
   - id: J11
     class: mandatory
-    text: 'No credit for differential engine thrust to manoeuvre after a failure or jam of the flight controls; it may hold lateral and directional trim after the recovery. Applies to options A, B and C'
+    text: 'No credit for differential engine thrust to manoeuvre after a failure or jam of the flight controls; it may hold lateral and directional trim after the recovery. Applies to every option'
     source: EASA AMC 25.671 §7.e.(1)(i) (research record of 2026-11-28, statement 33)
     weight: null
     threshold: null
     state: PROPOSED
   - id: J12
     class: mandatory
-    text: 'Unless the loss of normal generation is shown extremely improbable, an independent alternate supply for the services needed without action of the crew, for continued controlled flight, and for descent, approach and landing; failures that take both supplies extremely improbable. Applies to options A, B and C'
+    text: 'Unless the loss of normal generation is shown extremely improbable, an independent alternate supply for the services needed without action of the crew, for continued controlled flight, and for descent, approach and landing; failures that take both supplies extremely improbable. Applies to every option'
     source: EASA CS 25.1351(d) and AMC 25.1351(d) (research record of 2026-11-28, statement 34)
     weight: null
     threshold: null
@@ -391,7 +391,7 @@ knot:
     knu_class: ANALYSIS_PACKAGE
     description: >-
       What aircraft in service use for each actuated function, what each technology weighs and draws, and how each treats a jam and the loss of a power source.
-      The doors are actuatedfunctions too: the passenger, service and cargo doors under `052`, the doors of the landing gear under `032`. Chapter `068` enters only through the coupling with the generation, while a pump driven by a turbogenerator stays a conditional interface (decision of the authority, 2026-11-30).
+      The doors are actuated functions too: the passenger, service and cargo doors under `052`, the doors of the landing gear under `032`. Chapter `068` enters only through the coupling with the generation, while a pump driven by a turbogenerator stays a conditional interface (decision of the authority, 2026-11-30).
     research_brief:
       questions:
       - 'For transport aircraft certified since 2005 and for regional aircraft of 70 to 130 seats: what powers each function — primary flight controls, spoilers, high lift, trim, landing-gear extension and retraction, braking, steering, doors — and from how many independent sources?'

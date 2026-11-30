@@ -20,6 +20,10 @@ model_context:
   - Answer the questions of the KNU, in order, for this aircraft class — not for electric aviation in general.
   - 'Prefer primary sources: regulators, standards bodies, peer-reviewed papers, test reports, manufacturer data
     sheets. Give title, author or body, date and link for every source.'
+  - Keep external source URLs in research reports, cross-checks, deposited inputs or their source indexes.
+    In KNOT research records and analysis inputs, cite the author or issuing body, title, edition or date,
+    and page, section or table where available. Use a relative repository reference to locate the source
+    index. For an undated web page, record the section and the date consulted when known.
   - Attach a source and a date to every figure, in SI units. Say whether it is demonstrated (in test or in service)
     or projected, and by whom.
   - State the maturity of each technology with the evidence for it; do not assign a readiness level the source does

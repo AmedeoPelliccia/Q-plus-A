@@ -213,5 +213,5 @@ The rest is work of the programme and decisions of the authority:
 - which engine stands for *today* on the line of the budget, and at which boundary: shaft, AC terminals or DC bus;
 - how the size of the unit enters the line for 2037 and the criteria of this KNOT (`KNU-EWTW-GEN-001-03`);
 - the basis of the mass ratio of the propulsion system;
-- whether the footer that the data sheets of the Agency carry in their current layout, *Proprietary document. Copies are not controlled*, puts them under the rule of the brief on documents marked as proprietary. The second reader excluded one data sheet on that ground and read two others. The sheet of statement 1 is in the earlier layout, and the extract read shows no such line;
+- whether the footer that the data sheets of the Agency carry in their current layout, *Proprietary document. Copies are not controlled*, puts them under the rule of the brief on documents marked as proprietary. The second reader excluded one data sheet on that ground and read two others. The sheet of statement 1 is in the earlier layout, and the extract read shows no such line; *Note of 2026-11-30: closed. A data sheet whose edition carries that footer is excluded; the sheet of statement 1, in the earlier layout, stands*
 - the classes: this record proposes them and ratifies none.

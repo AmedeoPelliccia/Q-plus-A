@@ -1,6 +1,6 @@
 # RIN-EWTW-ACT-001 — inputs of the research on `KNOT-EWTW-ACT-001`
 
-**Deposited:** 2026-11-30 · **Prefix:** `RIN`, research inputs: what a research record was built from, kept byte for byte. The prefix is proposed and waits for the authority
+**Deposited:** 2026-11-30 · **Prefix:** `RIN`, research inputs: what a research record was built from, kept byte for byte. Defined in [CM-004 §2](../../../AMPEL360-KNOT-CM-004_Knowledge-Nodes-and-Units.md)
 
 Inputs of the research record of 2026-11-28, deposited by decision of the authority: report A 0.2.1, from which the record is generated, the assessment of the four reports 0.3.1, the generator of the record and its source, and the two scripts that check the assessment and print the derived figures of report A. The scripts name the folders of the working session where the other inputs were read; reports B, C and D and the texts of X are not here, X and the worksheet of D being in `XCK-EWTW-ACT-001` and `PHS-EWTW-ACT-001`. Report A sets aside, in its section 8, three presentations marked confidential or proprietary, and uses none. None of these files is a research record or a figure of record.
 

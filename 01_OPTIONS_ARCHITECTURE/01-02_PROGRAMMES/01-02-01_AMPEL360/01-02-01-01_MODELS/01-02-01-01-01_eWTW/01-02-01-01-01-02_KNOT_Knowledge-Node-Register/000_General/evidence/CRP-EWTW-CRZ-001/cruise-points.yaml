@@ -9,7 +9,7 @@
 analysis:
   id: CRP-EWTW-CRZ-001
   version: '0.3.0'
-  date: 2026-11-15
+  date: 2026-11-16
   knot: KNOT-EWTW-CRZ-001
   serves: KNU-EWTW-CRZ-001-02
   missions: MSN-EWTW-NRG-001
@@ -56,7 +56,7 @@ analysis:
   - key: P4
     name: Jet of the class
     option: B
-    speed: {value: 0.78, unit: mach, basis: source, ref: 'Embraer, airport planning manual of the Embraer 190, section 3.2: the Mach of the payload and range charts. Research record of the cruise point, 2026-11-15, statement 3'}
+    speed: {value: 0.78, unit: mach, basis: source, ref: 'Embraer, airport planning manual of the Embraer 190, section 3.2: the Mach of the payload and range charts. Research record of the cruise point, 2026-11-15, statement 3 Notice to be verified under the ruling of 2026-11-30 on documents with a notice: the revision read is not named, and revision 24 of this manual carries the notice.'}
     altitude_ft: {value: 35000, basis: assumption, note: 'The altitude at which the propulsor study of the record designs. The ceiling of the type, 41,000 ft, is as reported'}
     propulsor_efficiency: {value: 0.76, basis: source, ref: 'DLR, Atanasov, 2022: fan efficiency of about 0.76 for the turbofan at Mach 0.78. Research record of the propulsion chain, statement 8'}
 

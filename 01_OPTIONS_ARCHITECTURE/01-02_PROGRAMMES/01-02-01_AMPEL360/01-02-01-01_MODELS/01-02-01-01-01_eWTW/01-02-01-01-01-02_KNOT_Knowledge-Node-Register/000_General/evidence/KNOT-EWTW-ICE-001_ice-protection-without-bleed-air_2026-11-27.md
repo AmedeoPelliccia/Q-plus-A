@@ -273,3 +273,9 @@ The authority decides:
 - whether the concept of operations of the environmental control takes a hold, so that its open input `ice-protection` and the coupling of the KNOT name the same phases;
 - whether the KNOT takes a fifth option for the technology of statement 12, which is outside the four. The brief does not ask it and this record does not propose it;
 - the observations on the taxonomy at the end of *What follows*.
+
+## Energy comparison, 2026-11-30
+
+For energy accounting use the cases in [CONOPS 0.1.6](CONOPS-EWTW-ECS-001/README.md). As a sensitivity, suppose ice protection is active throughout the 30-minute final reserve. The deposited [phase-load worksheet](RIN-EWTW-ICE-001/eWTW-ICE-001_phase-loads_2026-11-27.csv) assigns 27.73426 kW average to A-cyc-1 and 15.52364 kW to B in holding. Multiplication by 0.5 h gives 13.86713 and 7.76182 kWh. This Class D difference of 6.10531 kWh describes one exposure and one pair of variants.
+
+Compare fuel loaded for the same scoring mission and reserve using paired scenarios, including generation efficiency, installed mass, drag and bleed offtake where applicable. Propagate shared input uncertainties together. An interval for the fuel difference that crosses or touches zero leaves the ordering unresolved. Declare practical equivalence only when the entire interval lies inside an approved equivalence margin. The public figures do not bound all these contributions on the eWTW. Keep the numeric margin and `north_star` designation open until the comparison can be evaluated. The resonant piezoelectric study stays in the research record. The four architecture options remain open.
