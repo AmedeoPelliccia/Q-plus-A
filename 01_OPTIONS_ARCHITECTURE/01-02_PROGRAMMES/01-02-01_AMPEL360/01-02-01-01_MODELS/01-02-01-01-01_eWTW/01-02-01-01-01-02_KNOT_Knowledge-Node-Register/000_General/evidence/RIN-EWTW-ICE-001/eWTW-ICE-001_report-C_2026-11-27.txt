@@ -1,0 +1,72 @@
+### Executive Summary for KNOT-EWTW-ICE-001
+
+For an **eWTW** reference (~40 m span, 360 kt at 31,000 ft cruise, 1,100 km mission, propellers ahead of the wing, bleedless ECS driven by turbogenerators), **Option A (electrothermal de-icing/anti-icing)** and **Option C (heated parting strip with electromechanical expulsion)** fit high-speed regimes (up to 360 kt) without engine bleed air. **Option D (pneumatic boots)** is ill-suited to 360 kt cruise due to compressibility, erosion, and aerodynamic penalty on thin/high-speed sections, while **Option B (pure electromechanical expulsion)** faces shedding limits at very thin ice or high dynamic pressure and requires a parting strategy to prevent runback ice.
+
+---
+
+### KNU-EWTW-ICE-001-01: Technologies, Precedents, Power, Mass, and Rules
+
+#### 1. Bleedless Wing/Tail Transport Precedents and Electrothermal Power (Option A)
+
+* **Boeing 787 (in-service precedent):** Uses electrothermal wing leading-edge de-icing with no engine bleed air for wing ice protection. Published studies report total wing electrothermal power of **45–75 kW** (analytical check ~75.8 kW) over a protected wing area of **~13.5 m²** (**published** range and **estimated** sizing check).
+* **Specific power densities (anti-icing vs. de-icing):**
+* *Continuous anti-icing* requires high heat flux to offset convective and evaporative heat loss at speed; conceptual/CFD studies report electrothermal wing anti-icing power of **~42–43 kW** on narrow-body reference cases (~13–50% lower energy than bleed air in studied climb/descent cases) (**estimated** from simulation).
+* *Cyclic de-icing* melts only a thin interfacial bond layer (~0.5 mm ice, ~0.45 kg/m²) in sequential zones with airflow shedding, cutting average power demand sharply; conceptual sizing literature cites cyclic heater densities around **34 kW/m² at ~5% duty cycle** (or pulse/low-thermal-mass concepts well below continuous anti-icing) (**published** analytical/literature figures).
+* *Per-metre leading-edge estimate for eWTW:* Assuming a protected spanwise share of ~65–75% of a 40 m wing (~26–30 m active wing leading edge) plus tail (~8–10 m), and a protected chord band of ~0.35–0.50 m (~12–18 m² total protected area), **estimated** electrical load is **~1.5–3.0 kW/m** of protected leading edge in cyclic de-icing mode (**~45–90 kW** total) and **~4–8+ kW/m** in continuous anti-icing mode on high-exposure zones (**estimated** from B787/CFD benchmarks).
+
+
+
+#### 2. Electromechanical Expulsion and Combined Systems (Options B & C)
+
+* **Systems & certification:** Electromechanical expulsion systems—such as EMEDS and EIDI—and hybrid/combined systems such as TMEDS have FAA Part 23/25 and military certifications/evaluations (**published** technical records).
+* **Power and mass:** Expulsion draws **a small fraction** of continuous electrothermal power (high-voltage capacitor discharge or low-duty actuator pulses over hundreds of thousands of cycles) (**published** evaluation data). Combined systems (Option C) concentrate continuous/cyclic heat on the stagnation parting strip (~5–10% of chord) while expelling ice aft, cutting total electrical power relative to full-chord electrothermal anti-icing while avoiding un-shed runback ridges (**estimated** / **published** system architecture).
+* **Speed & size envelope:** Applied to general aviation, regional/transport surfaces, and rotor/nacelle components; high-speed (360 kt) certification on a ~40 m wing with HLFC requires structural fatigue/acoustic qualification of actuator pulses and strict roughness control (**estimated** engineering assessment).
+
+#### 3. Pneumatic Boots (Option D)
+
+* **Speed and geometry limits:** Conventional inflatable rubber/urethane boots operate best on low-to-moderate speed turboprops and GA At **360 kt** (Mach ~0.55–0.60 at altitude), compressibility, rain/droplet erosion, and aerodynamic step/inflation drag penalize performance, and very thin leading edges or small radii complicate tube geometry and effective deflection (**published** aerodynamic/icing handbooks and AC 23.1419 guidance).
+* **Air supply, drag, and maintenance:** Boots typically inflate to **~15–20+ psig** on sequenced 60 s ("fast") or 180 s ("slow") cycles using engine bleed air or an EJS (**published** flight manuals / system descriptions). On a bleedless ECS aircraft, Option D requires either a dedicated electric compressor/accumulator or bleed from the turbogenerators (coupling to `KNOT-EWTW-GEN-001`), while incurring boot-profile drag, erosion wear, edge-sealer maintenance, and potential runback ice aft of the boot (**published** maintenance/icing data).
+
+#### 4. Propellers, Spinners, and Turbogenerator Inlets
+
+* **Propellers & spinners:** In-service turboprops (e.g., ATR 72, Dash 8 Q400) use cyclic electrothermal blade leading-edge heaters (typically **115 V AC**, temperature-scheduled ~60–90 s cycles above minimum RPM) to shed ice centrifugally (**published** aircraft system manuals). Spinners on turboprops have historically varied between unheated profiles and heated/slotted designs depending on ice-shedding trajectory and FOD limits (**published** propulsion icing studies).
+* **Engine/turbogenerator inlets:** Inlets require reliable ice prevention/removal—commonly thermal anti-icing or cyclic heating on the intake lip/diverter—because ice ingestion into turbogenerator compressors risks surge or blade damage (**published** certification and propulsion studies). Note that propellers ahead of the wing modify droplet trajectories and local water catch on the inboard/mid wing (**estimated** aerodynamic coupling).
+
+#### 5. Certification Rules (CS 25.1419, CS 25.1420, Appendices C & O) and Unconventional Wings
+
+* **CS 25.1419 & Appendix C:** Requires showing safe operation across continuous and intermittent maximum icing envelopes, accounting for operational configurations, detection delay, and failure modes (**published** CS-25 rule text).
+* **CS 25.1420 & Appendix O:** Addresses SLD; requires either certification for specified Appendix O envelopes or operating limitations/procedures to exit SLD conditions (**published** CS-25 Amendment 16 / 14 CFR 25.1420 & Appendix O).
+* **Unprotected surfaces:** Surfaces may remain unprotected only when shown safe (e.g., negligible accretion, benign handling/performance effect, or no critical ice-shedding hazard to downstream surfaces/engines) (**published** CS-25 compliance structure).
+* **Strut/brace and folding wingtips:** Published icing literature addresses high-aspect-ratio and advanced transport wings, but **strut/brace junctions and folding-tip hinges** on a ~40 m span wing require dedicated impingement and hinge-jamming/aerodynamic-penalty analysis (**estimated** gap; no single standard precedent covers a 360 kt brace + folding tip + propeller slipstream configuration).
+
+---
+
+### KNU-EWTW-ICE-001-02: Protected Surfaces and Power by Phase (1,100 km Mission)
+
+#### Protected Extent (Working Reference)
+
+* **Wing (~40 m span):** Typically **~65–75% span** protected (root/nacelle-slipstream zone through outboard mid-span; outer tip often evaluated for hinge/aileron/folding-tip sensitivity), over **~10–25% chord** on upper/lower leading edge (**estimated** from transport/turboprop sizing practice). Strut/brace leading edges and folding-tip hinge gaps are **open** in `KNOT-EWTW-WNG-001` and must be bounded.
+* **Tail (horizontal/vertical stabilizers):** Typically **~70–85% span** and **~10–20% chord** (**estimated** from transport practice).
+* **Propellers, spinners, and turbogenerator inlets:** Blade leading-edge cuff/span (~30–60% radius), spinner/cone per FOD trajectory, and 100% of intake lip/diverter perimeter (**published** / **estimated**).
+
+#### Estimated Power Draw by Mission Phase (1,100 km Mission)
+
+In a short-to-medium regional mission (~1,100 km, ~1.8–2.2 h total block time depending on profile), icing exposure concentrates in **climb** and **descent / holding** (where temperatures and cloud liquid water content align with Appendices C/O), overlapping with ECS pack/conditioning loads (`KNOT-EWTW-SRC-001`). Cruise at 31,000 ft is typically cold/dry or outside peak Appendix C/O LWC, though contingency/holding may occur.
+
+| Mission Phase (1,100 km ref.) | Typical Icing Duration (est.) | Option A: Electrothermal (est.) | Option B: Electromechanical Expulsion (est.) | Option C: Heated Parting + Expulsion (est.) | Option D: Pneumatic Boots (est.) |
+| --- | --- | --- | --- | --- | --- |
+| **Take-off / Initial Climb** (incl. 400 ft rule) | ~3–5 min | High (anti-ice/de-ice on inlets, props, wing/tail) | Low-Med (inlet/prop heat + wing/tail pulses) | Med (parting strip heat + wing/tail pulses) | Low-Med (inlet/prop heat + boot cycles) |
+| **Climb (to 31,000 ft)** | ~10–20 min (active icing sub-window) | **~45–90 kW** airframe + **~15–40 kW** props/inlets | **~8–20 kW** avg airframe + **~15–40 kW** props/inlets | **~20–45 kW** avg airframe + **~15–40 kW** props/inlets | **~15–40 kW** equiv (compressor/bleed) + props/inlets |
+| **Cruise (360 kt, 31,000 ft)** | 0 min nominal (contingency only) | ~0 kW nominal (or cyclic check) | ~0 kW nominal | ~0 kW nominal | ~0 kW nominal (high-speed limit risk) |
+| **Descent & Holding** | ~10–25 min (incl. holding allowance) | **~40–80 kW** airframe + **~15–35 kW** props/inlets | **~8–18 kW** avg airframe + **~15–35 kW** props/inlets | **~18–40 kW** avg airframe + **~15–35 kW** props/inlets | **~15–35 kW** equiv (if slowed below limit) + props/inlets |
+| **Landing / Approach** | ~2–5 min | Low-Med (inlet/prop/tail readiness) | Low (inlet/prop heat + final cycle) | Low-Med (parting strip + inlet/prop heat) | Low (inlet/prop heat + final boot cycle) |
+
+*(All figures above are **estimated** engineering benchmarks for `KNU-EWTW-ICE-001-02` and must be refined once `KNOT-EWTW-WNG-001`, `KNOT-EWTW-PRP-001`, and `KNOT-EWTW-SRC-001` phase durations are locked.)*
+
+---
+
+### Key Decision Criteria & Essential-Load Coupling (`KNOT-EWTW-ICE-001-03` & `ESS-001`)
+
+* **Non-negotiable certification criteria:** Compliance with CS 25.1419 / CS 25.1420 (Appendices C and O), safe handling and performance with critical ice accretions, no hazardous ice shedding into propellers/turbogenerators, and controlled runback ice.
+* **Trade-off criteria (order to be set with mission fuel in `KNU-EWTW-ICE-001-03`):** Total mission energy/fuel burn (electrical generation + propulsive drag/mass penalty), system dry mass, cruise/icing drag (including surface roughness and erosion), and maintenance/reliability.
+* **Essential-loads coupling (`KNOT-EWTW-ESS-001`):** If analysis cannot prove rapid exit from icing conditions after normal-source loss, turbogenerator inlet and minimum flight-critical surface protection must be re-evaluated for essential-bus supply.
