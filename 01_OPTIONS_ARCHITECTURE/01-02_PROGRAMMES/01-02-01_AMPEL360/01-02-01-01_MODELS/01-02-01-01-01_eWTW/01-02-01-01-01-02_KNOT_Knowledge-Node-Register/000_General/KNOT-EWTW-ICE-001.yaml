@@ -40,6 +40,14 @@ knot:
       taxonomy: '030'
       element: 'airframe ice protection: heaters, their controllers and their feeders'
       key: airframe-ice-protection
+    - action: create
+      taxonomy: '077-800'
+      element: 'propulsor ice protection; its technology is allocated by surface at the ruling'
+      key: propulsor-ice-protection
+    - action: create
+      taxonomy: '030-200'
+      element: 'inlet ice protection of the turbogenerators; its technology is allocated by surface at the ruling'
+      key: inlet-ice-protection
   - id: B
     text: 'electromechanical expulsion: actuators under the skin shed the ice, at low power'
     state: open
@@ -48,6 +56,14 @@ knot:
       taxonomy: '030'
       element: 'airframe ice protection: expulsion actuators and their energy units'
       key: airframe-ice-protection
+    - action: create
+      taxonomy: '077-800'
+      element: 'propulsor ice protection; its technology is allocated by surface at the ruling'
+      key: propulsor-ice-protection
+    - action: create
+      taxonomy: '030-200'
+      element: 'inlet ice protection of the turbogenerators; its technology is allocated by surface at the ruling'
+      key: inlet-ice-protection
   - id: C
     text: 'a combination: a heated parting strip at the leading edge, with expulsion behind it'
     state: open
@@ -56,6 +72,14 @@ knot:
       taxonomy: '030'
       element: 'airframe ice protection: parting-strip heaters and expulsion actuators'
       key: airframe-ice-protection
+    - action: create
+      taxonomy: '077-800'
+      element: 'propulsor ice protection; its technology is allocated by surface at the ruling'
+      key: propulsor-ice-protection
+    - action: create
+      taxonomy: '030-200'
+      element: 'inlet ice protection of the turbogenerators; its technology is allocated by surface at the ruling'
+      key: inlet-ice-protection
   - id: D
     text: 'pneumatic boots, inflated by a small electric compressor or by air bled from the turbogenerators'
     state: open
@@ -64,6 +88,14 @@ knot:
       taxonomy: '030'
       element: 'airframe ice protection: boots, their air supply and their valves'
       key: airframe-ice-protection
+    - action: create
+      taxonomy: '077-800'
+      element: 'propulsor ice protection; its technology is allocated by surface at the ruling'
+      key: propulsor-ice-protection
+    - action: create
+      taxonomy: '030-200'
+      element: 'inlet ice protection of the turbogenerators; its technology is allocated by surface at the ruling'
+      key: inlet-ice-protection
   criteria: []
   maturity_required: []
   assumptions:

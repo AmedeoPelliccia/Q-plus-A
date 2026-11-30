@@ -8,11 +8,13 @@ standard_scope: governance
 **Model:** AMPEL360 · [eWTW][MODEL]
 **Location:** `01_OPTIONS_ARCHITECTURE/01-02_PROGRAMMES/01-02-01_AMPEL360/01-02-01-01_MODELS/01-02-01-01-01_eWTW/01-02-01-01-01-03_REL_Architecture-Relations/`
 **Conventions:** [`AMPEL360-REL-CM-005`][CM-005] Issue 1 · [`QPLUS-REL-001`][REL-001] Issue 1 — both *PROPOSED*
-**Version:** 0.3.2 · **Date:** 2026-11-15
+**Version:** 0.3.3 · **Date:** 2026-11-30
 
 This node records how the technologies open to the eWTW relate to one another, and what the AMPEL360 programme has assigned, excluded or admitted. A tool projects those relations onto the [KNOT register][KNOT-REG]. For a decision it lists the candidates, the product elements each candidate uses, what each candidate requires and the decisions that come first.
 
 The projection proposes. An option enters a KNOT through its owner, and the authority decides by ruling ([CM-004][CM-004]).
+
+The projection covers decisions between addresses of the taxonomy. `KNOT-EWTW-ICE-001`, `KNOT-EWTW-ECS-001` and `KNOT-EWTW-ACT-001` choose between technologies that S-ATLAS files at one address, so they have no set of alternatives here. `KNOT-EWTW-AUX-001` chooses between addresses — the ground (`024-400`), the module (`049`) and a turbogenerator (`068`) — and its set of alternatives is for the owner of the taxonomy to write (decision of the authority, 2026-11-30).
 
 ---
 
@@ -122,6 +124,7 @@ The tool reads the working tree. The run that counts is the one on a commit, in 
 | 0.3.0 | 2026-11-14 | Ruling R2 of `KNOT-EWTW-NRG-001` projected: batteries alone excluded for electric power for propulsion, as a node alone, so that the combination with a turbogenerator stands. CM-005 rule 9 and `tools/relations_project.py` 0.4.0 take `alone: true` on an exclusion. 54 tests |
 | 0.3.1 | 2026-11-14 | Ruling R1 of `KNOT-EWTW-NRG-001` completed: the exclusion of fuel cells and the assignment of hydrogen read `COMPLETE`. The electrical sources are deferred to `KNOT-EWTW-STO-001` and their options still regenerate; the register declares the new prerequisites `CRZ` and `CRT`. 55 tests |
 | 0.3.2 | 2026-11-15 | The register declares `KNOT-EWTW-GEN-001` among the prerequisites of essential power; the projection stays consistent |
+| 0.3.3 | 2026-11-30 | What the projection covers: decisions between addresses. ICE, ECS and ACT choose technologies at one address and are not projected; the set of alternatives of AUX is for the owner of the taxonomy |
 
 [MODEL]: ../README.md
 [KNOT-REG]: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/README.md
