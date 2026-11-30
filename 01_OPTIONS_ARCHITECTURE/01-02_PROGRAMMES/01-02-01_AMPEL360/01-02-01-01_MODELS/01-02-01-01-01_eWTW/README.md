@@ -164,6 +164,8 @@ These are LC-B deliverables — *major configuration decisions* in the [lifecycl
 | `KNOT-EWTW-ECS-001` | Cooling cycle of the packs: an air cycle fed by the electric compressors, a vapour cycle, or both? | 6 · 9 | Electric packs declared with no cycle; the concept of operations carries no figure of power | `STK_SE` |
 | `KNOT-EWTW-ACT-001` | Actuation and utility power: central hydraulics with electric pumps, local electro-hydraulic units, or electromechanical actuators — function by function? | 7 · 8 · 11 | Load L10 of the essential-loads analysis stands for the power of the surfaces whatever the technology | `STK_SE` |
 
+The architecture-relations projection is a pilot, not an inventory of every eWTW decision. It covers only roles explicitly configured in `programme-relations.yaml`: electric power for propulsion (`KNOT-EWTW-SRC-001`) and essential electrical power (`KNOT-EWTW-ESS-001`). The AUX, ICE, ECS and ACT decisions above are not projected.
+
 The decisions constrain one another. The carrier is the root; sources and propulsion chain are best closed together. Since 2026-11-14 the carrier and the sources are deferred to the role of storage, and the cruise point and the certification basis come before the decisions they feed. The four system decisions opened on 2026-11-24 hang from them:
 
 ```mermaid
