@@ -1,8 +1,8 @@
 # Configuration screening of the eWTW - input of tools/configuration_screen.py
 analysis:
   id: CFG-EWTW-AER-001
-  version: 0.2.0
-  date: 2026-11-18
+  version: 0.2.1
+  date: 2026-11-30
   knot: KNOT-EWTW-AER-001
   serves: [KNU-EWTW-FUS-001-02, KNU-EWTW-WNG-001-02, KNU-EWTW-AER-001-02, KNU-EWTW-MAS-001-02]
   missions: MSN-EWTW-NRG-001
