@@ -1,0 +1,635 @@
+# Research record — actuation and utility power
+
+| | |
+|---|---|
+| KNOT | `KNOT-EWTW-ACT-001` Actuation and utility power |
+| Serves | `KNU-EWTW-ACT-001-01`, with a table by function and aircraft and figures of mass and power, each with its source and status. It gives `-02` a candidate calculation of class D and no table of record, and `-03` twelve mandatory criteria and one traded criterion, all proposed |
+@from sec:Rhead,sec:R2
+| Produced by | Four research reports of 2026-11-28 on one brief, an assessment of them, and a cross-check of one of them with its addendum. **A**: Claude, on the nine questions of the three KNUs, in its issue 0.2.1, with 72 figures, eight derived tables and its sources. **B** and **C**: relayed by the author without words, their producers not stated; C gives almost no source. **D**: relayed in the same message, with a worksheet of 864 rows and the script that writes it. **X**: a cross-check of report A 0.1.0 against its sources, and its addendum of the same day, by the producer of D. The assessment of the reviewer arbitrates B, C, D, X and the addendum point by point, in its issue 0.3.1 |
+| Brief | The brief of the three KNUs as the register defines one: `model-context.yaml`, the KNOT and each KNU |
+| Reviewed by | Claude, 2026-11-28. The reviewer is the producer of report A and of the assessment |
+| Ruled by | The author, 2026-11-28: four rulings and the adoption of the other proposals of the assessment, recorded below. The technology of each function stays open |
+| Accepted | {W:accepted} statements: {w:two} read by two readers, some of them in part, and {w:one} by the reviewer alone. {W:reported} more as reported, and {w:absence} findings of absence. Proposed, not ratified |
+| Built from | `act001_record_build.py` 0.1.0 (sha256 `f31cba303f473fea…`), from report A 0.2.1 (sha256 `00e1c6881e88a1e5…`) and the assessment 0.3.1 (sha256 `ef66a207195de971…`), with this record's own source text. Neither document is deposited in the register |
+| Figures | Derived figures are shown where they are used; the scripts of report A and of the assessment print them. The worksheet of report D is deposited beside this record as a candidate calculation of class D, in `PHS-EWTW-ACT-001`; the cross-check and its addendum in `XCK-EWTW-ACT-001` |
+
+This record keeps what the review accepted from the four reports, from the assessment and from the cross-check. It is a reading of public sources, written in our own words. It recommends no option, and it states no conformity of the eWTW with any rule.
+
+**Safety first.** Nothing here ranks an option or sizes a system. Seven points bear on persons before they bear on mass or power. First, the rule asks continued safe flight and landing after a jam of a control surface at any position normally met, with further failures of a combined probability of 1/1000 or less, and gives differential thrust no credit for manoeuvring after a failure or jam of the flight controls (statements {s:jam-rule} and {s:control-rules}). Second, the loss of the sources of power: on an ATR 72 whose hydraulics are pressurised by electric pumps alone, both main systems were lost when both generators were switched off in a smoke procedure (statement {s:atr72}); unless that loss is shown extremely improbable, an independent alternate supply is asked for the services needed to finish the flight and land (statement {s:supply-rules}). Third, the gear must come down after any reasonably probable failure of its normal system or the loss of any single source of energy, and a braked roll after the loss of one source of brake energy must not exceed twice the braked roll of the landing distance (statement {s:gear-rules}). Fourth, a count of actuators is not a count of channels: on a 787 one failed brake actuator took a whole brake controller, as reported (statement {s:rep-warsaw}). Fifth, chafed wiring of the spoiler actuators of the 787 is treated by the FAA as a potential source of ignition in a flammable leakage zone (statement {s:b787-spoiler-wiring}). Sixth, a jam is not only electric: water that freezes in the nut housing of the A220's trim actuator can jam it at the end of cruise (statement {s:a220}). Seventh, electric actuators reject their losses where they stand and needed added cooling on the A380, while a central system carries its fluid through the aircraft (statements {s:a380-eha} and {s:review-mare}).
+
+@from X31,sec:R2
+**Who read what.** In the last column of each table, *two readers* means that the reviewer and the producer of reports D and X each read the place cited, on their own; that producer is one reader however many documents it writes, so D and X count as one lineage. *Reviewer* means the reviewer alone; *of an extract*, that only a passage a search returned was read; *in part*, that the place was read in part. A statement is *as reported* where the reviewer did not read its source: the account of the report that gives it stands until it is read. Every reading went through a tool that answers on a text and does not return it, so a number can be mis-stated by that tool; every figure is to be read again at its document before it becomes a figure of record.
+
+**Words.** A *PCU* is a hydraulic power control unit, a servo fed from a central system. An *EHA*, an electro-hydrostatic actuator, carries its own motor, pump and fluid; an *EBHA* is a hydraulic actuator with an electric backup of that kind. An *EMA*, an electromechanical actuator, drives the surface through a screw or a gear, with no fluid. A *PTU* moves power between two hydraulic systems; a *RAT* is a ram air turbine. *2H2E* is two hydraulic and two electrical power systems for the flight controls. *Class D* is the label of report D for a figure that rests on a transferred assumption. `P1` is a norm or established engineering, `P2` an assumption or a doctrine of the programme, `P3` a derivation of the reviewer.
+
+---
+
+## Rulings of the author, 2026-11-28
+
+The author gave the go for the integration of the evidence, with the rulings below; for the other decisions of the plan he adopted the proposals of the assessment. The rulings are the author's, of plane `P2` where they set an assumption of the programme.
+
+@from sec:R6,sec:R3.8,D44,D45,K3,K5
+1. **The worksheet of report D enters as a candidate calculation of class D,** with its CSV and its script of reproduction, in `PHS-EWTW-ACT-001`. Its values describe the power of motion under the assumptions it declares. `L10` and `E04` of the essential-loads analysis keep their values.
+@from sec:R6,sec:R3.9,X32
+2. **`KNU-EWTW-ACT-001-01` goes to `PENDING_REVIEW`, `-02` and `-03` to `IN_PROGRESS`.** The first: the matrix by function is ready for acceptance. The second: the minimum set of surviving surfaces and the loads on the branches that feed them are missing. The third: criteria and thresholds wait for the approval of the authority. All three carry this record as evidence, and none has an end date. The KNOT stays `DRAFT` and `OPEN`.
+@from X′1,X5,D21,tab:D1
+3. **The headings of the Honeywell table are ratified as printed:** *Maximum Load* for the upper block and *Minimum Load* for the lower, in Table 2, printed page 4 and page 16 of the PDF, on the visual reading of the producer of the cross-check. They are budgets by phase (statement {s:honeywell}).
+@from X′5,X′6,X33
+4. **The cross-check and its addendum enter the evidence beside report D,** in `XCK-EWTW-ACT-001`, and D and X are one lineage of research. The cross-check reads report A 0.1.0; the addendum corrects X16 and documents X5 and X17. Report A 0.2.1, from which this record is built, is checked by its own companion on that issue.
+@from sec:R6,flag:A,flag:B,flag:C,flag:D,flag:E,flag:F,flag:I,flag:J,cor:1,cor:2,cor:11
+5. **The other decisions, as the assessment proposed them.** Flags A, B and C stay with the owner of S-ATLAS. Assumption 2 of the KNOT is reworded on the figures of the analysis, and assumption 3 on the presentation of the maker and the brochure of the supplier, its effectivity open. The coupling note with `KNOT-EWTW-PRP-001` is given the reading of AMC 25.671 §7.e. The doors the brief means, and whether `052` and `068` enter the field of the KNOT, stay open: the field is not changed. Who sets the minimum set of surfaces after the loss of normal generation stays open, and every figure of `-02` waits for it. The basis for jams just before touchdown is for the authority.
+
+---
+
+## Accepted content
+
+### The transports, function by function
+
+| # | Statement | Source | Read |
+|---|---|---|---|
+@ key=b787-hydraulics | from=fig:1,fig:2,fig:52,fig:53,D8,D9,X9,cor:2,tab:D3,srcA:S47,srcA:S48 | status=service; published:the trade press
+S: The 787 has three independent hydraulic systems at 5,000 psi, 34.47 MPa. Left and right power flight controls, wing spoilers and the thrust reverser of their engine; the centre powers flight controls, landing gear, slats, flaps, spoilers and the nose gear. Engine-driven pumps serve the left and right systems and electric motor pumps all three, with a ram air turbine on the centre; the producer of D and X reads one engine-driven and one electric pump on each of left and right and two electric pumps on the centre. Its reservoirs are listed by a supplier among bootstrap reservoirs, pressurised by pump delivery pressure on a smaller piston, with no bleed air named. A trade article that has the pressure made by electrically powered pumps is incomplete
+C: Boeing, T. Dodt, *Introducing the 787*, 2011, slides 28 and 29; Parker Aerospace, *Bootstrap Reservoirs*, undated; Aviation Week and AviationPros, undated pages
+R: Two readers for the presentation, whose extraction is jumbled, and for the brochure. The trade pages Reviewer, of extracts
+
+@ key=b787-surfaces | from=fig:3,fig:4,fig:5,D10,D11,B3,B4,X28,cor:18,srcA:S3,srcA:S4,srcA:S5,srcA:S6 | status=service; directive
+S: On the 787 hydraulic actuators position the ailerons, flaperons, elevators and rudder. Electromechanical actuators move two of the seven spoiler pairs, panels 4, 5, 10 and 11, for roll, speedbrake and droop: the first use of an EMA on a primary flight-control surface of a production civil transport or military aircraft, in the words of the review paraphrased. The maker of the actuation system lists aileron, flaperon, spoiler, elevator and rudder PCUs, four EM spoiler actuators, six electric motor control units and one horizontal stabiliser trim actuator whose power source it does not state; the drive units of the leading and trailing edges each carry a hydraulic control module and an electric motor control unit. The ram air turbine gives backup hydraulic power for the flight controls; a failure of the RAT to operate in an all-engine-out event would result in loss of control, and its minimum design speed is 120 kt
+C: FAA and Boeing, *Boeing 787-8 Design, Certification, and Manufacturing Systems Review*, 19 March 2014, pp. A-2 and A-3; Moog, datasheet 500-833, 2017; FAA, AD 2016-07-25 and AD 2023-05-04
+R: Two readers for the surfaces and the spoiler panels; report B gives the same panels. The datasheet Reviewer; the directives Reviewer, of extracts
+
+@ key=b787-brakes | from=fig:6,fig:7,B22,B24,C9,C18,srcA:S7,srcA:S8,srcA:S9 | status=service; directive
+S: The 787 brakes electrically, with brakes of Safran or of Goodrich driven by electric brake actuator controllers; Goodrich calls its system the world's first electric brake system on a commercial airplane, and Ethiopian was the launch customer of the Safran brakes. Damage in the threat zones of tyre and wheel could take the braking of one main gear truck, the nose-wheel steering and the directional control on the ground below the speed of rudder effectiveness; the remedy adds hydraulic tubing, a pressure-operated check valve and new flight-control software
+C: Safran Landing Systems and Goodrich, makers' pages; FAA, AD 2019-08-05
+R: Reviewer, of extracts. Report C says the same of the 787 and the A220
+
+@ key=a380 | from=fig:8,D14,B1,B2,B11,srcA:S10,srcA:S11,srcA:S12 | status=service; measured:the flights of test
+S: On the A380 two hydraulic systems, Green and Yellow, and two electrical systems, E1 and E2, power the flight controls: hydraulic servocontrols normally active, with EHAs on standby on the ailerons and elevators and EBHAs on the rudder and spoilers. A flight on 29 August 2005 simulated a dual hydraulic failure, and the test aircraft flew more than 1,500 hours. The maker calls 2H2E a concept of the 1990s, first applied on the A380 in place of three hydraulic circuits. A review gives 350 bar in place of 210 bar as saving about 20 % of the weight of the hydraulic system, and three local electro-hydraulic generation systems as the backup of steering and braking
+C: D. van den Bossche (Airbus), ICAS 2006, paper 7.4.1; Airbus, story of July 2025; J.-C. Maré, *Actuators* 10(9) 233, 2021
+R: Two readers for the system and the types of actuator; the map by surface as reported (statement {s:rep-a380-a350-maps}). Report B gives the flight of 2005 and calls it the first with no hydraulics: not accepted
+
+@ key=a350-a400m | from=fig:9,fig:10,fig:66,X21,C6,flag:G,srcA:S12,srcA:S13,srcA:S14,srcA:S60 | status=service; tcd:the A400M
+S: The A350 has two hydraulic circuits at 5,000 psi in place of three at 3,000 psi; its EHAs and EBHAs allowed one circuit to be removed, and its maker says the number of parts fell significantly. Its aileron EHAs are cooled by scoops under the wing, which add drag and weight. The A400M has EHAs on the elevators and ailerons and EBHAs on the rudder; it holds an EASA type certificate of 13 March 2013, superseding a restricted one of April 2012, and is a military transport, kept apart for comparison with passenger aircraft
+C: Airbus, case study of October 2024; J.-C. Maré, 2021; Liebherr-Aerospace, A400M actuators, maker's page; EASA, *EASA certifies Airbus A400M*, 13 March 2013
+R: Reviewer for the A350; the A400M actuators Reviewer, of an extract. The certificate Two readers. Report C gives 2H2E for the A350 too
+
+@ key=a220 | from=fig:11,fig:12,D7,cor:5,C7,C9,X27,srcA:S15,srcA:S16,srcA:S17,srcA:S18,srcA:S19,srcA:S20,srcA:S21 | status=service; directive; tcd:the certificate
+S: The A220 brakes electromechanically with the Ebrake of Parker Meggitt, brake-by-wire with electric actuation, emergency and parking brake included. Its maker calls the A220 the first commercial airplane model to incorporate the Ebrake, and the Ebrake the first electric braking system to fly on a commercial aircraft with no hydraulic fall-back; it was flight-tested in 2008 on a Global 5000 demonstrator whose hydraulic brakes were removed. The CS100 received its Canadian type certificate on 17 December 2015. Transport Canada ordered brake control software for a degraded anti-skid on contaminated runways of specified A220-300 aircraft, in AD CF-2025-68 of 16 December 2025. On both variants water that enters the nut housing of the ballscrew of the trim actuator can freeze and jam it at the end of cruise, which could result in loss of control; the remedy is better lubrication at a shorter interval
+C: Parker Meggitt, maker's page; The Engineer and FlightGlobal, 2008; airBaltic, operator's page; Transport Canada, *Feedback* 1/2016 and AD CF-2025-68; FAA, AD 2025-03-05
+R: Two readers for the date of the certificate and for the two directives, the directives read by the reviewer of extracts. The claims of the maker and of the operator Reviewer, of extracts
+
+@ key=e2 | from=fig:13,C7,srcA:S22 | status=service
+S: The E-Jet E2 has engine-driven pumps, AC electric motor pumps and PTUs of Eaton, and a high lift of Liebherr with hydraulic actuators and EMAs; the E190-E2 entered service in April 2018
+C: Liebherr-Aerospace and Eaton, makers' pages
+R: Reviewer, of extracts. Report C gives the same pumps
+
+@ key=atr72 | from=fig:14,fig:54,D4,cor:16,cor:7,srcA:S23,srcA:S24,srcA:S25,srcA:S49 | status=service; event:EI-FCY
+S: The ATR 72 has two hydraulic systems, Green and Blue, each pressurised to 3,000 psi by an AC electric pump on a wild-frequency generator of its own; an auxiliary Blue pump on a DC bus starts by itself under five conditions, among them an engine running and the gear lever down. Green serves the gear and the normal braking, Blue the flaps, ground steering, emergency and propeller brakes. On EI-FCY, at Cork on 24 August 2016, both generators were switched off in a smoke procedure and both main pumps were lost: the gear came down by gravity, the braking was on the accumulator, and the flaps moved on the auxiliary pump once the gear was down. Its rudder linkage is mechanical, of quadrants, pulleys, rods and a cable, and its pitch cables run from the columns to the rear fuselage
+C: AAIU Ireland, report 2018-020, published 27 December 2018; AAIB, Bulletin 8/2010 and Special Bulletin S1/2011; ATSB, AO-2014-032
+R: Two readers for the buses and services of EI-FCY. The linkages Reviewer; report D cites the AAIU report for them, which does not describe them
+
+@ key=q400 | from=fig:15,D5,srcA:S26,srcA:S27 | status=service
+S: The Q400 has two hydraulic systems at 3,000 psi with engine-driven pumps, a PTU and a standby power unit; its No 1 system powers flight controls, flaps, inboard roll spoilers and wheel brakes. Roll inputs reach the ailerons mechanically through quadrants, cables, levers and pushrods
+C: AAIB, Bulletin 7/2019, G-JECN, and Bulletin 11/2020, G-FLBE
+R: Two readers, in part. The third system and the times of the gear as reported (statement {s:rep-q400-third})
+
+### Mass and draw of the actuators
+
+| # | Statement | Source | Read |
+|---|---|---|---|
+@ key=a380-eha | from=fig:20,X2,tab:D8,srcA:S10 | status=measured
+S: The maker of the A380 calls its EHA twice the weight of the adjacent hydraulic actuator, and the saving of the system very significant without a figure. Its overall efficiency is about 75 % at ambient and about 50 % at −40 °C, at 50 % of maximum power: 1.33 and 2.00 kW of electrical input for each kW out. The units start at −55 °C with no additional heating, where an earlier section had allowed that a permanent heater might be needed for units on standby. The aileron EHAs need added cooling for ISA+35, and the planned ventilation was still to be tested in the last campaign in hot weather
+C: D. van den Bossche (Airbus), ICAS 2006, paper 7.4.1
+R: Two readers. Read twice by the reviewer
+
+@ key=f18 | from=fig:55,fig:34,D17,cor:8,tab:D3,srcA:S37,srcA:S50 | status=measured
+S: On an F-18 research aircraft the EMA of the left aileron weighed about 26 lb, 11.79 kg, against about 17 lb, 7.71 kg, for the production actuator of the same maximum load: a ratio of 1.53. It gave about 5 hp, 3.73 kW, of maximum output, drew 30 A at 270 V DC, 8.10 kW, with a transient of 70 A, 18.90 kW. The paper calls the EMA lighter, smaller and simpler than an equivalent EHA. An EMA had flown earlier on the aileron of a C-141A
+C: S. C. Jensen et al., *Flight Test Experience With an Electromechanical Actuator on the F-18 Systems Research Aircraft*, NASA H-2425, October 2000; DTIC ADA176148
+R: Two readers for the F-18. The masses of an EHA that report D takes from a second NASA report are as reported (statement {s:rep-rig-masses})
+
+@ key=method-ratios | from=fig:21,tab:D2,X26,srcA:S28 | status=estimated
+S: A method of conceptual design takes 2.2 kN/kg for an EHA, 2.4 kN/kg for an EMA and 3.8 kN/kg for a hydraulic PCU: 4.55, 4.17 and 2.63 kg for 10 kN. It takes 3.20 to 3.80 kW/kg for an engine-driven pump and 0.70 to 0.76 kW/kg for an electric motor pump, 13.16 to 14.29 kg for 10 kW; 4.5 kW/kg for a hydraulic power drive unit, 1.4 for an electric motor and 2.0 for power electronics; and 7.57 kN/kg for an EMA brake of an A330 study. About 400 kg of electric taxiing on an A320 is not established for an installation. These are ratios of a method, not data of products
+C: I. Chakraborty, PhD thesis, Georgia Institute of Technology, December 2015, Table 7 and section 5.2.1
+R: Two readers for the ratios. That its Eq. 30 already holds a baseline motor and electronics is the cross-check's reading
+
+@ key=review-mare | from=fig:16,fig:17,fig:18,fig:19,fig:25,tab:D4,tab:D8,X3,X4,srcA:S12 | status=published
+S: A review gives over 200 kg of hydraulic fluid on an A320 family aircraft, and pipes, fittings and brackets that can weigh twice the equipment they serve on a double-deck aircraft: neither is net removable mass. It gives about 1 kg per N·m of motor-shaft torque, against up to about 200 N·m at an A320 aileron drive and over 7,000 N·m for nose-wheel steering. A preloaded roller screw on a rig rated 50 kN had a mechanical efficiency of 80 to 90 % at full load and 40 to 60 % at 20 % of it, so 1.11 to 2.50 kW at the motor shaft for each kW at the rod, the motor and the drive on top; inverters are typically above 95 %, and actuators work on average below 10 to 30 % of their rated power. For the leakage of a central system it prints 0.25 l/min for each servovalve at 210 bar, assumed for an illustration, and 15 l/min and 5.25 kW for 30: 30 times 0.25 l/min is 7.50 l/min and 2.625 kW, so the figure for each valve and the total do not agree. It names the reasons that delay electric actuation at high power: torque density, heat, jams, lubrication, power management, software, the weight of EMC filters and partial discharge near 600 V, with 10 to 20 years from readiness level 5 to 9 in the history of EHAs
+C: J.-C. Maré, *Review and Analysis of the Reasons Delaying the Entry into Service of Power-by-Wire Actuators for High-Power Safety-Critical Applications*, *Actuators* 10(9) 233, 10 September 2021, section 2.1.3 and Fig. 12a
+R: Two readers. Read again by the reviewer on 2026-11-28
+
+@ key=a320-conversion | from=fig:57,D18,srcA:S52 | status=estimated
+S: A model of an A320 converted to two electric channels and one central hydraulic system counts pumps, reservoirs, filters, manifolds and accumulators, estimates fluid and pipes by the length of their routing, leaves out the electrical supply to the power management units, and assumes 2 kW of steady power for each unit. Its figures of mass are as reported (statement {s:rep-a320-conversion})
+C: B. Aigner et al., *Assessment of Electromechanical Flight Control Actuators with Regard to Direct Operating Costs*, DLRK 2016
+R: Two readers for the method and its boundary
+
+@ key=high-lift-a320neo | from=fig:58,D19,srcA:S53 | status=estimated
+S: A study on an A320neo baseline finds EHAs heavier than hydraulic actuators on the primary surfaces, a high lift on EMAs lighter than the conventional one, and no electrical offtake for a hydraulic high lift. Its figures are as reported (statement {s:rep-high-lift})
+C: C. Cabaleiro de la Hoz, M. Fioriti and L. Boggero, *Aerospace* 11(6) 468, 11 June 2024
+R: Two readers, in part: its tables were not extracted
+
+@ key=taira | from=fig:23,srcA:S29 | status=projected
+S: A European project moved an aileron of a regional aircraft with two EMAs, active and active; its equipment went to a test bench in 2021, with an expected saving of 150 kg and 4 % of fuel
+C: TAIRA, Clean Sky 2 project 738180, CORDIS
+R: Reviewer
+
+@ key=brake-claims | from=fig:22,tab:D3,X16,X′2,srcA:S8 | status=published:a claim of the maker
+S: For the electric brake of the 787 its maker claims, in a brochure of September 2016 under *Greener Technologies*, a weight optimisation of up to 141 lb, 64.0 kg, per 787-8 and 244 lb, 110.7 kg, per 787-9, with no baseline stated; elsewhere in the brochure it calls the brake lighter than its competitor's, without a figure. No hydraulic baseline is named. Each pair stays with its edition: the figures make no range and no installed saving against a hydraulic brake. The edition of 2018 is as reported (statement {s:rep-brake-2018})
+C: Safran Landing Systems, *Boeing 787 Dreamliner Electric Brake*, brochure, September 2016
+R: Two readers. The cross-check first read the figures against a competitor's brake and withdrew it in its addendum
+
+### Jams, and the primary surfaces that fly on EMAs
+
+| # | Statement | Source | Read |
+|---|---|---|---|
+@ key=jam-rule | from=fig:26,fig:27,fig:62,D33,X10,cor:10,B17,srcA:S31,srcA:S57 | status=rule; rule-us
+S: CS 25.671(c)(3) asks continued safe flight and landing after a jam that fixes a control surface or a pilot control in place, at any position normally met, from take-off to landing, together with further failures of a combined probability of 1/1000 or less: an assessment conditional on the jam, with no allowed rate of jams. AMC 25.671 allows, exceptionally, that a jam just before landing be shown extremely improbable, with in-service data as a last resort, and has no text specific to EMAs. The FAA rule of 2024, Amendment 25-152, effective 26 September 2024, lets jams just before touchdown be left out where their risk is minimised to the extent practical. The rule asks the outcome and names no means of mitigation
+C: EASA, CS 25.671 and AMC 25.671, Easy Access Rules for CS-25; FAA, *System Safety Assessments*, final rule, 27 August 2024
+R: Two readers. Report B says the same of the outcome. The two bases differ; which one holds is for the authority
+
+@ key=a380-jam | from=fig:29,C16,srcA:S10 | status=published
+S: For the A380 the jam of an EHA could be assessed from the experience of hydraulic actuators and shown extremely improbable when properly by-passed, while the probability of a jam of an EMA on a primary flight control was found difficult to predict and substantiate. The EHAs needed no new special condition; their tests showed no external sparks and no skin temperature beyond 200 °C
+C: D. van den Bossche (Airbus), ICAS 2006
+R: Reviewer, read twice. Report C says the same of the by-pass
+
+@ key=jam-designs | from=fig:31,fig:33,X18,C15,srcA:S12,srcA:S36 | status=published:the review; projected:the patent
+S: A review states that a jam is not tolerated where it causes an active failure at aircraft level, as on primary flight controls, steering and extension and retraction, hence jam-tolerant or jam-resistant designs: a statement of the review, not a criterion of the rule. A patent granted on 8 April 2025 describes a rotary spoiler EMA whose brakes and motor are de-energised on a jam or a loss of power, a one-way bearing letting air loads stow the surface and not deploy it
+C: J.-C. Maré, 2021; Woodward, Inc., US 12,269,582 B1, granted 8 April 2025
+R: Two readers. Report C says that a jam locks the output of an EMA
+
+@ key=ema-in-service | from=fig:65,D39,cor:9,B15,srcA:S58 | status=service; published:the maker
+S: On the transports in service the only primary surfaces on EMAs are two spoiler pairs of the 787 (statement {s:b787-surfaces}). A light business jet, the Phenom 300EV, was announced on 25 August 2026 as certified by ANAC, the FAA and EASA, with a rudder-by-wire through its electronic controller; the maker does not name the technology of the actuator, and it is not in service
+C: Embraer, release of 25 August 2026
+R: Two readers. That its actuator is an EMA and that service is planned for 2028 is as reported (statement {s:rep-phenom})
+
+@ key=flight-tests | from=fig:32,X19,B18,srcA:S35 | status=measured
+S: An aileron EMA of Sagem first flew in January 2011 on an A320 test aircraft and flew 114 hours, at readiness level 6 for the equipment by its authors; its monitoring aims to detect degradation and anticipate a jam, not to relieve one already present
+C: Derrien (Sagem), ICAS 2012, paper 291; COVADIS, SAE 2011-01-2729
+R: Two readers. The level of readiness as the cross-check reads it. Report B gives the same flight tests
+
+@ key=b787-spoiler-wiring | from=fig:30,D43,X17,X′3,srcA:S3,srcA:S32,srcA:S33,srcA:S34 | status=directive; published:the review
+S: On the spoiler EMAs of the 787 the review of the authority found an assumption of environment for the motor resolver and a motor brake tested with a laboratory supply in place of its motor control unit. AD 2016-11-17 addressed wiring of the number 4 spoiler EMA chafing on a bracket. The proposal of 28 December 2016, docket FAA-2016-9516, reports that later checks found a similar clearance issue on about 30 % of undelivered airplanes at Boeing, for the EMAs of spoilers 4, 5, 10 and 11, with no sample size: a finding of production, not a rate of service failures. Its unsafe condition is chafed wiring as a potential source of ignition in the flammable leakage zone, leading to a fire or an explosion. AD 2017-15-04, effective 25 August 2017, followed it and replaces the affected EMAs; AD 2020-02-12, effective 12 March 2020, supersedes it after a proposal of 2 July 2019, with an estimated 32 work-hours for each EMA replaced, a cost estimate and not a field figure. AD 2018-07-19 found that the parking brake and alternate pitch trim module may disengage
+C: FAA and Boeing, review of 2014, pp. A-6 and A-7; FAA, AD 2016-11-17; FAA, proposal of 28 December 2016, 81 FR 95536, discussion on p. 95537; FAA, AD 2017-15-04; FAA, AD 2020-02-12; FAA, AD 2018-07-19
+R: Two readers for the proposal of 2016 and for AD 2020-02-12, read by the reviewer on 2026-11-28 and by the producer of X. AD 2017-15-04 Reviewer; the review and AD 2016-11-17 Reviewer, with report D
+
+### Power by phase
+
+| # | Statement | Source | Read |
+|---|---|---|---|
+@ key=honeywell | from=fig:35,tab:D1,D21,X5,X6,X′1,cor:3,cor:20,cor:6,K7,srcA:S38 | status=estimated
+S: One published load table by phase was found for an aircraft near the class: a 90-passenger more-electric regional jet studied by Honeywell for NASA, Table 2, *Estimated Regional Jet Mission Load Profile*. It prints two blocks of design budgets by segment and no unit, kW taken: *Maximum Load* above, *Minimum Load* below. At Maximum Load flight control holds 2.05 at the gate, at engine start, in take-off, cruise and approach, 9.09 in taxi and 11.14 with the high lift moving; at Minimum Load 1.14, 5.05 and 6.18. The electric motor pump holds 5.56 to 22.44 at Maximum Load and 3.11 to 12.44 at Minimum Load; what it serves is not stated. Engine start lasts 25 s for each engine; taxi-out 10 min, take-off 1, climb 19, cruise 175, approach 20, flap deployment 3, taxi-in 10. Over the 238 minutes the budgets weighted by duration are 3.48 kW for flight control and 9.55 kW for the pump at Maximum Load, 1.93 and 5.32 kW at Minimum Load: budgets held over segments, not measured means or transient peaks. Every value of the upper block is at least its counterpart in the lower, and above it in 20 of 22 pairs
+C: A. Mak and J. Meier (Honeywell), *Fuel Cell Auxiliary Power Study Volume 1: RASER Task Order 5*, NASA/CR-2007-214461/VOL1, February 2007, Table 2, printed p. 4
+R: Two readers. The text layer, read twice by the reviewer, misplaces one heading; the headings come from the visual reading of the page by the producer of X, ratified by the author (third ruling)
+
+@ key=round-trip | from=fig:36,X8,K7,srcA:S39 | extra=60:four strokes of 15 s, the sensitivity of K7 | status=estimated
+S: A study of an A320-like aircraft of 180 passengers on a round trip from Copenhagen to Stockholm and back gives 62.5 kW of AC actuator power and 4 kW of DC flight-control power, both cruise values, and 1,740 kJ for the landing gear over the whole duration, with intervals of 15 s for extension and for retraction and no count of movements; it assumes 0.4 for the efficiency of the gear actuation, without reference. Its tables do not agree with each other. With no count of movements no power follows from the 1,740 kJ: over 30 s it would be 58.0 kW, over 60 s 29.0 kW
+C: A. Johansson, M. Yildiz and L. Bertling-Tjernberg, *More Electric Airplane: case study Stockholm – Copenhagen*, ICAS 2022, paper 0506
+R: Two readers. Read again by the reviewer on 2026-11-28
+
+@ key=synchronised-peak | from=fig:59,D20,B20,cor:12,srcA:S54 | status=estimated
+S: A model of an all-electric flight control of a regional aircraft reaches about 20 kW of absorbed peak, and a negative peak of comparable size, by synchronising the demand of thirteen surfaces at 100 m/s and a load factor of 2.5: a coincidence made on purpose
+C: F. Schettini, E. Denti, G. Di Rito and R. Galatolo, ICAS 2014
+R: Two readers. Report B gives the 20 kW without the synchronisation
+
+@ key=methods | from=fig:37,fig:38,fig:43,C19,srcA:S28,srcA:S40,srcA:S41 | status=estimated
+S: At the stage of a concept the hinge moment is dynamic pressure times surface area, chord and a hinge-moment coefficient; output power is the signed hinge moment times the hinge rate, or rod force times rod speed, and holding a load can cost power at zero speed. One method takes its design cases from the rules on manoeuvring loads for ailerons and elevators and on minimum control speed and lateral loads for the rudder, a spoiler at a drag coefficient of 1.5 to 1.8 and 38° at most in flight, a trim of about 17.5° at about 1°/s, and the mean power of a sinusoidal motion as 2/π of the corner power, scaled by the ratio of peak to maximum rate and by efficiency. A second applies the hinge moment with friction and efficiency to a two-seat aircraft; a third sizes hydraulic pumps from flow and pressure at 85.5 % efficiency
+C: I. Chakraborty, thesis of 2015; Fu et al., *Aerospace* 9(6) 290, 2022; Voth et al., *Aerospace* 11(12) 958, 2024
+R: Reviewer. Report C gives the same product of moment and rate; its efficiencies have no source
+
+### Brakes and gear in service
+
+| # | Statement | Source | Read |
+|---|---|---|---|
+@ key=gear-in-service | from=fig:40,B6,B25,C8,srcA:S12 | status=published
+S: No transport in service retracts its gear electrically: extension and retraction are hydraulic on every type examined, with a gravity or electric alternate. Gear EMAs of low power are in service, and the first certification of gear EMAs by EASA was for a VTOL aircraft
+C: J.-C. Maré, 2021; the sources of statements {r:b787-hydraulics+q400}
+R: Two readers. Reports B and C say the same
+
+@ key=gear-rigs | from=fig:24,fig:41,fig:42,D27,X22,X24,srcA:S30,srcA:S43,srcA:S44 | status=measured:the rigs; projected:the projects
+S: A rig of a nose gear required normal retraction in under 10 s, and its authors found the direct substitution of the gear actuators by EMAs not useful for their geometry, for weight and space; they demonstrated a redesigned kinematics with a resistor to damp the unpowered extension. An EHA for the extension, retraction and steering of a nose gear reached readiness level 6 for the equipment, with a rig representative of the aircraft and ground tests planned before any claim at aircraft level. European projects worked on an electric main gear, with a bench designed for the cabin of an ATR prototype, and on an electrically actuated gear in a regional iron bird
+C: D. Doberstein and F. Thielecke, ICAS 2012, paper 295; Liebherr-Aerospace, ESTER, ICAS 2024, paper 0146; ARMLIGhT, CORDIS 298176; ASTIB, Politecnico di Torino
+R: Two readers for the rig of 2012. The times of its gravity extension, the level of ESTER and the projects as reported (statements {s:rep-gravity-extension} and {s:rep-gear-projects})
+
+@ key=li-fielding | from=fig:45,fig:61,tab:D6,D26,cor:4,srcA:S56 | extra=2:a table of the paper | status=estimated
+S: For one main leg of 3,767 kg of a 238 t design, retraction was required in 15 s, fixed from two methods that gave 15 to 20 s so as to leave time for locks and doors; it was calculated at 12.5 s and 275.59 kJ of electrical energy with two motors, 22.05 kW on average and 0.0766 kWh, and at 18.8 s and 248.22 kJ with one, 13.20 kW and 0.0689 kWh. 14.23 and 14.24 kW are the maximum outputs of the motors
+C: W. Li and J. P. Fielding, *Preliminary Study of EMA Landing Gear Actuation*, ICAS 2012, paper 109, section 2.2 and Tables 2 and 4
+R: Two readers. Read again by the reviewer on 2026-11-28
+
+@ key=method-gear-brakes | from=fig:44,fig:46,tab:D6,tab:D7,X7,X29,X34,srcA:S28 | status=estimated; derived:the masses and energies
+S: The method takes the landing gear at about 3 % of the mass of the aircraft and adopts 10 % of the gear for the nose gear, the mean of a breakdown of 8 to 12 %, after a survey that puts the nose gear at 0.5 % of the aircraft; retraction in 20 s at a mechanical efficiency of 0.80; steering with 15 % of the weight on the nose, a factor of 1.33, ±75° at ±20°/s. At the masses of the register the shares give 1,146 to 1,500 kg of gear and 114.6 to 150 kg of nose gear; at 44.1 t, the take-off mass of the requirement mission at cruise point P2 of the earlier screening, 1,323 kg of gear, 132.3 kg of nose gear and 1,190.7 kg of main gears. Its brake cases are an accelerate-stop at 72 m/s and 1.8 m/s² and a landing at 75 m/s and 3.0 m/s², with 0.7 of the corner power required: at 44.1 t the accelerate-stop turns 114.3 MJ into heat in 40.0 s, 2.86 MW on average, and a landing 2.81 MJ for each tonne. These are whole-aircraft figures for the method's cases, not the capacity of one brake nor the electrical power of its actuators
+C: I. Chakraborty, thesis of 2015, read again on 2026-11-28; the register's screening of the cruise points and its reference of 24 November
+R: Two readers for the shares. None of the masses is ratified
+
+### Certification of flight controls, landing gear and supply
+
+| # | Statement | Source | Read |
+|---|---|---|---|
+@ key=gear-rules | from=fig:47,fig:48,fig:49,D35,X1,cor:15,C22,srcA:S31 | status=rule
+S: CS 25.729 asks that the gear can be extended after any reasonably probable failure in the normal systems of extension and retraction, or the failure of any single source of hydraulic, electric or equivalent energy, with a position indicator and an aural warning. CS 25.735 asks, after the failure of a connecting element or the loss of one source of brake energy, a braked roll stopping distance of not more than two times that obtained in determining the landing distance; a parking brake; anti-skid where installed; kinetic energy for a design landing stop at a mean deceleration of at least 3.1 m/s² and an accelerate-stop of at least 1.8 m/s²; an indication of worn brakes; and, where stored energy is credited, an indication of the usable stored energy, at least six full applications with anti-skid not operating and a complete stop with anti-skid operating. Its means of compliance names a charged battery and a hydraulic accumulator as stored energy. CS 25.745 asks that no single failure give a hazardous position of the nose wheel
+C: EASA, CS 25.729, 25.735 and 25.745, with AMC 25.735, Easy Access Rules for CS-25
+R: Two readers. Report C names the same rules; what it adds of uncontained fire is not in what was read
+
+@ key=control-rules | from=fig:28,fig:63,D34,X11,cor:11,srcA:S31 | status=rule
+S: CS 25.672 asks warning, counteraction and the single-failure cases of stability augmentation and power-operated systems; CS 25.677 treats trim; CS 25.697 and 25.701 treat high lift, its interconnection and a jammed side. AMC 25.671 §7.e.(1)(i) gives differential engine thrust no credit for manoeuvring after a failure or jam of the flight controls; it may hold lateral and directional trim after the recovery. CS 25.671(d), control with all engines failed, and CS 25.699, indication of high lift, are as the cross-check reads them
+C: EASA, CS 25.672, 25.677, 25.697 and 25.701, and AMC 25.671, Easy Access Rules for CS-25
+R: Two readers for AMC 25.671 §7.e. The other rules Reviewer
+
+@ key=supply-rules | from=fig:64,fig:50,X12,X15,X′4,srcA:S31,srcA:S46 | status=rule; rule-us:the special conditions
+S: CS 25.1351(d) asks, unless the loss of normal generated power is shown extremely improbable, an independent alternate supply of high integrity for the services that must run without action of the crew, for continued controlled flight, and for descent, approach and landing; failures that take both supplies, fires in junction boxes or wire bundles among them, must be extremely improbable. Its means of compliance gives, as guidance, at least 60 minutes for a source of limited time, at least 30 of them available in IMC, unless a lesser time is shown adequate. The 787-8 had final special conditions 25-354-SC, effective 29 August 2007 after a notice of 12 March 2007, on the interaction of systems and structures and on the awareness of control surfaces of its electronic flight control; they were amended in 2011, effective 8 August 2011, by a paragraph on sudden engine stoppage, a structural condition. Special condition 25-365-SC, effective 28 March 2008, covers operation without normal electrical power, in place of 25.1351(d)
+C: EASA, CS 25.1351(d) and AMC 25.1351(d), Easy Access Rules for CS-25; FAA, special conditions 25-354-SC of 2007, 25-354A-SC of 7 July 2011 and 25-365-SC of 2008
+R: Two readers. All read by the reviewer on 2026-11-28
+
+@ key=hydraulics-rule | from=fig:51,X14,srcA:S31 | status=rule
+S: CS 25.1435 sets the design and the tests of hydraulic systems; under (b)(4) the requirements of fire protection apply where a flammable hydraulic fluid is used, as the cross-check reads it
+C: EASA, CS 25.1435, Easy Access Rules for CS-25
+R: Reviewer, in an earlier round; the paragraph (b)(4) as reported
+
+@ key=certificates | from=fig:67,fig:66,X20,srcA:S19,srcA:S60,srcA:S61 | status=tcd
+S: The transports that enter the first clause of the brief do so by their type certificates: the CS100 received its Canadian certificate on 17 December 2015 (statement {s:a220}); the A400M its EASA certificate on 13 March 2013 (statement {s:a350-a400m}). The other dates are as reported (statement {s:rep-dates})
+C: Transport Canada, *Feedback* 1/2016; EASA release of 13 March 2013
+R: Two readers
+
+### The essential load
+
+| # | Statement | Source | Read |
+|---|---|---|---|
+@ key=ela-shares | from=D1,D2,D3,flag:I,flag:H,cor:1,K1,K2,tab:D5 | status=register; derived:the shares and energies
+S: In the essential-loads analysis L10, the power to move the minimum set of surfaces averaged over descent and approach, is 600, 1,500 and 5,000 W; it is 35.8 % of the nominal and 48.9 % of the high essential load. *Over two fifths* and *more than half*, as assumption 2 of the KNOT and statement 2 of the analysis give them, are the shares of L09 and L10 together, 43.0 % and 54.7 %. E04, twenty peaks of 5 s of 1,500, 4,000 and 10,000 W, is 0.0417, 0.1111 and 0.2778 kWh; L10 with one E04 is 2.10, 5.50 and 15.00 kW. At the efficiency of distribution of 0.90, 1 kW at the loads is 1.11 kW at the source, 0.56 kWh in 30 minutes. E04 added to a mean that already holds its pulses would count them twice, and the two feeds of L10 describe availability, not two loads. Against the one table by phase, L10 nominal is 0.73 and 1.32 of the flight-control budget in approach at Maximum and Minimum Load, and 0.061 and 0.110 of that budget with the whole pump, a lower bound since the share of the pump for the surfaces is unknown
+C: `ELA-EWTW-ESS-001`, `essential-loads.yaml` and its README, at `1f1bc47d`; statement {s:honeywell}
+R: Two readers: report D and the reviewer recomputed the shares
+
+### Tables derived by report A
+
+@from tab:D3
+Report A converts the pressures it cites: 3,000 psi is 20.68 MPa and 207 bar, 5,000 psi 34.47 MPa and 345 bar; 350 bar over 210 bar and 5,000 psi over 3,000 psi are both 1.667. Its other tables are carried in the statements above: the budgets of the one table by phase in statement {s:honeywell}, the ratios of the method in statement {s:method-ratios}, the conversions of the brake claims and of the F-18 pair in statements {s:brake-claims} and {s:f18}, the two readings of the leakage of servovalves and the two boundaries of efficiency in statements {s:review-mare} and {s:a380-eha}, the essential load against that table in statement {s:ela-shares}, and the gear and the brakes at the masses of the register in statements {s:method-gear-brakes} and {s:li-fielding}.
+
+### As reported
+
+The reviewer did not read the sources of these statements. Each stands as the report that gives it says, until it is read.
+
+| # | Statement | Source | Read |
+|---|---|---|---|
+@ kind=reported | key=rep-a380-a350-maps | from=D14,D15,C6
+S: The A380 by surface, with two EBHAs for each rudder and EBHAs on spoilers 5 and 6, flaps on two hydraulic motors and slats on one hydraulic and one electric motor, brakes hydraulic with local electric generation as the alternate; the A350 counts of units, a trim actuator on two electric motors, hydraulic brakes, main gear on Green and nose gear on Yellow
+C: Report D, from the investigation of QF32, a list of units of Moog and a decision of the European Commission that cites an industry report
+R: As reported by D. Report C gives a hydraulic and an electric motor for the trim actuator of the A350: the two disagree
+
+@ kind=reported | key=rep-e190 | from=D6
+S: The E190 has two active PCUs on each aileron with a command by cable; the E190-E2 a fly-by-wire on three axes with hydraulic actuators, certificated on 28 February 2018
+C: Report D
+R: As reported by D
+
+@ kind=reported | key=rep-q400-third | from=fig:71,D5,srcA:S66
+S: The Q400 has a third hydraulic system with its own DC motor pump for the elevator, and retracts its gear normally in 5 s against 8 s on the series 200; its brakes were lost on taxi after engine 1 was shut down
+C: Report D, from Transport Canada, the operational evaluation report of the DHC8-400, and an investigation in Latvia
+R: As reported by D
+
+@ kind=reported | key=rep-doors | from=fig:72,cor:7,B8,C10
+S: The forward and aft cargo doors of the 787 have electric and manual modes of lift and latch; the forward passenger door of the Q400 is manual, with gas-spring assist; the cargo doors of the A380 are hydraulic with electric generation on the ground, and its passenger doors electric with manual and emergency modes; the A350 has an actuator and a valve for its lower cargo door
+C: Report D and the cross-check, from the master list of minimum equipment of the 787, revision 19, and the documents of authorities and makers
+R: As reported. Report B has doors hydraulic or electric, with no source; report C the 787's cargo doors hydraulic, against the list
+
+@ kind=reported | key=rep-trim | from=D13,B5
+S: The trim actuator of the 787 is electromechanical
+C: Reports B, C and D; D from a newsletter of 2012 of the supplier in a copy of a third party and a paper of 2021
+R: As reported by three reports. The datasheet the reviewer read lists a motor brake and a resolver and names no source of power (statement {s:b787-surfaces})
+
+@ kind=reported | key=rep-b787-brake-counts | from=D12,B22
+S: The master list of the 787 counts eight wheel brakes and 32 electric brake actuators, with conditional relief for dispatch; the counts do not make 32 independent sources
+C: Reports B and D
+R: As reported by two reports
+
+@ kind=reported | key=rep-warsaw | from=fig:68,D29,cor:13,srcA:S62
+S: On 2 December 2015 a 787 returned to the gate in Warsaw with faults of brake control on wheels 4 and 8; the operator found an internal failure of one electric brake actuator, which affected the whole controller, and earlier cases alike
+C: Report D, from PKBWL, case 2517/15
+R: As reported by D
+
+@ kind=reported | key=rep-brake-2018 | from=X′2,X16,fig:22,B23
+S: An edition of 2018 of the Safran brochure gives 82 kg per 787-8 and 107 kg per 787-9 in the same passage, again with no reference configuration; a product page gives up to 2,000 landings between overhauls
+C: The addendum to the cross-check; report D and the cross-check for the page
+R: As reported: the fetch of the edition of 2018 failed at its site. Report B's fifteen years of operation and most operators of the 787 are not on the page the reviewer read
+
+@ kind=reported | key=rep-rig-masses | from=fig:56,D16,D17,B14,K6,srcA:S51
+S: On a rig of RWTH an elevator EHSA of 8 kg for 30 kN, and an aileron EHA of 10 kg and an aileron EMA of 15 kg for 43.8 and 44.5 kN; on the F-18 an EHA of 18.82 kg with 9.07 kg of electronics
+C: Report D, from T. Röben, thesis, RWTH Aachen, 2018, Table 3.3, and a second NASA report on the F-18
+R: As reported: the thesis could not be fetched. The rig's EMA is heavier than its EHA, against the NASA paper that calls the EMA lighter than an equivalent EHA
+
+@ kind=reported | key=rep-a320-conversion | from=fig:57,D18,K6,srcA:S51,srcA:S52
+S: The model of the A320 conversion has about 500 kg less of hydraulic supply and 107 kg more of flight controls, about 390 kg net; a breakdown in another thesis sums to −392 kg
+C: Report D, from B. Aigner et al., DLRK 2016, and T. Röben, 2018
+R: As reported: the figures are absent from the extracted text of the paper
+
+@ kind=reported | key=rep-high-lift | from=fig:58,D19,B13
+S: The flap systems of the A320neo study weigh 328.21 kg against 204.48 kg, and the flap and slat systems draw 1.8 to 5.9 kW of maximum electrical power
+C: Report D and report B, from C. Cabaleiro de la Hoz et al., 2024
+R: As reported. Report B gives 10 to 30 kg per surface for high-lift EMAs; D's reading puts those masses on the primary surfaces
+
+@ kind=reported | key=rep-phase-means | from=fig:60,D22,D23,B21,srcA:S55
+S: A model of a 737-800 class gives electrical phase means of primary and secondary actuation of 1.21 and 1.22 kW on the ground, 0.46 and 0.48 in take-off, 1.22 and 1.26 in climb, 0.99 and 0.98 in cruise, 4.96 and 4.92 in turbulent cruise, 1.51 and 1.53 in descent and 3.48 and 3.50 in landing, 51 kW of mechanical corner power in a crosswind landing with one engine inoperative, and 927.8 and 841.4 kg of actuators with 544 kg of wiring; it excites the surfaces at 0.30 Hz in descent and landing. Another model uses 0.40 Hz on final approach
+C: Report D, from I. Chakraborty et al., Proc IMechE Part G, online 2014, and Lampl et al., AIAA 2017-3066
+R: As reported: the manuscript could not be fetched. Report B's duty higher in descent and approach than in cruise is accepted in part on these figures; turbulent cruise is higher still
+
+@ kind=reported | key=rep-turn-rates | from=fig:39,X23,srcA:S42
+S: Within each technology the energy of an aileron changes between two turn rates, 0.030 and 0.005 rad/s: hydraulic +4.23 %, EMA +1.67 %, EHA +1.54 %; no comparison between technologies
+C: The cross-check, from the abstract of a thesis of Cranfield University, 2014
+R: As reported: the thesis is closed to the reading tool
+
+@ kind=reported | key=rep-gear-moments | from=fig:70,D24,D25,cor:14,K6,srcA:S64,srcA:S65
+S: A study of a 90-passenger regional of 45 t gives gear moments of 1.6, 8.9 and 8.9 kN·m at about 11 °/s, 3.72 kW all at once, shaft increments of 2.3 to 2.7 kW in the movement of the gear, and stall moments of 4.2 kN·m for an aileron, 7.6 for an elevator, 8.2 for the rudder and 4.2 for a spoiler. A 40-seat concept budgets 5.58 kW to retract the gear, 0.39 kW to steer and 3.35 kW to brake, with 445 kg of flight controls
+C: Report D, from L. Boggero, thesis, Politecnico di Torino, 2018, and M. Fioriti et al., ICAS 2020, paper 1258
+R: As reported. The 3.72 kW is the reviewer's product of the moments and the rate
+
+@ kind=reported | key=rep-gravity-extension | from=fig:24,X22,srcA:S30
+S: On the rig of the nose gear of 2012 a gravity-assisted extension was measured at about 25 s and simulated at about 20 s
+C: The cross-check, from Fig. 12 of the paper
+R: As reported: the figure is an image the reading tool does not show
+
+@ kind=reported | key=rep-gear-projects | from=fig:41,fig:42,D31,X24,cor:13
+S: The EHA of ESTER is at readiness level 6 for the equipment; an electric actuator of Safran for a nose gear was shown on a rig in 2022; a project of Clean Aviation reports equipment at level 6 and system at level 5, with a ground test at Filton in July 2023
+C: Report D and the cross-check, from the projects
+R: As reported, at the maturity the projects state
+
+@ kind=reported | key=rep-small-gear | from=fig:69,D30,cor:13
+S: Below the class, the PC-12/47E moves its gear by EMAs on affected configurations, with a directive on corrosion under the anti-rotation pad, and the Eclipse 500 had uncommanded electric retractions of its gear traced to analogue circuitry and Hall sensors
+C: Report D, from EASA AD 2022-0245 and Eclipse SIL 32-0003
+R: As reported by D
+
+@ kind=reported | key=rep-phenom | from=fig:65,D39,srcA:S59
+S: The rudder actuator of the Phenom 300EV is an EMA of Liebherr with integral electronics, and its entry into service is planned for 2028
+C: Report D, from a release of Liebherr-Aerospace of 23 October 2026
+R: As reported by D
+
+@ kind=reported | key=rep-dates | from=fig:67,X20,fig:6
+S: The 787-8 received its EASA certificate on 26 August 2011 and the A350-900 on 30 September 2014; the E190-E2 was certified on 28 February 2018, the A380 in 2006, the ATR 72-212A in 1997 and the DHC-8-402 in 1999. The first commercial flight of an ANA 787, on 26 October 2011, carried the Goodrich brake, and the CS100 entered service with SWISS on 15 July 2016
+C: The cross-check and report D, from authorities, makers and operators
+R: As reported. By these dates the 787 entered passenger service first; which brake is *first* by product or by flight test is not settled, and unqualified wording is dropped
+
+@ kind=reported | key=rep-other-types | from=D28,D32,D40,D42
+S: A regional turboprop simulated with gear strokes of 8 s at 70 m/s and 270 V DC, the nose backdriven in extension; on-board budgets of 196, 149, 162 and 170 kW for a regional concept, its flight controls not separable; the PC-24 with rotary EMAs on spoilers and flaps and a hydraulic power pack for its brakes; an electric rudder actuator of ±30 kN with a disabling device, tested in the cabin of an ATR prototype
+C: Report D, from Denti et al., CEAS 2011; IMOTHEP, deliverable D3.4; makers' documents of the PC-24; FLIGHT-EMA
+R: As reported by D
+
+@ kind=reported | key=rep-gear-rules-added | from=X13,fig:47,fig:49
+S: CS 25.729 and 25.745 also ask operational tests, the case of a sudden failure of a power unit, the absence of interference with the movement of the gear, and towing
+C: The cross-check
+R: As reported: not read, and not entered in the criteria
+
+### Findings of absence
+
+Each reports that a search found nothing; none says that the thing does not exist.
+
+| # | Finding | Read |
+|---|---|---|
+@ kind=absence | key=a1 | from=abs:1,B10
+S: No aileron, elevator or rudder of a transport of 70 to 130 seats in service on an EMA
+R: Reports A, B and D
+
+@ kind=absence | key=a2 | from=abs:2
+S: No transport of the class that retracts its main gear electromechanically (statement {s:gear-in-service})
+R: Reports A, B, C and D
+
+@ kind=absence | key=a3 | from=abs:3,find:9,B19
+S: No measured, bounded series of actuation power by phase for the class, in normal or degraded operation
+R: Reports A, B and D
+
+@ kind=absence | key=a4 | from=abs:4,find:1,find:2
+S: No weighed comparison of a shipset that counts the hydraulics removed: no count of the pumps, lines, fluid and reservoirs removed on any aircraft by item, and no measured mass or draw of an EHA or an EMA against the PCU it replaces at flight-control size on a transport, beyond the ratio of the A380, the pair of a research aircraft and the units of a rig
+R: Reports A, B and D
+
+@ kind=absence | key=a5 | from=abs:5,find:3
+S: No text of EASA or the FAA specific to the jam of an EMA on a primary surface, and no finding of certification that credits a particular jam disconnect on the 787 or the Phenom; a search of the means of compliance for VTOL aircraft returned index pages only
+R: Reports A and D
+
+@ kind=absence | key=a6 | from=abs:6,find:4
+S: No primary text on the power source of the trim actuators of the 787 and the A220 (statement {s:rep-trim})
+R: Report A; reports B, C and D assert it without a source read here
+
+@ kind=absence | key=a7 | from=find:5,cor:19
+S: The doors of the A220 and of the E2; the doors of five types are as reported (statement {s:rep-doors})
+R: Report A
+
+@ kind=absence | key=a8 | from=find:6
+S: The technology of the brakes of the E2 at the wheel
+R: Report A; report C calls them hydraulic without a source
+
+@ kind=absence | key=a9 | from=find:7
+S: Experience of electric brakes in service as a rate of hours, removals or dispatch; one investigation and one claim of a maker exist (statements {s:rep-warsaw} and {s:rep-brake-2018})
+R: Report A
+
+@ kind=absence | key=a10 | from=find:8
+S: The energy of the retraction of a gear of 70 to 130 seats, other than the moments of a study (statement {s:rep-gear-moments})
+R: Report A
+
+@ kind=absence | key=a11 | from=find:10
+S: A primary source on the aileron linkage of the ATR 72; its rudder and pitch are read (statement {s:atr72})
+R: Report A
+
+@from X30,sec:R3.5
+The cross-check narrowed several absences of report A 0.1.0 with sources of its lineage; where the reviewer read them they are statements above, and where not they are as reported.
+
+---
+
+## Status proposed
+
+The exit of `KNU-EWTW-ACT-001-01` asks whether each figure is measured, published or estimated. The reviewer proposes; the authority assigns.
+
+@table status
+
+---
+
+## Table by function and aircraft
+
+@from sec:A3.T1,ans:1,cor:7
+The exit of `KNU-EWTW-ACT-001-01` asks a table by function and by aircraft. Each cell names the statement that holds it; *not read* means that no source read says it, *rep.* that the cell is as reported.
+
+| Function | 787 | A380 | A350 | A220 | E2 | ATR 72 | Q400 |
+|---|---|---|---|---|---|---|---|
+| Primary surfaces | Hydraulic PCUs; RAT backup ({s:b787-surfaces}) | Hydraulic, EHA and EBHA on standby ({s:a380}) | Hydraulic, EHA and EBHA ({s:a350-a400m}) | not read | rep. ({s:rep-e190}) | Rudder and pitch mechanical ({s:atr72}) | Ailerons mechanical; elevator on a third system, rep. ({s:q400}, {s:rep-q400-third}) |
+| Spoilers | Five pairs hydraulic, two pairs EMA ({s:b787-surfaces}) | EBHA ({s:a380}) | not read | not read | not read | Hydraulic ({s:atr72}) | Inboard roll spoilers on No 1 ({s:q400}) |
+| High lift | Centre hydraulic; drive units with a hydraulic module and an electric control ({s:b787-surfaces}) | rep. ({s:rep-a380-a350-maps}) | not read | not read | Hydraulic actuators and EMAs ({s:e2}) | Flaps on Blue ({s:atr72}) | Flaps on No 1 ({s:q400}) |
+| Trim | One actuator, its source not read ({s:b787-surfaces}; rep. {s:rep-trim}) | not read | rep. ({s:rep-a380-a350-maps}) | Its source not read ({s:a220}) | not read | not read | not read |
+| Extension and retraction | Centre hydraulic ({s:b787-hydraulics}) | not read | rep. ({s:rep-a380-a350-maps}) | not read | not read | Green ({s:atr72}) | rep. ({s:rep-q400-third}) |
+| Braking | Electric ({s:b787-brakes}) | Local electro-hydraulic backup ({s:a380}) | rep. ({s:rep-a380-a350-maps}) | Electric ({s:a220}) | not read | Green normal, Blue emergency ({s:atr72}) | Hydraulic, No 1 ({s:q400}) |
+| Steering | Centre hydraulic ({s:b787-hydraulics}) | Local electro-hydraulic backup ({s:a380}) | not read | not read | not read | Blue ({s:atr72}) | not read |
+| Doors | rep. ({s:rep-doors}) | rep. ({s:rep-doors}) | rep. ({s:rep-doors}) | not read | not read | not read | rep. ({s:rep-doors}) |
+| Independent sources | Three hydraulic: engine and electric pumps on left and right, electric on the centre, a RAT ({s:b787-hydraulics}) | Two hydraulic, two electrical ({s:a380}) | Two hydraulic, and electrical ({s:a350-a400m}) | not read | Engine and AC electric pumps, PTUs ({s:e2}) | Two hydraulic, each on an AC electric pump; an auxiliary DC pump ({s:atr72}) | Two hydraulic on engine pumps, a PTU, a standby unit ({s:q400}) |
+
+---
+
+## The worksheet of report D
+
+@from sec:R3.8,D44,K3,K4
+The exit of `KNU-EWTW-ACT-001-02` asks a table of average and peak power by function and phase for each option, read by the essential-loads analysis and by the load analysis of `KNU-EWTW-SRC-001-01`. Report D's worksheet has that form: 18 windows by three families by sixteen functions or accounting rows, 864 rows, unknowns left blank, a status on every row. Its script replays it byte for byte, and its 207 rows of motion and subtotals recompute within 0.2 %. Its figures are of class D, as report D says; the author has admitted it as a candidate calculation of that class, whose values describe the power of motion under the assumptions it declares (first ruling). Six choices drive its figures:
+
+@from sec:R3.8,K4
+- **Option A meters capacity, not load.** A constant-pressure servo with an electric pump that follows its flow draws stall torque times rate, whatever the hinge load: it is equal in take-off and climb, 7.81 kW of mean in both, and 37 to 111 times option B in the subtotals of the moving surfaces. Standby, leakage and accumulators are left out.
+@from sec:R3.8,D44
+- **B and C draw positive work only, at one efficiency of 0.70,** so B equals C on every row: a property of the law, not of the hardware.
+@from sec:R3.8,D44
+- **The hinge load is a linear spring with no bias.** A bias of 0.20 raises the cruise subtotal of B and C from 0.105 to 0.264 kW and leaves A unchanged.
+@from sec:R3.8
+- **The excitation is transferred** from another study, as reported (statement {s:rep-phase-means}), with the spoilers moving in cruise and the final excitation continued on the rollout.
+@from sec:R3.8
+- **The moments and counts are those of a 90-passenger regional,** as reported (statement {s:rep-gear-moments}), the stall moments set to full travel at 12 kPa.
+@from sec:R3.8,K4
+- **High lift comes from a fit on mass at the register's 44.1 t,** with 20 s and 45 % of loading: 6.295 kW while moving, 9.888 kW of peak and 34.973 Wh a stroke for B or C. To retract the gear option A draws 14.511 Wh a stroke and B or C 10.117 Wh.
+
+@from D45,K5,sec:R3.8
+Its read-across to `L10` and `E04` keeps one aileron, one elevator and one rudder after the loss of normal generation, a set whose control authority is not shown: the baseline of motion over 30 minutes is 4.189 kW for option A and 0.102 kW for B and C, the mean increment during a pulse 7.219 and 0.523 kW, the energy of twenty pulses 0.2005 and 0.0145 kWh, and the peak of the three surfaces 16.029 and 1.887 kW. That puts B and C below the low values of the register and A near the nominal ones. Report D itself says that neither sets a figure of the eWTW. `L10` and `E04` keep their values, and the rows do not become figures of record: replacing them needs the minimum set of surfaces after the loss of normal generation, the loads on the branches that feed them, and the maps of the actuators of each family.
+
+---
+
+## The cross-check and its addendum
+
+@from X33,X′6,sec:R1,sec:R3.11,sec:R3.12
+The cross-check read report A 0.1.0 field by field, and its script finds 166 numerical fields of the derived tables equal on the file of that issue; on the later issues it stops at the third table, whose rows changed by design. The review arbitrated it in 34 rows and its addendum in six: the corrections it accepted are in report A 0.2.1 and in the statements above, each with the reading of the reviewer, and the points it kept as reported are marked so. The one point not accepted as first written, the comparator of the brake masses of Safran, the cross-check withdrew itself (statement {s:brake-claims}). Report A 0.2.1 is checked by its companion on that issue; the cross-check and its addendum are deposited in `XCK-EWTW-ACT-001` beside the worksheet of report D, as one lineage (fourth ruling).
+
+---
+
+## Criteria proposed for `KNU-EWTW-ACT-001-03`
+
+@from sec:A5.1,D37,C22,C23,sec:R6
+Written into the KNOT with this record as mandatory and `PROPOSED`, before any preference. Each records a case of failure and the outcome required, not a solution, and holds for every option and function unless its line says otherwise. Which actuator must stay powered after the loss of normal generation is for `KNOT-EWTW-ESS-001`; these criteria do not settle it. Reports C and D order the same way: eligibility first, then the fuel of the scoring mission.
+
+@from J1,fig:26,fig:27,fig:62
+- **J1.** Continued safe flight and landing after a jam of a control surface or a pilot control at any position normally met, from take-off to landing, with further failures of a combined probability of 1/1000 or less, conditional on the jam; a jam just before landing shown extremely improbable only by the exception of the guidance. The touchdown exception of the FAA differs, and the basis is the authority's (statement {s:jam-rule}).
+@from J2,fig:28
+- **J2.** Continued safe flight and landing after the other failures of CS 25.671(c), and control with all engines failed, CS 25.671(d), as the cross-check reads it (statements {s:jam-rule} and {s:control-rules}).
+@from J3
+- **J3.** Warning, counteraction and the single-failure cases of stability augmentation and power-operated systems, CS 25.672 (statement {s:control-rules}).
+@from J4
+- **J4.** Trim and high lift: the cases of CS 25.677, 25.697, 25.699 and 25.701, a jammed side and asymmetry included; 25.699 as reported (statement {s:control-rules}).
+@from J5
+- **J5.** Extension of the gear after any reasonably probable failure of the normal system or the loss of any single source of energy; positive locking; indication of position and aural warning, CS 25.729 (statement {s:gear-rules}).
+@from J6,cor:15
+- **J6.** Braking after the failure of a connecting element or the loss of one source of brake energy: a braked roll of not more than twice that obtained in determining the landing distance; a parking brake; anti-skid where installed; the kinetic energy of CS 25.735(f); an indication of worn brakes; where stored energy is credited, its usable amount indicated, six full applications with anti-skid off and a full stop with anti-skid on (statement {s:gear-rules}).
+@from J7
+- **J7.** Steering: no single failure gives a hazardous position of the nose wheel, CS 25.745 (statement {s:gear-rules}).
+@from J8
+- **J8.** For options A and B, where a fluid is carried, local units included: the rule on hydraulic systems, with fire protection where the fluid is flammable, CS 25.1435 (statement {s:hydraulics-rule}).
+@from J9
+- **J9.** Flight controls signalled electrically: assumption A3 of the essential-loads analysis and row 7 of section 3 of the model README, a doctrine of the programme, `P2`.
+@from J10
+- **J10.** The technology allocated function by function, and no option ruled for every function by default: row 8 of section 3 of the model README and the question of the KNOT, `P2`.
+@from J11,flag:J
+- **J11.** No credit for differential engine thrust to manoeuvre after a failure or jam of the flight controls; trim after the recovery only, AMC 25.671 §7.e (statement {s:control-rules}).
+@from J12
+- **J12.** Unless the loss of normal generation is shown extremely improbable, an independent alternate supply for the services needed without action of the crew, for continued controlled flight, and for descent, approach and landing, CS 25.1351(d) (statement {s:supply-rules}).
+
+@from sec:R6,D37,C23
+One criterion is traded, and proposed first: **the fuel loaded on the scoring mission of 1,100 km**, among the options that pass J1 to J12, with one boundary of accounting for all of them. Its weight and its threshold are left empty: the margin that makes a difference significant is to be approved before any comparison. Report C's threshold of readiness for `LC-B` is not proposed.
+
+@from sec:A5.1,D36
+Not proposed, for want of a reading: system safety (CS 25.1309), the rest of the electrical systems (CS 25.1353 to 25.1365), flammable fluids (CS 25.863), lightning and high-intensity radiated fields (CS 25.1316 and 25.1317), doors (CS 25.783) and aeroelastic stability where the damping of actuators is credited (CS 25.629), with Amendment 28 and NPA 2026-03. The special conditions of the 787 show that an authority may add conditions to electric flight control and to operation without normal electrical power (statement {s:supply-rules}).
+
+---
+
+## What follows for the eWTW
+
+Each point is a derivation of the reviewer and ranks nothing.
+
+@from sec:R5,ans:1
+- **Electric actuation stands beside hydraulics on the transports read, not in place of it.** The only primary surfaces in service on EMAs are two spoiler pairs of one transport; electric brakes are in service on two; no transport of the class retracts its gear electrically (statements {s:b787-surfaces}, {s:a220} and {s:gear-in-service}). The one transport whose hydraulics are pressurised by electric pumps alone is option A in service, and its loss of both main systems with both generators off is the case its supply has to answer (statement {s:atr72}).
+@from sec:R5,ans:2,ans:7
+- **Every pair of actuators read puts the electric one above the hydraulic one in mass** (statements {s:a380-eha} and {s:f18}); the saving claimed at the level of the system rests on what is removed, which no source counts by item (finding {s:a4}).
+@from sec:R5,ans:4
+- **The essential load is unchanged.** `L10` and `E04` keep their values; the one table by phase is of another aircraft in normal operation, and the worksheet of class D is a sensitivity (statements {s:ela-shares} and {s:honeywell}). A dated note on the analysis records the shares of statement {s:ela-shares} and the caution on counting `E04` twice; no input changes.
+@from flag:A,flag:B,flag:C,X25,sec:A5.2
+- **The taxonomy: observations for its owner, and no proposal.** The doctrine of `029` forecasts that the central hydraulic system is largely eliminated once flight control and gear electrify, while the aircraft read keep central hydraulics; it prescribes no option uniquely. The drives of trim and high lift have no detailed address of function in `027`; in `032` the children of the neutral parents of extension, brakes and steering carry the names of technologies. The flat subjects of `027-900` and the layout of `032` are debt, flagged and not rewritten. Flags A, B and C stay with the owner of S-ATLAS.
+@from flag:D,flag:E,D38,sec:A5.2
+- **Footprints.** The three options create one element at `029`, while the actuators live in `027` and `032`; each physical element is to have one owner and address before the KNOT is ruled. Whether the brief's doors are the cabin, service and cargo doors of `052` or the gear doors of `032`, and whether a pump driven by a turbogenerator at `068` is to be weighed, stay open with the author.
+@from flag:F,flag:I,flag:J,cor:1,cor:2,cor:11
+- **The KNOT is reworded where its assumptions were wrong:** assumption 2 on the shares of statement {s:ela-shares}; assumption 3 on the pumps and reservoirs of statement {s:b787-hydraulics}, its effectivity open; the coupling note with `KNOT-EWTW-PRP-001` on AMC 25.671 §7.e (statement {s:control-rules}).
+@from flag:G,flag:H,sec:A5.3,sec:A6,D41
+- **Comparability.** The first clause of the brief takes transports by their type certificates and the second, regionals of 70 to 130 seats, has no date; the A400M is a military transport and is kept apart. Electronic command is not electric actuation: an aircraft flown by wire may keep hydraulic actuators. Where sources disagree, report A sets the disagreement out and says what would settle it.
+
+---
+
+## Not accepted
+
+| Content | From | Reason |
+|---|---|---|
+@ kind=refused | key=x-c1 | from=C1
+S: A hybrid allocation recommended: local electro-hydraulic units on the primary surfaces, EMAs on the secondary surfaces, trim and brakes, an electro-hydraulic gear
+C: C
+R: The brief forbids a recommendation, and the KNOT is open
+
+@ kind=refused | key=x-c2 | from=C2
+S: A wing of about 40 m of high aspect ratio, with no gearbox of an engine on it
+C: C
+R: No source; no record defines the wing
+
+@ kind=refused | key=x-c3-c5 | from=C3,C4,C5
+S: The 787 on electric pumps alone, with EBHAs on elevators and spoilers, four pairs of spoiler EMAs, and high lift on central electric drive units
+C: C
+R: Contradicted by statements {s:b787-hydraulics} and {s:b787-surfaces}: engine-driven pumps on left and right, no EBHA in any source read, two pairs, drive units with a hydraulic module
+
+@ kind=refused | key=x-c10 | from=C10
+S: The cargo doors of the 787 hydraulic
+C: C
+R: No source; report D reports electric and manual modes (statement {s:rep-doors})
+
+@ kind=refused | key=x-c11-c14 | from=C11,C12,C13,C14,K6
+S: An EHA 15 to 30 % heavier than a servo actuator and an EMA 10 to 25 %; net savings of 150 to 350 kg for 100 to 250 seats; 5 to 12 kW lost continuously by option A; a cut of 50 to 75 % of the mean draw in cruise by B and C
+C: C
+R: No source. The pairs read give 2 on the A380 and 1.53 on the F-18; the one leakage figure read is 5.25 kW for 30 servovalves; the ratio in the worksheet of class D is set by its law of metering
+
+@ kind=refused | key=x-c17 | from=C17
+S: That B and C on essential buses remove the single points of a loss of fluid
+C: C
+R: Electrical common causes remain: the wiring of the spoiler EMAs of the 787 and the generators of EI-FCY (statements {s:b787-spoiler-wiring} and {s:atr72})
+
+@ kind=refused | key=x-c20-c21 | from=C20,C21,K6
+S: Duties of 2 to 5 % in cruise, 10 to 15 % in climb and descent and 20 to 30 % in approach; a gear of 15 to 30 kW for 10 to 15 s and 0.06 to 0.12 kWh; a table of mean and peak power by option and phase to replace `L10` and `E04`
+C: C
+R: No method and no source; 15 kW for 10 s is 0.042 kWh, below its own range; replacing the figures of the register is not a report's to do
+
+@ kind=refused | key=x-b1-b2 | from=B1,B2
+S: That the large transports since 2005 power their primaries from two central hydraulic systems with EHAs or EBHAs on standby, the 787 included; and that the A380 made the first flight with no hydraulics
+C: B
+R: The 787 has three systems and no EHA or EBHA in any source read; the flight of 2005 simulated a dual hydraulic failure (statement {s:a380})
+
+@ kind=refused | key=x-b7-b9 | from=B7,B8,B9,B12
+S: Braking hydraulic on every type but the 787; doors hydraulic or electric; the regionals of 70 to 130 seats on central hydraulics for every surface, the gear and the brakes; system savings of 15 to 25 %
+C: B
+R: The A220 brakes electrically (statement {s:a220}); the doors read are manual, electric and hydraulic (statement {s:rep-doors}); the ATR 72 and Q400 have mechanical primaries and the E2 high lift has EMAs (statements {s:atr72}, {s:q400} and {s:e2}); the savings have no source
+
+@ kind=refused | key=x-b14-b16 | from=B14,B16
+S: EMAs lighter and more efficient per actuator, in general; EMAs on the A380 and A350 for high lift and thrust reversers
+C: B
+R: The pairs read disagree (statements {s:f18} and {s:rep-rig-masses}); the slats of the A380 run on one hydraulic and one electric motor, not EMAs, and the reversers were not read
+
+@ kind=refused | key=x-d4 | from=D4
+S: That the investigation of EI-FCY describes the primary controls of the ATR 72 as manual
+C: D
+R: It does not describe how the primaries are moved; the AAIB and the ATSB do (statement {s:atr72})
+
+@ kind=refused | key=x-set-aside | from=sec:A8
+S: Two presentations of Airbus marked confidential and proprietary, on the flight controls of the A380 and on the flight deck and systems of the A350; a presentation of a maker of 2016 on braking systems marked proprietary and confidential; copies on document-sharing sites of an article of the maker on the no-bleed systems of the 787, of notes on the flight controls of the ATR 42 and of a description of the hydraulics of the A380; quiz sites and two pilot forums
+C: —
+R: Not public primary sources. None was opened as a source, and no value of them is used
+
+@skip cor:17 — the corrections of the sources of report A are carried by the source cells of the rows above; the record keeps no list of links
+@skip sec:A9 — the limits of report A are carried by the column *Read* and by section *Who read what*
+
+---
+
+## Open
+
+Research can still give:
+
+- the power source of the trim actuators of the 787 and the A220, and the doors of the A220 and the E2, from primary sources (findings {s:a6} and {s:a7});
+- a weighed comparison that counts the hydraulics removed, and a measured series of actuation power by phase for the class (findings {s:a4} and {s:a3});
+- statements {r:rep-a380-a350-maps+rep-gear-rules-added} at a place the reviewer can read: the thesis of RWTH, the manuscript of Chakraborty et al., the thesis of Cranfield and the edition of 2018 of the Safran brochure first;
+@from sec:A5.1
+- CS 25.1309, 25.863, 25.783, 25.629 and the rest of the electrical systems (section *Criteria proposed*);
+- the minimum set of surfaces after the loss of normal generation and the loads on the branches that feed it, before any table by phase becomes a figure of record;
+- every figure of this record, read again at its document.
+
+A second reader, the producer of reports D and X, has read the places cited for {w:two} of the {w:accepted} statements; the others have one. That producer is one lineage, and the reviewer is the producer of report A and of the assessment: no reader independent of both has read this record.
+
+The authority decides:
+
+- whether the twelve mandatory criteria and the traded one, written into the KNOT as proposed with this record, are approved, and in which words; and the margin of the traded one;
+- the basis for jams just before touchdown, EASA's or the FAA's;
+- whether the candidate worksheet of class D is read by the load analysis, once the minimum set of surfaces and the maps of the actuators exist;
+- the home in the taxonomy of the drives of trim and high lift and of the children of `032` (flags A to C, for the owner of S-ATLAS);
+- the technology of each actuated function, which stays open.

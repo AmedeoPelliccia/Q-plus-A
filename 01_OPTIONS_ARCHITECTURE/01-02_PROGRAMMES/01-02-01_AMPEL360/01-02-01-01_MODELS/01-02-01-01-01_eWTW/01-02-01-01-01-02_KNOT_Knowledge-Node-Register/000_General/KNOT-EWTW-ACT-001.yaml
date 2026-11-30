@@ -3,11 +3,11 @@ knot:
   knot_id: KNOT-EWTW-ACT-001
   title: Actuation and utility power
   kind: decision-anchor
-  taxonomy: ['024', '027', '029', '032']
+  taxonomy: ['024', '027', '029', '032', '052']
   raised_at: null
   question: 'What powers the flight controls, the landing gear, the brakes and the other actuated functions of the eWTW: central hydraulic systems with electric pumps, local electro-hydraulic units, or electromechanical actuators — function by function?'
   context: >-
-    The model lists actuation and utility power as an open decision. It says that the electric environmental control system does not decide the fate of hydraulics, and that the technology is allocated function by function. No record holds the decision. The propulsors of the eWTW are electric and its gas turbines drive generators; whether a turbogenerator also drives a hydraulic pump is part of the choice. The essential-loads analysis finds that the flight controls decide its total: their service, loads L09 and L10 together, is over two fifths of the nominal load, and L10, the power to move the minimum set of surfaces, is its least certain figure, an assumption that stands for that power whatever the technology. The choice of this KNOT sets that figure, the peaks the network has to give, and what stays powered after the loss of the normal sources. The options are families of technology, and the ruling may take a different one for each function. The research has to say what aircraft in service do function by function, what each technology weighs and draws, and what a jam and the loss of a power source ask of each.
+    The model lists actuation and utility power as an open decision. It says that the electric environmental control system does not decide the fate of hydraulics, and that the technology is allocated function by function. No record holds the decision. The propulsors of the eWTW are electric and its gas turbines drive generators; whether a turbogenerator also drives a hydraulic pump is part of the choice. The essential-loads analysis finds that the flight controls decide its total: their service, loads L09 and L10 together, is over two fifths of the nominal load, and L10, the power to move the minimum set of surfaces, is its least certain figure, an assumption that stands for that power whatever the technology. The choice of this KNOT sets that figure, the peaks the network has to give, and what stays powered after the loss of the normal sources. The options are families of technology, and the ruling may take a different one for each function. The research has to say what aircraft in service do function by function, what each technology weighs and draws, and what a jam and the loss of a power source ask of each. The doors are actuated functions too: the passenger, service and cargo doors under `052`, the doors of the landing gear under `032`. Chapter `068` enters only through the coupling with the generation, while a pump driven by a turbogenerator stays a conditional interface (decision of the authority, 2026-11-30).
   effectivity:
   - model: eWTW
     variants: []
@@ -70,7 +70,7 @@ knot:
   - id: J1
     class: mandatory
     text: 'Continued safe flight and landing after a jam of a control surface or a pilot control at any position normally met, from take-off to landing, with further failures of a combined probability of 1/1000 or less, conditional on the jam; a jam just before landing shown extremely improbable only by the exception of the guidance. Applies to options A, B and C'
-    source: 'EASA CS 25.671(c)(3) and AMC 25.671 §7.c (research record of 2026-11-28, statement 18). The exception of the FAA for jams just before touchdown, Amendment 25-152, differs; which basis holds is for the authority'
+    source: 'EASA CS 25.671(c)(3) and AMC 25.671 §7.c (research record of 2026-11-28, statement 18). The exception of the FAA for jams just before touchdown, Amendment 25-152, differs: EASA is the basis of design, and the difference of the FAA is recorded for a validation (decision of the authority, 2026-11-30)'
     weight: null
     threshold: null
     state: PROPOSED
@@ -216,7 +216,7 @@ knot:
   - knu_id: KNU-EWTW-ACT-001-02
     title: Actuation loads by function and phase
     knu_class: ANALYSIS_PACKAGE
-    description: The average and the peak power of each actuated function in each phase, for each option, on the working reference of the aircraft. It replaces load L10 and event E04 of the essential-loads analysis with values that follow a technology
+    description: The average and the peak power of each actuated function in each phase, for each option, on the working reference of the aircraft. It replaces load L10 and event E04 of the essential-loads analysis with values that follow a technology. The minimum set of surfaces after the loss of normal generation is proposed by flight controls and handling qualities, integrated by STK_SE and verified by STK_SAF (decision of the authority, 2026-11-30); the register has no stakeholder code for flight controls and handling qualities. The essential-loads analysis and KNU-EWTW-SRC-001-01 update L10 and E04 once each surface needed is linked to an actuator, to a branch that survives and to its load
     research_brief:
       questions:
       - 'By what method are hinge moments and surface rates turned into actuator power at the stage of a concept, and which duty cycles do published studies take for descent and approach?'
