@@ -25,7 +25,7 @@ model_context:
   - State the maturity of each technology with the evidence for it; do not assign a readiness level the source does
     not support.
   - Report disagreements between sources instead of averaging them, and say what would settle them.
-  - Use only public material. Do not use or reproduce confidential or proprietary documents.
+  - Use only public material. Do not use or reproduce confidential or proprietary documents. A document whose edition is marked confidential or proprietary is excluded, whoever publishes it, the agencies included; a footer that says only that copies are not controlled concerns the control of versions and excludes nothing. Where the edition read is not identified, what it gave is kept with the mark notice to be verified until it is (authority, 2026-11-30).
   - For an architecture trade, describe each known product footprint by S-ATLAS address and link it to the relevant
     requirement or assumption. Compare installed part count, interfaces, modularity, maintenance access and commonality
     within the applicable configurations. Record which criteria are mandatory before evaluating preferences.
