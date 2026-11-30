@@ -531,14 +531,27 @@ rows:
     note: >
       Research record: ice protection without bleed air, as accepted on review from three
       reports of 2026-11-27, an assessment of two of them and an audit of that assessment by
-      the producer of one. Sixty-eight statements, thirty-eight of them read by two readers;
-      fourteen more as reported; sixteen report that a search found nothing. It holds eleven
-      mandatory criteria, proposed, drawn from the rules read, and no traded one. Four
-      documents of EASA used in it carry a notice of document control: whether they are
-      public material for the brief is for the authority. The reviewer is the producer of one
+      the producer of one. Sixty-eight statements as issued, sixty-seven since statement 29
+      was withdrawn on 2026-11-30, thirty-eight of them read by two readers; fourteen more as
+      reported; sixteen report that a search found nothing. It holds eleven mandatory
+      criteria, proposed, drawn from the rules read, and no traded one. Four documents of
+      EASA used in it carry the footer Proprietary document: the authority excluded them on
+      2026-11-30, and dated notes carry the effect. The reviewer is the producer of one
       report, and the second reader is the producer of another.
     citedBy:
       - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ICE-001.yaml
+
+  - class: analysis-or-test-record
+    subject: KNOT-EWTW-ICE-001
+    path: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/RIN-EWTW-ICE-001/README.md
+    status: on-disk
+    note: >
+      Inputs of the research record of 2026-11-27, deposited byte for byte on 2026-11-30
+      where the ruling on documents with a notice admits them: report C, and the audit of
+      the arbitration with its cover note, its script of replay and its table of loads by
+      phase. Not a research record and not a figure of record.
+    citedBy:
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/README.md
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-ECS-001
