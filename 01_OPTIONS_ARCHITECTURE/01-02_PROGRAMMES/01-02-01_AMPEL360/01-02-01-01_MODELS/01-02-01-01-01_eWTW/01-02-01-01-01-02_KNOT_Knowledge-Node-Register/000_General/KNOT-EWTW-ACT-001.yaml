@@ -33,6 +33,14 @@ knot:
     ref: eWTW-PBS-029-000
     relation: gates
     note: Technology of actuation and utility power, function by function
+  - view: PBS
+    ref: eWTW-PBS-027-000
+    relation: gates
+    note: Actuators of the flight controls, by the technology of actuation
+  - view: PBS
+    ref: eWTW-PBS-032-000
+    relation: gates
+    note: Actuators of retraction, braking and steering, by the technology of actuation
   options:
   - id: A
     text: 'central hydraulic systems, pressurised by electric motor pumps'
