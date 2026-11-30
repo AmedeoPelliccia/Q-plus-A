@@ -14,7 +14,7 @@ analysis:
   floor_speed_kt: {value: 360, basis: decision, ref: "Criterion M4 of KNOT-EWTW-CRZ-001, proposed: the floor of service"}
   reference:
     aircraft: Embraer 190
-    length_m: {value: 36.24, basis: source, ref: "Embraer, Airport Planning Manual of the Embraer 190, APM-1901, revision 24. Research record of the sections and cabins, 2026-11-17, statement 1"}
+    length_m: {value: 36.24, basis: source, ref: "Embraer, Airport Planning Manual of the Embraer 190, APM-1901, revision 24. Research record of the sections and cabins, 2026-11-17, statement 1 Excluded under the ruling of 2026-11-30 on documents with a notice: revision 24 declares itself confidential and proprietary on its title page (research report of 2026-11-26 on KNOT-EWTW-AUX-001, section 8). The value stands open until a public source gives it for the same variant and conditions; it is kept so that the analysis runs, and nothing built on it is a figure of record."}
     width_m: {value: 3.01, basis: source, ref: "The same statement: a figure of the cross-section carries 3.35 m and 3.01 m without saying what they measure. Taken as the outer height and width"}
     height_m: {value: 3.35, basis: source, ref: "The same statement, taken as the outer height"}
     cabin_length_m: {value: 25.91, basis: source, ref: "The same statement: a side view carries 25.91 m without saying what it measures. Taken as the length of the cabin"}
@@ -31,7 +31,7 @@ analysis:
     successor: Embraer E190-E2
     successor_below: {value: 0.11, basis: source, ref: "ICAO Environmental Report 2019: the reference aircraft of 2017 for regional jets stands 11 % below the new-type level. Research record of the technology goals, 2026-11-18, statements 1 and 2. Printed as a check; it enters no result"}
     successor_saving: {value: 0.173, basis: source, ref: "Embraer, release of 28 February 2018 on the certification of the E190-E2: a 17.3 % improvement in fuel consumption compared to the current-generation E190. The release gives no mission and no basis. Read on 2026-11-18. Printed as a check; it enters no result"}
-    successor_span_m: {value: 33.72, basis: source, ref: "Embraer, Airport Planning Manual of the E-Jets E2. Research record of the wings in service, 2026-11-18, statement 1. Used to check the rule for the fuel a wing holds"}
+    successor_span_m: {value: 33.72, basis: source, ref: "Embraer, Airport Planning Manual of the E-Jets E2. Research record of the wings in service, 2026-11-18, statement 1. Used to check the rule for the fuel a wing holds Notice to be verified under the ruling of 2026-11-30 on documents with a notice: whether this manual carries the notice that revision 24 of the manual of the Embraer 190 carries is not identified."}
     successor_wing_area_m2: {value: 103, basis: source, ref: "The same statement"}
     successor_usable_fuel_kg: {value: 13500, basis: source, ref: "The same statement"}
   propeller_reference:
@@ -59,7 +59,7 @@ analysis:
     certified_metric_kg_km: {value: 0.677, basis: source, ref: "The same records of the database"}
     certified_limit_kg_km: {value: 0.764, basis: source, ref: "The same records of the database: the new-type limit at that mass, above the range of the limit formula of the screening"}
   cabin:
-    seat_pitch_m: {value: 0.82, basis: source, ref: "Embraer, Airport Planning Manual of the Embraer 190: pitch of the standard arrangement. Research record of the sections and cabins, 2026-11-17, statement 1"}
+    seat_pitch_m: {value: 0.82, basis: source, ref: "Embraer, Airport Planning Manual of the Embraer 190: pitch of the standard arrangement. Research record of the sections and cabins, 2026-11-17, statement 1 Excluded under the ruling of 2026-11-30 on documents with a notice: revision 24 declares itself confidential and proprietary on its title page (research report of 2026-11-26 on KNOT-EWTW-AUX-001, section 8). The value stands open until a public source gives it for the same variant and conditions; it is kept so that the analysis runs, and nothing built on it is a figure of record."}
     service_area_m2: {value: 15.9, basis: assumption, note: "Floor for doors, galleys and lavatories, held equal for every section. It is what the cabin of the reference leaves beyond its 98 seats, if the 25.91 m of its side view is the cabin length"}
     flight_deck_m: {value: 3.17, basis: assumption, note: "Pressurised length ahead of the cabin: the 29.08 m of the pressurised section of the reference, less 25.91 m"}
     ends_factor: {value: 2.25, basis: assumption, note: "Length of the unpressurised nose and tail, in mean diameters. Set on the reference: 36.24 m less 29.08 m, over 3.18 m"}
@@ -69,7 +69,7 @@ analysis:
     option: A
     name: Four abreast, the cabin of the reference
     abreast: 4
-    cabin_width_m: {value: 2.74, basis: source, ref: "Embraer, Airport Planning Manual of the Embraer 190. Research record of the sections and cabins, 2026-11-17, statement 1"}
+    cabin_width_m: {value: 2.74, basis: source, ref: "Embraer, Airport Planning Manual of the Embraer 190. Research record of the sections and cabins, 2026-11-17, statement 1 Excluded under the ruling of 2026-11-30 on documents with a notice: revision 24 declares itself confidential and proprietary on its title page (research report of 2026-11-26 on KNOT-EWTW-AUX-001, section 8). The value stands open until a public source gives it for the same variant and conditions; it is kept so that the analysis runs, and nothing built on it is a figure of record."}
     height_ratio: {value: 1.113, basis: source, ref: "The same statement: 3.35 m over 3.01 m"}
     mass_factor: {value: 1.0, basis: assumption, note: "The fuselage formula as it stands"}
   - key: F5
@@ -101,7 +101,7 @@ analysis:
   - key: WA
     option: A
     name: Aspect ratio of the class
-    aspect_ratio: {value: 11.5, basis: source, ref: "Embraer, Airport Planning Manual of the E-Jets E2: the square of the span over the reference area is 11.0 and 12.0. Research record of the wings in service, 2026-11-18, statement 1"}
+    aspect_ratio: {value: 11.5, basis: source, ref: "Embraer, Airport Planning Manual of the E-Jets E2: the square of the span over the reference area is 11.0 and 12.0. Research record of the wings in service, 2026-11-18, statement 1 Notice to be verified under the ruling of 2026-11-30 on documents with a notice: whether this manual carries the notice that revision 24 of the manual of the Embraer 190 carries is not identified."}
     loading_kg_m2: {value: 560, basis: source, ref: "The jets of the class now in production carry 548 to 597 kg/m2 at maximum take-off mass. The same record, statements 1 and 2"}
     braced: false
   - key: WB
