@@ -5,7 +5,7 @@ knot:
   kind: decision-anchor
   taxonomy: ['024', '027', '029', '032', '052']
   raised_at: null
-  question: 'What powers the flight controls, the landing gear, the brakes and the other actuated functions of the eWTW: central hydraulic systems with electric pumps, local electro-hydraulic units, or electromechanical actuators — function by function?'
+  question: 'Which technology powers each actuated function of the eWTW — central hydraulic systems with electric pumps, local electro-hydraulic units, or electromechanical actuators?'
   context: >-
     The model lists actuation and utility power as an open decision. It says that the electric environmental control system does not decide the fate of hydraulics, and that the technology is allocated function by function. No record holds the decision. The propulsors of the eWTW are electric and its gas turbines drive generators; whether a turbogenerator also drives a hydraulic pump is part of the choice. The essential-loads analysis finds that the flight controls decide its total: their service, loads L09 and L10 together, is over two fifths of the nominal load, and L10, the power to move the minimum set of surfaces, is its least certain figure, an assumption that stands for that power whatever the technology. The choice of this KNOT sets that figure, the peaks the network has to give, and what stays powered after the loss of the normal sources. Each option assigns one technology to one function; a ruling selects one option for every function and may combine technologies. The research has to say what aircraft in service do function by function, what each technology weighs and draws, and what a jam and the loss of a power source ask of each.
   effectivity:
@@ -42,29 +42,197 @@ knot:
     relation: gates
     note: Actuators of retraction, braking and steering, by the technology of actuation
   options:
-  - id: A
-    text: 'central hydraulic systems, pressurised by electric motor pumps'
+  - id: FC-H
+    text: 'primary flight controls: central hydraulic systems, pressurised by electric motor pumps'
     state: open
     pbs_footprint:
     - action: create
       taxonomy: '029'
-      element: 'actuation power installation: electric motor pumps, reservoirs, accumulators and lines'
+      element: 'actuation power installation for primary flight controls: central hydraulic systems, pressurised by electric motor pumps'
       key: actuation-power-installation
-  - id: B
-    text: 'local electro-hydraulic units: electro-hydrostatic actuators and zonal power packs, with no central hydraulic lines'
+  - id: FC-L
+    text: 'primary flight controls: local electro-hydraulic units — electro-hydrostatic actuators and zonal power packs, with no central hydraulic lines'
     state: open
     pbs_footprint:
     - action: create
       taxonomy: '029'
-      element: 'actuation power installation: local electro-hydraulic units and their feeders'
+      element: 'actuation power installation for primary flight controls: local electro-hydraulic units'
       key: actuation-power-installation
-  - id: C
-    text: 'electromechanical actuators, with no hydraulic fluid'
+  - id: FC-E
+    text: 'primary flight controls: electromechanical actuators, with no hydraulic fluid'
     state: open
     pbs_footprint:
     - action: create
       taxonomy: '029'
-      element: 'actuation power installation: electromechanical actuators, their controllers and their feeders'
+      element: 'actuation power installation for primary flight controls: electromechanical actuators, their controllers and feeders'
+      key: actuation-power-installation
+  - id: SP-H
+    text: 'spoilers: central hydraulic systems, pressurised by electric motor pumps'
+    state: open
+    pbs_footprint:
+    - action: create
+      taxonomy: '029'
+      element: 'actuation power installation for spoilers: central hydraulic systems, pressurised by electric motor pumps'
+      key: actuation-power-installation
+  - id: SP-L
+    text: 'spoilers: local electro-hydraulic units — electro-hydrostatic actuators and zonal power packs, with no central hydraulic lines'
+    state: open
+    pbs_footprint:
+    - action: create
+      taxonomy: '029'
+      element: 'actuation power installation for spoilers: local electro-hydraulic units'
+      key: actuation-power-installation
+  - id: SP-E
+    text: 'spoilers: electromechanical actuators, with no hydraulic fluid'
+    state: open
+    pbs_footprint:
+    - action: create
+      taxonomy: '029'
+      element: 'actuation power installation for spoilers: electromechanical actuators, their controllers and feeders'
+      key: actuation-power-installation
+  - id: HL-H
+    text: 'high-lift devices: central hydraulic systems, pressurised by electric motor pumps'
+    state: open
+    pbs_footprint:
+    - action: create
+      taxonomy: '029'
+      element: 'actuation power installation for high-lift devices: central hydraulic systems, pressurised by electric motor pumps'
+      key: actuation-power-installation
+  - id: HL-L
+    text: 'high-lift devices: local electro-hydraulic units — electro-hydrostatic actuators and zonal power packs, with no central hydraulic lines'
+    state: open
+    pbs_footprint:
+    - action: create
+      taxonomy: '029'
+      element: 'actuation power installation for high-lift devices: local electro-hydraulic units'
+      key: actuation-power-installation
+  - id: HL-E
+    text: 'high-lift devices: electromechanical actuators, with no hydraulic fluid'
+    state: open
+    pbs_footprint:
+    - action: create
+      taxonomy: '029'
+      element: 'actuation power installation for high-lift devices: electromechanical actuators, their controllers and feeders'
+      key: actuation-power-installation
+  - id: TR-H
+    text: 'trim: central hydraulic systems, pressurised by electric motor pumps'
+    state: open
+    pbs_footprint:
+    - action: create
+      taxonomy: '029'
+      element: 'actuation power installation for trim: central hydraulic systems, pressurised by electric motor pumps'
+      key: actuation-power-installation
+  - id: TR-L
+    text: 'trim: local electro-hydraulic units — electro-hydrostatic actuators and zonal power packs, with no central hydraulic lines'
+    state: open
+    pbs_footprint:
+    - action: create
+      taxonomy: '029'
+      element: 'actuation power installation for trim: local electro-hydraulic units'
+      key: actuation-power-installation
+  - id: TR-E
+    text: 'trim: electromechanical actuators, with no hydraulic fluid'
+    state: open
+    pbs_footprint:
+    - action: create
+      taxonomy: '029'
+      element: 'actuation power installation for trim: electromechanical actuators, their controllers and feeders'
+      key: actuation-power-installation
+  - id: LG-H
+    text: 'landing-gear extension and retraction: central hydraulic systems, pressurised by electric motor pumps'
+    state: open
+    pbs_footprint:
+    - action: create
+      taxonomy: '029'
+      element: 'actuation power installation for landing-gear extension and retraction: central hydraulic systems, pressurised by electric motor pumps'
+      key: actuation-power-installation
+  - id: LG-L
+    text: 'landing-gear extension and retraction: local electro-hydraulic units — electro-hydrostatic actuators and zonal power packs, with no central hydraulic lines'
+    state: open
+    pbs_footprint:
+    - action: create
+      taxonomy: '029'
+      element: 'actuation power installation for landing-gear extension and retraction: local electro-hydraulic units'
+      key: actuation-power-installation
+  - id: LG-E
+    text: 'landing-gear extension and retraction: electromechanical actuators, with no hydraulic fluid'
+    state: open
+    pbs_footprint:
+    - action: create
+      taxonomy: '029'
+      element: 'actuation power installation for landing-gear extension and retraction: electromechanical actuators, their controllers and feeders'
+      key: actuation-power-installation
+  - id: BR-H
+    text: 'braking: central hydraulic systems, pressurised by electric motor pumps'
+    state: open
+    pbs_footprint:
+    - action: create
+      taxonomy: '029'
+      element: 'actuation power installation for braking: central hydraulic systems, pressurised by electric motor pumps'
+      key: actuation-power-installation
+  - id: BR-L
+    text: 'braking: local electro-hydraulic units — electro-hydrostatic actuators and zonal power packs, with no central hydraulic lines'
+    state: open
+    pbs_footprint:
+    - action: create
+      taxonomy: '029'
+      element: 'actuation power installation for braking: local electro-hydraulic units'
+      key: actuation-power-installation
+  - id: BR-E
+    text: 'braking: electromechanical actuators, with no hydraulic fluid'
+    state: open
+    pbs_footprint:
+    - action: create
+      taxonomy: '029'
+      element: 'actuation power installation for braking: electromechanical actuators, their controllers and feeders'
+      key: actuation-power-installation
+  - id: ST-H
+    text: 'steering: central hydraulic systems, pressurised by electric motor pumps'
+    state: open
+    pbs_footprint:
+    - action: create
+      taxonomy: '029'
+      element: 'actuation power installation for steering: central hydraulic systems, pressurised by electric motor pumps'
+      key: actuation-power-installation
+  - id: ST-L
+    text: 'steering: local electro-hydraulic units — electro-hydrostatic actuators and zonal power packs, with no central hydraulic lines'
+    state: open
+    pbs_footprint:
+    - action: create
+      taxonomy: '029'
+      element: 'actuation power installation for steering: local electro-hydraulic units'
+      key: actuation-power-installation
+  - id: ST-E
+    text: 'steering: electromechanical actuators, with no hydraulic fluid'
+    state: open
+    pbs_footprint:
+    - action: create
+      taxonomy: '029'
+      element: 'actuation power installation for steering: electromechanical actuators, their controllers and feeders'
+      key: actuation-power-installation
+  - id: DR-H
+    text: 'doors: central hydraulic systems, pressurised by electric motor pumps'
+    state: open
+    pbs_footprint:
+    - action: create
+      taxonomy: '029'
+      element: 'actuation power installation for doors: central hydraulic systems, pressurised by electric motor pumps'
+      key: actuation-power-installation
+  - id: DR-L
+    text: 'doors: local electro-hydraulic units — electro-hydrostatic actuators and zonal power packs, with no central hydraulic lines'
+    state: open
+    pbs_footprint:
+    - action: create
+      taxonomy: '029'
+      element: 'actuation power installation for doors: local electro-hydraulic units'
+      key: actuation-power-installation
+  - id: DR-E
+    text: 'doors: electromechanical actuators, with no hydraulic fluid'
+    state: open
+    pbs_footprint:
+    - action: create
+      taxonomy: '029'
+      element: 'actuation power installation for doors: electromechanical actuators, their controllers and feeders'
       key: actuation-power-installation
   criteria:
   - id: J1
@@ -160,7 +328,7 @@ knot:
     state: PROPOSED
   maturity_required: []
   assumptions:
-  - text: 'the model leaves actuation and utility power open: the electric ECS does not decide the fate of hydraulics, and the technology is allocated function by function'
+  - text: 'the model leaves actuation and utility power open: the electric ECS does not decide the fate of hydraulics, and a ruling selects one technology option for each function'
     ref:
       view: model
       ref: README §3 row 8
