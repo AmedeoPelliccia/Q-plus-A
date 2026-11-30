@@ -63,49 +63,49 @@ knot:
   - id: M1
     class: mandatory
     text: 'A module whose function is needed for the dispatch of the aeroplane or for continued safe flight is treated as an essential auxiliary power unit: Category 1, with a demonstrated envelope of altitude and airspeed for starting in flight, cold soak included'
-    source: 'EASA CS 25J901(b) and CS 25J903; CS-APU. They speak of an auxiliary power unit: no text read says what stands in their place for a module of another technology'
+    source: 'CS-25 Amendment 21, CS 25J901(b)(1), 25J903(a)(1) and (e). The reading recorded in the 2026-11-30 source note of the second AUX record confirms Category 1 and the effect of cold soak on the in-flight start envelope for an essential APU. Applicability to another technology remains open.'
     weight: null
     threshold: null
     state: PROPOSED
   - id: M2
     class: mandatory
     text: 'A turbogenerator can be restarted in flight within an established envelope of altitude and airspeed; where windmilling does not give the electrical power for ignition, a source independent of the engine-driven generating system gives it'
-    source: '14 CFR 25.903(e); the text of CS 25.903(e) is still to be read; its reach to a turbogenerator is not settled'
+    source: '14 CFR 25.903(e) and EASA CS 25.903(e)(1)–(3). The 2026-11-30 source note of the second AUX record verifies the EU text for engines, including the condition on windmilling after all engines have shut down. Applicability to an eWTW turbogenerator remains open.'
     weight: null
     threshold: null
     state: PROPOSED
   - id: M3
     class: mandatory
     text: The limits of speed, attitude and altitude of an auxiliary module used as an alternate source are established and shown
-    source: 'EASA AMC 25.1351(d), paragraph 6.2 and 6.2(a), research record of 2026-11-27, statement 28: an auxiliary power unit that runs over an adequate flight envelope may be a source not limited in time, if its start in flight is adequate and assured, and the operating limits of such sources are taken into account. That paragraph 6.2 names speed, attitude and altitude is as reported by the audit of 2026-11-30; the reading of statement 28 does not settle it. The envelope of the eWTW is still to be shown'
+    source: 'EASA AMC 25.1351(d) §§6.2 and 6.2(a), second AUX record, statement 28 and 2026-11-30 source note. Section 6.2 identifies speed, attitude and altitude as possible limitations on a non-time-limited alternate source. Section 6.2(a) addresses an APU credited in flight, including the effect of an unsuccessful start on the battery supplying critical loads. The eWTW envelope awaits demonstration.'
     weight: null
     threshold: null
     state: PROPOSED
   - id: M4
     class: mandatory
     text: A lithium battery that starts a turbogenerator or an auxiliary module is installed under the conditions the authority sets for such batteries, and the failure of one cell is contained
-    source: 'FAA special conditions 25-359-SC and NTSB/AIR-14/01, as the precedent; EASA NPA 2026-03, item 14, a proposal for energy storage of any chemistry, not in force (research record of 2026-11-27, statement 30); not a quotation of a rule'
+    source: 'FAA special conditions 25-359-SC for the Boeing 787-8 and NTSB/AIR-14/01, finding 2, are precedents. EASA NPA 2026-03, item 14, is a proposal. See statement 30 and the 2026-11-30 source note in the second AUX record. Containment of a cell failure is a proposed programme criterion.'
     weight: null
     threshold: null
     state: PROPOSED
   - id: M5
     class: mandatory
     text: The supply of the stand does not depend on refuelling with a machine running, unless procedures for it are approved by the authority
-    source: 'CAT.OP.MPA.200, read in its UK text, which names an engine; the text of the Union is still to be read, and no text read says whether it reaches an auxiliary module or a turbogenerator in a ground mode'
+    source: 'Regulation (EU) No 965/2012, Annex IV, CAT.OP.MPA.200(a)–(c), consolidated 2026-02-22. The 2026-11-30 source note of the second AUX record verifies the EU text for refuelling with an engine running or rotors turning. Applicability to an auxiliary module or a turbogenerator in ground mode remains open.'
     weight: null
     threshold: null
     state: PROPOSED
   - id: M6
     class: mandatory
     text: The supply of the stand meets the limits on running time and on noise that the airports of the network publish
-    source: 'AIP entries, as at Schiphol, at Zurich (research record of 2026-11-27, statement 2) and at Alicante-Elche (statement 26); ICAO Doc 9889; ICAO Annex 16, Volume I, Attachment C, whose levels are still to be read. They speak of auxiliary power units: no text read says whether they reach a turbogenerator in a ground mode'
+    source: 'AIP entries at Schiphol, Zurich (second AUX record, statement 2) and Alicante-Elche (statement 26). The 2026-11-30 source note checks local operating restrictions at Schiphol and Alicante-Elche. The levels in ICAO Annex 16, Volume I, Attachment C, cited alongside Doc 9889, and the local applicability to a turbogenerator in ground mode remain to be checked.'
     weight: null
     threshold: null
     state: PROPOSED
   - id: M7
     class: mandatory
     text: No person at the stand is exposed to the intake, the exhaust or a rotating part of a running machine, and a running machine is attended from the flight deck
-    source: 'derived from the limits of hotel mode as AAIB-28713 gives them, and from the four events of hotel mode that ATR reports (research record of 2026-11-27, statement 17); a precedent, not a quotation of a rule'
+    source: 'UK AAIB-28713, flight deck attendance during ATR hotel mode, and the four engine starts reported in the ATR Flight Safety article (second AUX record, statement 17). The 2026-11-30 source note verifies both precedents. Extension to other installations is a proposed programme criterion.'
     weight: null
     threshold: null
     state: PROPOSED

@@ -12,6 +12,8 @@ For each aircraft the screening gives two measures. The fuel on the scoring miss
 
 This is a screening of first order. It recommends no option and states no conformity with any rule.
 
+**Source review, 2026-11-30.** The [file-by-file review](source-review_2026-11-30.tsv) traces the comparison inputs at commit `78ddb1d1`. Current dispositions are in [configuration.yaml](configuration.yaml). The standard-layout seat pitch, chart Mach and chart reserve still need equivalent sources. Treat dependent outputs as provisional. In particular the E190-E2 tank comparison requires confirmation of the fuel mass and density for the configuration used.
+
 ---
 
 ## What it shows

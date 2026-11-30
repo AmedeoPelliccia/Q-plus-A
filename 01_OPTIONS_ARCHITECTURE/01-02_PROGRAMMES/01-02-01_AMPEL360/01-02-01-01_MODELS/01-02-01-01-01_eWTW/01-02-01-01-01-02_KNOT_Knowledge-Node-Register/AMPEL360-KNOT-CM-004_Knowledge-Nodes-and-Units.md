@@ -17,6 +17,10 @@ This convention governs how the eWTW model records what it must decide or satisf
 
 Both definitions come from [AEROSPACEMODEL] (`00_META/glossary/terms.md`, `00_META/schemas/`), restated by the authority on 2026-11-08.
 
+**Class D evidence** identifies an assumption, forecast or numerical estimate controlled by assumptions still awaiting validation for the stated application. Record the conditions, input provenance, uncertainty or missing bounds, and the observation that could validate the value. A replay establishes the calculation at those inputs. Use the result for screening and sensitivity until evidence supports its use for sizing or allocation. This qualifier describes a claim independently of its KNU deliverable type, review state and technology readiness level.
+
+**Research inputs (RIN)** are the admissible source files deposited for a KNOT research record. The eWTW EBS indexes the bundle as `RIN-EWTW-<topic>-<number>`. Its manifest identifies the version or issue when known, provenance, SHA-256 of each deposited file, and any omissions and reasons. Acceptance of a claim and independence of readings are recorded in the assessment.
+
 ## 3. Kinds of KNOT
 
 | Kind | Meaning |
@@ -124,6 +128,7 @@ Configuration decisions are `LC-B` deliverables (registry §3): a KNOT is worked
 | 1, second revision of 2026-11-14 | Rule 6: a ruling may defer the choice that remains to another KNOT that holds the same choice. The KNOT is `DEFERRED`, names the other in `closed_with`, and is ruled with it. Found when rulings R1 and R2 of `KNOT-EWTW-NRG-001` left three KNOTs with one open choice. `tools/knot_check.py` 0.1.5 checks it, and prints the obligations with no chapter |
 | 1, revision of 2026-11-16 | Rule 19, the north star: by decision of the authority the more ecological option prevails over time and cost among the options that meet what is never traded. The criterion record gains `precedence` and `north_star`, and the `threshold` of an ordered criterion is its margin. A floor of service is a mandatory criterion. `tools/knot_check.py` 0.1.6 checks the order, and that no decision anchor is scored without a north-star criterion |
 | 1, revision of 2026-11-30 | Rule 4: a ruling may retain more than one option, each allocated to a set of functions or of surfaces, with a matrix of function, option, evidence and effect on the PBS (decision of the authority) |
+| 1, second revision of 2026-11-30 | Define Class D for research claims and the eWTW RIN prefix for deposited inputs |
 | 1, second revision of 2026-11-16 | The acronym is fixed by the authority: KNOT stands for Knowledge Thread. No rule changes. Folder and file names keep the earlier words |
 
 [AEROSPACEMODEL]: https://github.com/AmedeoPelliccia/AEROSPACEMODEL

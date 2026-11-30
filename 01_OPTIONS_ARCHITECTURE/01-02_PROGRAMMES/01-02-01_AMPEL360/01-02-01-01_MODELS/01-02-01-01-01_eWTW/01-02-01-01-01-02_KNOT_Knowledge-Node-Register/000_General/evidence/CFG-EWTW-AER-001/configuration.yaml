@@ -14,16 +14,16 @@ analysis:
   floor_speed_kt: {value: 360, basis: decision, ref: "Criterion M4 of KNOT-EWTW-CRZ-001, proposed: the floor of service"}
   reference:
     aircraft: Embraer 190
-    length_m: {value: 36.24, basis: source, ref: "Embraer, Airport Planning Manual of the Embraer 190, APM-1901, revision 24. Research record of the sections and cabins, 2026-11-17, statement 1 Excluded under the ruling of 2026-11-30 on documents with a notice: revision 24 declares itself confidential and proprietary on its title page (research report of 2026-11-26 on KNOT-EWTW-AUX-001, section 8). The value stands open until a public source gives it for the same variant and conditions; it is kept so that the analysis runs, and nothing built on it is a figure of record."}
-    width_m: {value: 3.01, basis: source, ref: "The same statement: a figure of the cross-section carries 3.35 m and 3.01 m without saying what they measure. Taken as the outer height and width"}
-    height_m: {value: 3.35, basis: source, ref: "The same statement, taken as the outer height"}
-    cabin_length_m: {value: 25.91, basis: source, ref: "The same statement: a side view carries 25.91 m without saying what it measures. Taken as the length of the cabin"}
-    span_m: {value: 28.72, basis: source, ref: "The same manual: span over the winglets. Research record of the wings and span limits, 2026-11-17, statement 1"}
-    wing_area_m2: {value: 92.5, basis: source, ref: "The same statement: wing reference area"}
+    length_m: {value: 36.24, basis: source, ref: "UK Civil Aviation Authority, UK.TC.A.00071, issue 10, 28 January 2026 (https://www.caa.co.uk/Documents/Download/3934/ca692457-336e-4190-840e-cd26cf498935/3880), section 2, III.5, p. 9. Overall length of ERJ 190-100. This public source replaces the excluded APM-1901 revision 24 for this field."}
+    width_m: {value: 3.01, basis: source, ref: "Open under the ruling of 2026-11-30. Statement 1 of the 2026-11-17 sections and cabins record interpreted a dimension in APM-1901 revision 24 as outer width. The edition is excluded. This screening retains the value pending an admissible, labelled outer width."}
+    height_m: {value: 3.35, basis: source, ref: "Open under the ruling of 2026-11-30. The outer height was interpreted from the same excluded section drawing as the outer width. Outputs using either dimension remain screening results."}
+    cabin_length_m: {value: 25.91, basis: source, ref: "Amelia, aircraft data sheet for E190 F-HDRK, p. 1, main cabin dimensions (https://corporate.flyamelia.com/wp-content/uploads/2025/08/E190-F-HDRK.pdf). The operator identifies this dimension as main cabin length."}
+    span_m: {value: 28.72, basis: source, ref: "UK Civil Aviation Authority, UK.TC.A.00071, issue 10, 28 January 2026 (https://www.caa.co.uk/Documents/Download/3934/ca692457-336e-4190-840e-cd26cf498935/3880), section 2, III.5, p. 9. ERJ 190-100 span."}
+    wing_area_m2: {value: 92.5, basis: source, ref: "UK CAA UK.TC.A.00071 issue 10, section 2, III.5, p. 9 (publication link under length_m). ERJ 190-100 wing area is 92.53 square metres, rounded here to one decimal place."}
     zero_fuel_kg: {value: 40800, basis: source, ref: "Embraer, specification sheet of the Embraer 190: maximum zero-fuel mass of the LR. Research record of the fuel location, 2026-11-15, statement 3"}
     usable_fuel_kg: {value: 12971, basis: source, ref: "The same statement: maximum usable fuel"}
     sweep_deg: {value: 23, basis: assumption, note: "Sweep of the half-chord line of the reference wing. Not read at a source"}
-    cruise_mach: {value: 0.78, basis: source, ref: "The jet point of the cruise-point screening: the Mach number of the payload and range charts of the type"}
+    cruise_mach: {value: 0.78, basis: source, ref: "P4 of CRP-EWTW-CRZ-001 uses the Mach number ascribed to the payload–range curves of the E190. The source edition and its notice remain unverified. Results that use this value remain screening results."}
     cruise_altitude_ft: {value: 35000, basis: assumption, note: "The altitude of the jet point of the cruise-point screening"}
     wing_relief: {value: 0.95, basis: source, ref: "Scholz, Aircraft Design lecture notes, chapter 10, after Torenbeek: 5 % off the wing mass for two engines on the wing. Research record of the wings in service, 2026-11-18, statement 5"}
     power_plant_share: {value: 0.0926, basis: source, ref: "Lissys, mass estimation of the Piano design tool: the power plant of its sample aircraft over its take-off mass. Research record of the structural mass, 2026-11-18, statement 1"}
@@ -31,9 +31,9 @@ analysis:
     successor: Embraer E190-E2
     successor_below: {value: 0.11, basis: source, ref: "ICAO Environmental Report 2019: the reference aircraft of 2017 for regional jets stands 11 % below the new-type level. Research record of the technology goals, 2026-11-18, statements 1 and 2. Printed as a check; it enters no result"}
     successor_saving: {value: 0.173, basis: source, ref: "Embraer, release of 28 February 2018 on the certification of the E190-E2: a 17.3 % improvement in fuel consumption compared to the current-generation E190. The release gives no mission and no basis. Read on 2026-11-18. Printed as a check; it enters no result"}
-    successor_span_m: {value: 33.72, basis: source, ref: "Embraer, Airport Planning Manual of the E-Jets E2. Research record of the wings in service, 2026-11-18, statement 1. Used to check the rule for the fuel a wing holds Notice to be verified under the ruling of 2026-11-30 on documents with a notice: whether this manual carries the notice that revision 24 of the manual of the Embraer 190 carries is not identified."}
-    successor_wing_area_m2: {value: 103, basis: source, ref: "The same statement"}
-    successor_usable_fuel_kg: {value: 13500, basis: source, ref: "The same statement"}
+    successor_span_m: {value: 33.72, basis: source, ref: "UK CAA UK.TC.A.00071 issue 10, section 4, III.5, p. 27 (publication link under length_m). ERJ 190-300 (E190-E2) span, used in the wing fuel-capacity check."}
+    successor_wing_area_m2: {value: 103, basis: source, ref: "UK CAA UK.TC.A.00071 issue 10, section 4, III.5, p. 27 (publication link under length_m). ERJ 190-300 wing area."}
+    successor_usable_fuel_kg: {value: 13500, basis: source, ref: "Open. The 2026-11-18 wings record, statement 1, gave this fuel mass from an edition whose notice is unverified. The public Embraer E190-E2 specification gives 13,690 kg of maximum usable fuel at 0.803 kg/L and separately lists 13,500 kg as maximum payload (https://www.embraer.com/media/f03fbigd/e190-e2_spec.pdf, p. 2). The fuel-capacity check using the retained value is provisional until configuration and density are reconciled."}
   propeller_reference:
     aircraft: ATR 72
     length_m: {value: 27.17, basis: source, ref: "ATR, page of the ATR 72-600. Research record of the sections and cabins, 2026-11-17, statement 2"}
@@ -60,17 +60,17 @@ analysis:
     certified_limit_kg_km: {value: 0.764, basis: source, ref: "The same records of the database: the new-type limit at that mass, above the range of the limit formula of the screening"}
   cabin:
     seat_pitch_m: {value: 0.82, basis: source, ref: "Embraer, Airport Planning Manual of the Embraer 190: pitch of the standard arrangement. Research record of the sections and cabins, 2026-11-17, statement 1 Excluded under the ruling of 2026-11-30 on documents with a notice: revision 24 declares itself confidential and proprietary on its title page (research report of 2026-11-26 on KNOT-EWTW-AUX-001, section 8). The value stands open until a public source gives it for the same variant and conditions; it is kept so that the analysis runs, and nothing built on it is a figure of record."}
-    service_area_m2: {value: 15.9, basis: assumption, note: "Floor for doors, galleys and lavatories, held equal for every section. It is what the cabin of the reference leaves beyond its 98 seats, if the 25.91 m of its side view is the cabin length"}
-    flight_deck_m: {value: 3.17, basis: assumption, note: "Pressurised length ahead of the cabin: the 29.08 m of the pressurised section of the reference, less 25.91 m"}
-    ends_factor: {value: 2.25, basis: assumption, note: "Length of the unpressurised nose and tail, in mean diameters. Set on the reference: 36.24 m less 29.08 m, over 3.18 m"}
-    wall_m: {value: 0.135, basis: assumption, note: "Outer width less cabin width, halved, on the reference: 3.01 m and 2.74 m. Held for every section"}
+    service_area_m2: {value: 15.9, basis: assumption, note: "Floor for doors, galleys and lavatories, held equal for every section. Derived from the reference cabin length and the historical 98-seat layout. Its standard seat pitch remains open."}
+    flight_deck_m: {value: 3.17, basis: assumption, note: "Pressurised length ahead of the cabin. The calculation subtracts the operator's 25.91 m cabin length from 29.08 m of pressurised section, whose underlying source is excluded. The result remains open."}
+    ends_factor: {value: 2.25, basis: assumption, note: "Length of the unpressurised nose and tail, in mean diameters. Uses the reference overall length, the open pressurised length and the assumed mean diameter; provisional."}
+    wall_m: {value: 0.135, basis: assumption, note: "Outer width less cabin width, halved, on the reference and held for every section. Outer width remains open; a public cabin width alone does not establish wall thickness."}
   sections:
   - key: F4
     option: A
     name: Four abreast, the cabin of the reference
     abreast: 4
-    cabin_width_m: {value: 2.74, basis: source, ref: "Embraer, Airport Planning Manual of the Embraer 190. Research record of the sections and cabins, 2026-11-17, statement 1 Excluded under the ruling of 2026-11-30 on documents with a notice: revision 24 declares itself confidential and proprietary on its title page (research report of 2026-11-26 on KNOT-EWTW-AUX-001, section 8). The value stands open until a public source gives it for the same variant and conditions; it is kept so that the analysis runs, and nothing built on it is a figure of record."}
-    height_ratio: {value: 1.113, basis: source, ref: "The same statement: 3.35 m over 3.01 m"}
+    cabin_width_m: {value: 2.74, basis: source, ref: "Qantas, E190-100 fleet specifications, cabin width (https://www.qantas.com/en-au/onboard/fleet/e190). Also reported for F-HDRK by Amelia (publication link under reference.cabin_length_m). These operator sources replace APM-1901 revision 24 for this field."}
+    height_ratio: {value: 1.113, basis: source, ref: "Provisional ratio of the two open external fuselage dimensions in reference.height_m and reference.width_m. Results that depend on this ratio remain screening results."}
     mass_factor: {value: 1.0, basis: assumption, note: "The fuselage formula as it stands"}
   - key: F5
     option: B
@@ -101,7 +101,7 @@ analysis:
   - key: WA
     option: A
     name: Aspect ratio of the class
-    aspect_ratio: {value: 11.5, basis: source, ref: "Embraer, Airport Planning Manual of the E-Jets E2: the square of the span over the reference area is 11.0 and 12.0. Research record of the wings in service, 2026-11-18, statement 1 Notice to be verified under the ruling of 2026-11-30 on documents with a notice: whether this manual carries the notice that revision 24 of the manual of the Embraer 190 carries is not identified."}
+    aspect_ratio: {value: 11.5, basis: source, ref: "UK CAA UK.TC.A.00071 issue 10, sections 4 and 5, III.5, pp. 27 and 35 (publication link under reference.length_m). For E190-E2 and E195-E2 the respective spans are 33.72 and 35.124 m and each wing area is 103 square metres. Their squared spans divided by area give 11.0392 and 11.9776. This screening takes their midpoint, 11.5084, rounded to 11.5."}
     loading_kg_m2: {value: 560, basis: source, ref: "The jets of the class now in production carry 548 to 597 kg/m2 at maximum take-off mass. The same record, statements 1 and 2"}
     braced: false
   - key: WB
