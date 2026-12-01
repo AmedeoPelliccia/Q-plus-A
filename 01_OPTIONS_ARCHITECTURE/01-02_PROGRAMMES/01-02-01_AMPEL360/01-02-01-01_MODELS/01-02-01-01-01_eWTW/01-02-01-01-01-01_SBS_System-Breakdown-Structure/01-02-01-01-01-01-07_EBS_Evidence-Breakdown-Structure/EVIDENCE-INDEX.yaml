@@ -815,3 +815,70 @@ rows:
       - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-NRG-001.yaml
       - 01-02-01-01-01-01-09_ReqBS_Requirements-Breakdown-Structure/eWTW-ReqBS-000_Aircraft-Requirements/REQUIREMENT-CANDIDATES_EWTW-000.yaml
       - 01-02-01-01-01-01-05_RBS_Risk-Breakdown-Structure/eWTW-RBS-000_Aircraft-Risks/RISK-CANDIDATES_EWTW-000.yaml
+
+  - class: analysis-or-test-record
+    subject: KNOT-EWTW-AER-001
+    path: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/KNOT-EWTW-AER-001_propeller-aircraft-drag-and-braced-wings_2026-12-01.md
+    status: on-disk
+    note: >
+      Research record: drag of a propeller aircraft at Mach 0.6 and the braced or folding wing
+      of 40 m, as accepted on review from one report of 2026-12-01 on the brief of issue 77.
+      Twenty-seven statements, six read by two readers and one in part, three recomputed; eight
+      findings of absence; five items not accepted. It serves KNU-EWTW-AER-001-01 and
+      KNU-EWTW-WNG-001-01. The reviewer did not produce the report.
+    citedBy:
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-AER-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/057_Wings/KNOT-EWTW-WNG-001.yaml
+
+  - class: analysis-or-test-record
+    subject: KNOT-EWTW-PRP-001
+    path: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/KNOT-EWTW-PRP-001_propeller-at-the-cruise-point_2026-12-01.md
+    status: on-disk
+    note: >
+      Research record: the propeller at Mach 0.61 and 31,000 ft, megawatt motors and noise, as
+      accepted on review from one report of 2026-12-01 on the brief of issue 78. Twenty-six
+      statements, two read by two readers and three in part, five recomputed; six findings of
+      absence; four items not accepted. It serves KNU-EWTW-PRP-001-02 and -03. The reviewer did
+      not produce the report.
+    citedBy:
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-PRP-001.yaml
+
+  - class: analysis-or-test-record
+    subject: KNOT-EWTW-PRP-001
+    path: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/KNOT-EWTW-PRP-001_mass-efficiency-and-heat-of-the-chain_2026-12-01.md
+    status: on-disk
+    note: >
+      Research record: installed mass, efficiency and heat rejection of an electrical propulsion
+      chain of 8 to 10 MW, as accepted on review from one report of 2026-12-01 on the brief of
+      issue 79. Twenty-eight statements, seven read by two readers and four in part, four
+      recomputed; seven findings of absence; seven items not accepted. It serves
+      KNU-EWTW-PRP-001-03, KNU-EWTW-SRC-001-02 and KNU-EWTW-MAS-001-02. The reviewer did not
+      produce the report.
+    citedBy:
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-PRP-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-SRC-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-MAS-001.yaml
+
+  - class: analysis-or-test-record
+    subject: KNOT-EWTW-AER-001
+    path: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/RIN-EWTW-AER-001/README.md
+    status: on-disk
+    note: >
+      Inputs of the research record of 2026-12-01 on drag and braced wings, deposited byte for
+      byte: the report on the brief of issue 77. Not a research record and not a figure of
+      record.
+    citedBy:
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/README.md
+
+  - class: analysis-or-test-record
+    subject: KNOT-EWTW-PRP-001
+    path: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/RIN-EWTW-PRP-001/README.md
+    status: on-disk
+    note: >
+      Inputs of the two research records of 2026-12-01 on the propeller and on the chain,
+      deposited byte for byte: the reports on the briefs of issues 78 and 79, with the script
+      that recomputes the arithmetic of the three reports and the script that computes their
+      effects on the margin of the working reference. Not a research record and not a figure of
+      record.
+    citedBy:
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/README.md

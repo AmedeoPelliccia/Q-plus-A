@@ -108,6 +108,8 @@ knot:
     evidence_refs:
     - view: EBS
       ref: 000_General/evidence/CFG-EWTW-AER-001/README.md
+    - view: EBS
+      ref: 000_General/evidence/KNOT-EWTW-PRP-001_mass-efficiency-and-heat-of-the-chain_2026-12-01.md
   - knu_id: KNU-EWTW-MAS-001-03
     title: 'Structural technologies and the mass they are allowed'
     knu_class: ANALYSIS_PACKAGE

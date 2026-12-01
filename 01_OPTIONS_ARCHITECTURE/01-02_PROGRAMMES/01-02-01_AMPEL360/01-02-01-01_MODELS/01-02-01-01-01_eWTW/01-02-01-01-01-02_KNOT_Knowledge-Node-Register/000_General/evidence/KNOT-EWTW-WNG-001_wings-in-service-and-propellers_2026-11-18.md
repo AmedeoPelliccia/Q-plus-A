@@ -27,7 +27,7 @@ This record adds to the record of 2026-11-17, and corrects one of its consequenc
 
 | # | Statement |
 |---|---|
-| 7 | No figure for the braced wing of statement 6: the article is behind a paywall, and no report of the project was read |
+| 7 | No figure for the braced wing of statement 6: the article is behind a paywall, and no report of the project was read. *Note of 2026-12-01: a paper on an 80-seat turboprop that a research report places in a project of Clean Aviation was read by two readers; its table of masses does not add up ([record of 2026-12-01](KNOT-EWTW-AER-001_propeller-aircraft-drag-and-braced-wings_2026-12-01.md), statements 7 and 8)* |
 | 8 | No aerodynamic result of the flight campaign of statement 4, in what was read |
 | 9 | No test of wingtip propellers at the Reynolds number, the aspect ratio or the power of an aircraft of 100 seats |
 
