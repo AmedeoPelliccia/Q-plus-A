@@ -74,7 +74,7 @@ class TurbogeneratorFigures(unittest.TestCase):
     def test_committed_analysis_passes_and_its_readme_is_current(self):
         bad, lines = tg.run(TGF, REG, "check")
         self.assertEqual(bad, [])
-        self.assertTrue(lines[0].startswith("TGF-EWTW-GEN-001 0.1.0 for KNOT-EWTW-GEN-001: 38 figures, 8 of them assumptions"))
+        self.assertTrue(lines[0].startswith("TGF-EWTW-GEN-001 0.1.1 for KNOT-EWTW-GEN-001: 38 figures, 8 of them assumptions"))
         self.assertTrue(lines[0].endswith("27 by two readers, 2 by the reviewer alone, 1 as reported; rule failures: none"))
 
     def test_rule_is_the_rule_of_the_screening(self):
@@ -96,21 +96,23 @@ class TurbogeneratorFigures(unittest.TestCase):
         self.assertAlmostEqual(tg.air(5000, 20, kt=0)[1], standard(5000)[1] / math.sqrt(standard(5000)[0] + 20 / 288.15), places=6)
         self.assertLess(tg.air(5000, 20, kt=0)[1], tg.air(5000, 0, kt=0)[1])   # warmer air, less of it
 
+    CRUISE = 5.808042                                                                   # MW at the shafts of the gas turbines, 2026-12-01
+
     def test_working_reference(self):
         r = self.result()["reference"]
         self.assertAlmostEqual(r["mach"], 0.6135, places=3)
         self.assertAlmostEqual(r["rule"], 0.3976, places=3)
-        self.assertAlmostEqual(r["sea_level_mw"], 5.6 / rule(31000, 360), places=3)
-        self.assertAlmostEqual(r["sea_level_mw"], 14.1, places=1)
+        self.assertAlmostEqual(r["sea_level_mw"], self.CRUISE / rule(31000, 360), places=3)
+        self.assertAlmostEqual(r["sea_level_mw"], 14.607, places=3)                 # at the shafts
 
     def test_nearest_tabulated_point(self):
         nasa, cots = (t["near"] for t in self.result()["tables"])
         self.assertEqual((nasa["altitude_ft"], nasa["kt"]), (30000, 350))
-        self.assertAlmostEqual(nasa["rated_mw"], 5.6 * 7500 / 3294, places=6)          # 12.75
-        self.assertAlmostEqual(cots["rated_mw"], 5.6 * 7500 / 3303, places=6)          # 12.72
-        self.assertAlmostEqual(nasa["continuous_mw"], 5.6 * 5896 / 3294, places=6)     # 10.02
-        self.assertAlmostEqual(cots["continuous_mw"], 5.6 * 5900 / 3303, places=6)     # 10.00
-        self.assertAlmostEqual(nasa["by_rule_mw"], 5.6 / rule(30000, 350), places=3)   # 13.7
+        self.assertAlmostEqual(nasa["rated_mw"], self.CRUISE * 7500 / 3294, places=6)       # 13.22
+        self.assertAlmostEqual(cots["rated_mw"], self.CRUISE * 7500 / 3303, places=6)       # 13.19
+        self.assertAlmostEqual(nasa["continuous_mw"], self.CRUISE * 5896 / 3294, places=6)  # 10.40
+        self.assertAlmostEqual(cots["continuous_mw"], self.CRUISE * 5900 / 3303, places=6)  # 10.37
+        self.assertAlmostEqual(nasa["by_rule_mw"], self.CRUISE / rule(30000, 350), places=3)  # 14.2
         self.assertAlmostEqual(nasa["carried_mw"], nasa["rated_mw"] * rule(30000, 350) / rule(31000, 360), places=3)
 
     def test_tables_against_the_rule(self):
@@ -236,7 +238,7 @@ class TurbogeneratorFigures(unittest.TestCase):
         self.fails("the generated section differs from the output", "check")
         bad, _ = tg.run(self.folder, self.reg, "write")
         self.assertEqual(bad, [])
-        self.assertIn("6.0 MW at the gas turbines", (self.folder / "README.md").read_text(encoding="utf-8"))
+        self.assertIn("6.000 MW at the shafts of the gas turbines", (self.folder / "README.md").read_text(encoding="utf-8"))
         self.assertEqual(tg.run(self.folder, self.reg, "check")[0], [])
 
 

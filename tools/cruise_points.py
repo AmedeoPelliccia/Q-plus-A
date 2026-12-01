@@ -89,6 +89,7 @@ def validate(a, knot, missions):
     bad += ["cabin_altitude_ft is a figure between 0 and 15,000 ft"] * (not figure(a["cabin_altitude_ft"], -1, 15000))
     gas = a["gas_turbine"]
     bad += [f"gas_turbine: the rule is `{RULE}`, an assumption with a note"] * (not (isinstance(gas, dict) and gas.get("rule") == RULE and gas.get("basis") == "assumption" and rp.has_text(gas.get("note"))))
+    bad += ["gas_turbine: generator_efficiency is a figure between 0 and 1, from the shaft to the terminals"] * (not (isinstance(gas, dict) and figure(gas.get("generator_efficiency"), 0, 1)))
     co2 = a["co2_metric"]
     sourced = lambda x: isinstance(x, dict) and x.get("basis") == "source" and rp.has_text(x.get("ref"))
     if not (isinstance(co2, dict) and all(k in co2 for k in ("cabin_area_m2", "cabin_exponent", "reference_masses", "limit", "margins", "objective"))):
@@ -168,6 +169,7 @@ def compute(a, missions):
         shaft = mc.G * v / (base.p["lift_to_drag"] * p["propulsor_efficiency"]["value"]) / 1000          # at the propulsor shaft
         row = {"point": p, "mach": v / sound, "tas": v, "pressure": pressure, "flights": flights, "requirement": requirement["key"],
                "cruise": shaft / base.p["electric_chain_efficiency"], "takeoff": base.p["takeoff_kw_per_kg"], "air": air_flow(t, pressure, v / sound),
+               "turbines": shaft / base.p["electric_chain_efficiency"] / a["gas_turbine"]["generator_efficiency"]["value"],            # at the shafts of the gas turbines
                "ratio": max(cabin / pressure, 1.0), "work": CP * t * (max(cabin / pressure, 1.0) ** ((GAMMA - 1) / GAMMA) - 1) / 1000,
                "inception": inception(a["insulation"]["table"], pressure / 100)}
         co2, mtom = a["co2_metric"], flights[requirement["key"]]["mass"]                      # the take-off mass of the requirement mission stands for the maximum
@@ -224,13 +226,15 @@ def render(a, missions, rows):
     lines += ["", "### Gas turbines: the cruise power referred to sea level", "",
               "A gas turbine held at one point of its map takes in air in proportion to the total pressure at its inlet and to the inverse of the square root of the total temperature. "
               "The second column is that air flow at the cruise point against the flow at sea level and at rest, in the standard atmosphere, behind an inlet that loses nothing. "
-              "The cruise power divided by it is the power at sea level of machines that give the same work for each kilogram of air at both conditions. "
-              "That rule is an assumption of this screening, of first order. It is not the fall of power of a machine, and none is on record for a turbogenerator.", "",
-              "| Point | Air flow against sea level at rest | Cruise, MW | Referred to sea level, MW | Against take-off power |", "|---|---|---|---|---|"]
+              f"The cruise power at the terminals of the generators is that of the section above; the gas turbines give it through generators at {a['gas_turbine']['generator_efficiency']['value']:.2f}, "
+              "so their shafts carry it divided by that. The power at the shafts divided by the air flow is the power at sea level of machines that give the same work for each kilogram of air at both conditions. "
+              "That rule is an assumption of this screening, of first order. It is not the fall of power of a machine, and none is on record for a turbogenerator. "
+              "The take-off power of the mission screening names no boundary: the last column divides the cruise referred to sea level by it on one boundary, and holds as long as both take the same conversion.", "",
+              "| Point | Air flow against sea level at rest | Cruise at the terminals, MW | Cruise at the shafts, MW | Shafts referred to sea level, MW | Against take-off power, on one boundary |", "|---|---|---|---|---|---|"]
     for r in rows:
         mass = r["flights"][r["requirement"]]["mass"]
-        mw = ("—", "—") if mass is None else (f"{r['cruise'] * mass / 1000:.1f}", f"{r['cruise'] / r['air'] * mass / 1000:.1f}")
-        lines.append(f"| `{r['point']['key']}` | {r['air']:.0%} | {mw[0]} | {mw[1]} | {r['cruise'] / r['air'] / r['takeoff']:.0%} |")
+        mw = ("—", "—", "—") if mass is None else (f"{r['cruise'] * mass / 1000:.1f}", f"{r['turbines'] * mass / 1000:.1f}", f"{r['turbines'] / r['air'] * mass / 1000:.1f}")
+        lines.append(f"| `{r['point']['key']}` | {r['air']:.0%} | {mw[0]} | {mw[1]} | {mw[2]} | {r['cruise'] / r['air'] / r['takeoff']:.0%} |")
     for r in rows:
         if "published" in r:
             q, pub = r["published"], r["point"]["published"]

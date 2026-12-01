@@ -59,7 +59,7 @@ class CruisePoints(unittest.TestCase):
     def test_committed_analysis_passes_and_its_readme_is_current(self):
         bad, lines = cp.run(CRP, REG, "check")
         self.assertEqual(bad, [])
-        self.assertEqual(lines[0], "CRP-EWTW-CRZ-001 0.3.0 for KNOT-EWTW-CRZ-001: 4 points on 3 missions of MSN-EWTW-NRG-001 0.3.0; "
+        self.assertEqual(lines[0], "CRP-EWTW-CRZ-001 0.3.1 for KNOT-EWTW-CRZ-001: 4 points on 3 missions of MSN-EWTW-NRG-001 0.3.0; "
                                    "29 figures, 6 of them assumptions; rule failures: none")
 
     def test_standard_atmosphere_matches_its_table(self):
@@ -133,8 +133,10 @@ class CruisePoints(unittest.TestCase):
         _, lines = cp.run(self.crp, self.reg)
         row = next(l for l in lines if l.startswith("| `P2` | 50% |"))
         mass = rows["P2"]["flights"]["L"]["mass"]
+        self.assertAlmostEqual(rows["P2"]["turbines"], rows["P2"]["cruise"] / 0.97, places=9)                          # the shafts carry the generator loss
         self.assertEqual([x.strip() for x in row.strip("|").split("|")][2:],
-                         [f"{rows['P2']['cruise'] * mass / 1000:.1f}", f"{rows['P2']['cruise'] * mass / 1000 / rows['P2']['air']:.1f}", "158%"])
+                         [f"{rows['P2']['cruise'] * mass / 1000:.1f}", f"{rows['P2']['cruise'] / 0.97 * mass / 1000:.1f}",
+                          f"{rows['P2']['cruise'] / 0.97 * mass / 1000 / rows['P2']['air']:.1f}", "158%"])
         self.assertAlmostEqual(rows["P2"]["published"]["sea_level_shp"], 7894 / rows["P2"]["air"], places=6)   # 15,700 shp
         self.assertAlmostEqual(rows["P2"]["published"]["sea_level_shp"] / 9160, 1.72, delta=0.01)
 
@@ -147,6 +149,12 @@ class CruisePoints(unittest.TestCase):
         self.fails("missing section gas_turbine")
 
     # the carbon dioxide metric against the minimum objective
+    def test_generator_efficiency_is_declared(self):
+        self.edit(lambda a: a["gas_turbine"].pop("generator_efficiency"))
+        self.fails("gas_turbine: generator_efficiency is a figure between 0 and 1, from the shaft to the terminals")
+        self.edit(lambda a: a["gas_turbine"].update(generator_efficiency={"value": 1.2, "basis": "assumption"}))
+        self.fails("gas_turbine: generator_efficiency is a figure between 0 and 1, from the shaft to the terminals")
+
     def test_carbon_dioxide_metric_by_hand(self):
         rows, _ = self.rows()
         c = rows["P2"]["co2"]
