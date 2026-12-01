@@ -25,7 +25,7 @@ MODEL = pathlib.Path("01_OPTIONS_ARCHITECTURE/01-02_PROGRAMMES/01-02-01_AMPEL360
 REG = MODEL / "01-02-01-01-01-02_KNOT_Knowledge-Node-Register"
 CFG = REG / "000_General" / "evidence" / "CFG-EWTW-AER-001"
 G = 9.80665
-HEAD = ("CFG-EWTW-AER-001 0.2.0 for KNOT-EWTW-AER-001: 4 sections, 3 wings and 4 cruise points at 3 technology sets, on the missions of "
+HEAD = ("CFG-EWTW-AER-001 0.2.1 for KNOT-EWTW-AER-001: 4 sections, 3 wings and 4 cruise points at 3 technology sets, on the missions of "
         "MSN-EWTW-NRG-001 0.3.0; 118 figures, 53 of them assumptions; rule failures: none")
 
 

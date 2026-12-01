@@ -62,7 +62,7 @@ The limit declared in the test still holds: the three options have the same empt
 | Point | Checked against | Result |
 |---|---|---|
 | The meaning of level 6 | `TRL-controlled-vocabulary.yaml` of the taxonomy, scheme Q+ATLANTIDE-TRL | TRL-6 is *System/subsystem model or prototype demonstration in relevant environment*. The condition of decision 3 is met |
-| The reserve of the reference | Embraer 190 airport planning manual, section 3.2, revision 20, read on 2026-11-14 | The charts state a reserve of 100 nm alternate and 45 min flight, at Mach 0.78 with passengers at 100 kg |
+| The reserve of the reference | Embraer 190 airport planning manual, section 3.2, revision 20, read on 2026-11-14 | The charts state a reserve of 100 nm alternate and 45 min flight, at Mach 0.78 with passengers at 100 kg *Note of 2026-11-30: notice to be verified for revision 20, under the ruling on documents with a notice. The reserve of the eWTW is the 30 minutes of the ruling, not this one* |
 | The figures of the consequence | `MSN-EWTW-NRG-001` 0.3.0 | They are those of the test. On mission L, option A needs about 1,560, 3,500 and 6,600 Wh/kg at favourable, nominal and unfavourable values |
 | The level of the motor | `TRL-evidence-requirements.md` | The record showed level 5 on a statement of the manufacturer. Level 5 asks for test results in a relevant environment, so the record now shows no level |
 

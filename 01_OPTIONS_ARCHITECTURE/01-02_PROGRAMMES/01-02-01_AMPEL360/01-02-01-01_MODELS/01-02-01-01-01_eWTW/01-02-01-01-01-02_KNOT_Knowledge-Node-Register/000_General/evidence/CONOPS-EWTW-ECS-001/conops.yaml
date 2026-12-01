@@ -8,8 +8,8 @@
 # tools/conops_check.py checks the form and writes the tables of the README.
 conops:
   id: CONOPS-EWTW-ECS-001
-  version: '0.1.4'
-  date: 2026-11-24
+  version: '0.1.6'
+  date: 2026-11-30
   title: How the environmental control system of the eWTW is operated, by phase and by failure case
   knot: KNOT-EWTW-SRC-001
   serves: KNU-EWTW-SRC-001-01
@@ -119,6 +119,21 @@ conops:
     supply: [turbogenerators]
     basis: proposed
     note: The cruise altitude and the cabin altitude are open input cruise-point
+  - key: hold
+    text: Holding before the approach, at a constant altitude
+    state: Pressurised at the cabin altitude of the hold
+    functions: [fresh-air, cooling, recirculation, distribution, pressure-control, equipment-cooling]
+    supply: [turbogenerators]
+    basis: declared
+    source: Decision of the authority of 2026-11-30
+    note: >-
+      For the direct 1,100 km scoring mission, assume 0 minutes of additional operational holding.
+      Count 30 minutes at holding speed once in fuel loaded for the final reserve (KNOT-EWTW-NRG-001,
+      ruling R2, MSN-EWTW-NRG-001). The packs run during a flown hold. For its electrical energy,
+      apply each load only for its active time and state the icing exposure separately.
+      The 45-minute holding-ice case (KNOT-EWTW-ICE-001 research record, statement 54) sets ice
+      accretion and serves separately to examine coincident pack and ice-protection loads.
+      It adds no holding time to the scoring mission or its final reserve.
   - key: descent
     text: Descent and approach
     state: Depressurising to the pressure of the landing field
@@ -218,7 +233,7 @@ conops:
     decided_by: KNOT-EWTW-STO-001
   - key: ice-protection
     text: How wings and inlets are protected from ice without bleed air, and whether that load falls in the same phases as the packs
-    blocks: [climb, descent]
+    blocks: [climb, hold, descent]
     decided_by: KNOT-EWTW-ICE-001
   - key: cooling-cycle
     text: Which cycle cools the air in the packs. It sets the power they draw, the ram air they take, and whether the compressors run at the stand
@@ -226,5 +241,5 @@ conops:
     decided_by: KNOT-EWTW-ECS-001
   - key: power-by-phase
     text: The electrical power of each function in each phase. This document carries none
-    blocks: [stand, taxi-out, take-off, climb, cruise, descent, taxi-in]
+    blocks: [stand, taxi-out, take-off, climb, cruise, hold, descent, taxi-in]
     decided_by: KNOT-EWTW-SRC-001

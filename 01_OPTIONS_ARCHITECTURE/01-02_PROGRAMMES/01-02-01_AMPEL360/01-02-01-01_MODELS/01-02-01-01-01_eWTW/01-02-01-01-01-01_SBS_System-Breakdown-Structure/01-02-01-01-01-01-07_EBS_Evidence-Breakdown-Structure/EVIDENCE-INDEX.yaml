@@ -487,7 +487,7 @@ rows:
     path: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/CONOPS-EWTW-ECS-001/README.md
     status: on-disk
     note: >
-      Concept of operations of the environmental control system 0.1.3: phases, functions,
+      Concept of operations of the environmental control system 0.1.6: phases, functions,
       supplies, failure and ground cases, and open inputs. Input in conops.yaml beside it;
       the tables are written and checked by tools/conops_check.py. It carries no figure of
       power and states no conformity.
@@ -523,6 +523,122 @@ rows:
       corrects.
     citedBy:
       - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-AUX-001.yaml
+
+  - class: analysis-or-test-record
+    subject: KNOT-EWTW-ICE-001
+    path: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/KNOT-EWTW-ICE-001_ice-protection-without-bleed-air_2026-11-27.md
+    status: on-disk
+    note: >
+      Research record: ice protection without bleed air, as accepted on review from three
+      reports of 2026-11-27, an assessment of two of them and an audit of that assessment by
+      the producer of one. Sixty-eight statements as issued, sixty-seven since statement 29
+      was withdrawn on 2026-11-30, thirty-eight of them read by two readers; fourteen more as
+      reported; sixteen report that a search found nothing. It holds eleven mandatory
+      criteria, proposed, drawn from the rules read, and no traded one. Four documents of
+      EASA used in it carry the footer Proprietary document: the authority excluded them on
+      2026-11-30, and dated notes carry the effect. The reviewer is the producer of one
+      report, and the second reader is the producer of another.
+    citedBy:
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ICE-001.yaml
+
+  - class: analysis-or-test-record
+    subject: KNOT-EWTW-ICE-001
+    path: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/RIN-EWTW-ICE-001/README.md
+    status: on-disk
+    note: >
+      Inputs of the research record of 2026-11-27, deposited byte for byte on 2026-11-30
+      where the ruling on documents with a notice admits them: report C, and the audit of
+      the arbitration with its cover note, its script of replay and its table of loads by
+      phase. Not a research record and not a figure of record.
+    citedBy:
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/README.md
+
+  - class: analysis-or-test-record
+    subject: KNOT-EWTW-ECS-001
+    path: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/KNOT-EWTW-ECS-001_cooling-cycle-of-the-packs_2026-11-28.md
+    status: on-disk
+    note: >
+      Research record: the cooling cycle of the packs, as accepted on review from four
+      reports of 2026-11-27, an assessment of them and a reading of one of them against its
+      sources by the producer of another, with five rulings of the author of 2026-11-28.
+      Fifty statements, thirty-one of them read by two readers; twenty-one more as
+      reported; ten report that a search found nothing. It holds ten mandatory criteria and
+      one traded, all proposed, and no margin. It gives no load for the eWTW, and the choice
+      among the three cycles stays open. The reviewer is the producer of one report and of
+      the assessment, and the second reader is the producer of two others.
+    citedBy:
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ECS-001.yaml
+
+  - class: analysis-or-test-record
+    subject: KNOT-EWTW-ECS-001
+    path: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/PHS-EWTW-ECS-001/README.md
+    status: on-disk
+    note: >
+      Pack power by phase 0.1.0: a candidate calculation of class D, the script and the CSV
+      of report B of 2026-11-27 kept byte for byte, with their hashes, assumptions and
+      limits. 25 cases of the concept of operations by three options, 75 rows. Admitted by
+      the author on 2026-11-28 for sensitivities, not for sizing, until cabin loads and pack
+      maps are accepted. Not a figure of record; it states no conformity.
+    citedBy:
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ECS-001.yaml
+
+  - class: analysis-or-test-record
+    subject: KNOT-EWTW-ACT-001
+    path: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/KNOT-EWTW-ACT-001_actuation-and-utility-power_2026-11-28.md
+    status: on-disk
+    note: >
+      Research record: actuation and utility power, as accepted on review from four reports
+      of 2026-11-28, an assessment of them and a cross-check of one of them with its
+      addendum by the producer of another, with four rulings of the author of the same day.
+      Thirty-seven statements, thirty of them read by two readers; twenty-one more as
+      reported; eleven report that a search found nothing. It holds a table by function and
+      aircraft, twelve mandatory criteria and one traded, all proposed, and no margin. It
+      gives no load for the eWTW: L10 and E04 keep their values, and the technology of each
+      function stays open. The reviewer is the producer of one report and of the assessment,
+      and the second reader is the producer of report D and of the cross-check, one lineage.
+    citedBy:
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ACT-001.yaml
+
+  - class: analysis-or-test-record
+    subject: KNOT-EWTW-ACT-001
+    path: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/PHS-EWTW-ACT-001/README.md
+    status: on-disk
+    note: >
+      Actuation power by function and phase 0.1.0: a candidate calculation of class D, the
+      script and the CSV of report D of 2026-11-28 kept byte for byte, with their hashes,
+      assumptions and limits. 18 windows by three options by 16 functions or accounting rows,
+      864 rows. Its values describe the power of motion under the assumptions it declares.
+      Admitted by the author on 2026-11-28 for sensitivities, not for sizing; L10 and E04 keep
+      their values. Not a figure of record; it states no conformity.
+    citedBy:
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ACT-001.yaml
+
+  - class: analysis-or-test-record
+    subject: KNOT-EWTW-ACT-001
+    path: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/XCK-EWTW-ACT-001/README.md
+    status: on-disk
+    note: >
+      Cross-check of report A 0.1.0 and its addendum, of 2026-11-28, by the producer of report
+      D, kept byte for byte with its script and their hashes. Admitted by the author beside
+      the worksheet of report D, as one lineage of research. It reads report A against its
+      sources; the research record carries what the review accepted from it. Not a research
+      record and not a figure of record. XCK names a cross-check: one report read against its
+      sources by another producer. This one checks report A 0.1.0, not 0.2.1, and shares
+      its lineage with the worksheet of report D (decision of the authority, 2026-11-30).
+    citedBy:
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ACT-001.yaml
+
+  - class: analysis-or-test-record
+    subject: KNOT-EWTW-ACT-001
+    path: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/RIN-EWTW-ACT-001/README.md
+    status: on-disk
+    note: >
+      Inputs of the research record of 2026-11-28, deposited byte for byte on 2026-11-30 by
+      decision of the authority: report A 0.2.1, from which the record is generated, the
+      assessment 0.3.1, the generator and its source, and two scripts of checks. Not a
+      research record and not a figure of record.
+    citedBy:
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/KNOT-EWTW-ACT-001_actuation-and-utility-power_2026-11-28.md
 
   - class: migration-or-completion-record
     subject: F24
