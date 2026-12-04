@@ -317,6 +317,8 @@ knot:
       ref: 000_General/evidence/KNOT-EWTW-CRZ-001_objective-and-premises_2026-11-18.md
     - view: EBS
       ref: 000_General/evidence/KNOT-EWTW-CRZ-001_ruling-R2_2026-11-24.md
+    - view: EBS
+      ref: 000_General/evidence/FIG-EWTW-CRZ-001/README.md
   - knu_id: KNU-EWTW-CRZ-001-04
     title: Measure of environmental effect
     knu_class: ANALYSIS_PACKAGE

@@ -7,7 +7,7 @@
 | Produced by | One research report of 2026-12-01, version 1.0, on the brief of issue 77, relayed by the author. Its producer was not named to the reviewer. Deposited byte for byte in [`RIN-EWTW-AER-001`](RIN-EWTW-AER-001/README.md); it holds the links to the sources |
 | Reviewed by | Claude, 2026-12-01. The reviewer did not produce the report |
 | Accepted | Twenty-seven statements: six read by two readers and one in part, three recomputed by the reviewer, seventeen as reported. Eight findings of absence; five items not accepted. Proposed, not ratified |
-| Figures | The arithmetic of the report is recomputed in `check_research_77_79.py` and the effects on the margin in `screen_sensitivity_77_79.py`, both deposited in [`RIN-EWTW-PRP-001`](RIN-EWTW-PRP-001/README.md) |
+| Figures | The arithmetic of the report is recomputed in `check_research_77_79.py` and the effects on the margin in `screen_sensitivity_77_79.py`, both deposited in [`RIN-EWTW-PRP-001`](RIN-EWTW-PRP-001/README.md). Drawn in [`FIG-EWTW-CRZ-001`](FIG-EWTW-CRZ-001/README.md): F1 for the three lines of this record, F5 for the fold |
 
 This record keeps what the review accepted from the report. It is a reading of public sources, written in our own words. It recommends no option, and it states no conformity of the eWTW with any rule.
 

@@ -882,3 +882,17 @@ rows:
       record.
     citedBy:
       - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/README.md
+
+  - class: analysis-or-test-record
+    subject: KNOT-EWTW-CRZ-001
+    path: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/FIG-EWTW-CRZ-001/README.md
+    status: on-disk
+    note: >
+      Figures of the first budget of criterion M5 0.1.0: the stress of five lines beside
+      the published values read, as shifts of the margin at the working reference; the added
+      mass of a folding tip with the range of the data of its method; the mass of heat
+      rejection; the power at four boundaries. Input in budget-figures.yaml beside it;
+      drawn and checked by tools/budget_figures.py. It sizes nothing and states no
+      conformity.
+    citedBy:
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRZ-001.yaml

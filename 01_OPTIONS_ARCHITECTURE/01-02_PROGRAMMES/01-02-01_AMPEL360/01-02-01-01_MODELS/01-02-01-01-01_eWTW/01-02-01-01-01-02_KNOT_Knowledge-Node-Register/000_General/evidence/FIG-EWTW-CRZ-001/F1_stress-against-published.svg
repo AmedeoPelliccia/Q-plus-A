@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 440.0" width="700" height="440.0" font-family="sans-serif" font-size="12" role="img">
+<title>F1 - shift of the margin: stress of the first budget against published values</title>
+<rect x="0" y="0" width="700" height="440.0" fill="#ffffff"/>
+<line x1="427.1" y1="32.0" x2="427.1" y2="370.0" stroke="#666666" stroke-dasharray="4 4"/>
+<text x="427.1" y="26.0" text-anchor="middle" font-size="11" fill="#666666" stroke="#ffffff" stroke-width="3" paint-order="stroke">nominal value of the budget</text>
+<text x="12.0" y="80.0" text-anchor="start" font-size="12" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">Propeller efficiency at Mach 0.61 (0.85)</text>
+<rect x="452.4" y="71.0" width="184.3" height="10" rx="4" fill="#cfeee3"/>
+<circle cx="452.4" cy="76.0" r="5" fill="#ffffff" stroke="#0f6e56" stroke-width="2"/>
+<text x="452.4" y="65.0" text-anchor="middle" font-size="11" fill="#666666" stroke="#ffffff" stroke-width="3" paint-order="stroke">0.83</text>
+<circle cx="479.0" cy="76.0" r="5" fill="#ffffff" stroke="#0f6e56" stroke-width="2"/>
+<circle cx="576.2" cy="76.0" r="5" fill="#ffffff" stroke="#0f6e56" stroke-width="2"/>
+<text x="576.2" y="65.0" text-anchor="middle" font-size="11" fill="#666666" stroke="#ffffff" stroke-width="3" paint-order="stroke">0.745</text>
+<circle cx="636.7" cy="76.0" r="5" fill="#ffffff" stroke="#0f6e56" stroke-width="2"/>
+<text x="636.7" y="65.0" text-anchor="middle" font-size="11" fill="#666666" stroke="#ffffff" stroke-width="3" paint-order="stroke">0.71</text>
+<path d="M 492.8 69.0 L 499.8 76.0 L 492.8 83.0 L 485.8 76.0 Z" fill="#d85a30"/>
+<text x="492.8" y="97.0" text-anchor="middle" font-size="11" fill="#d85a30" stroke="#ffffff" stroke-width="3" paint-order="stroke">0.80</text>
+<text x="12.0" y="144.0" text-anchor="start" font-size="12" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">Drag of a propeller aircraft (15.74)</text>
+<rect x="246.6" y="135.0" width="180.5" height="10" rx="4" fill="#cfeee3"/>
+<circle cx="246.6" cy="140.0" r="5" fill="#ffffff" stroke="#0f6e56" stroke-width="2"/>
+<text x="246.6" y="129.0" text-anchor="middle" font-size="11" fill="#666666" stroke="#ffffff" stroke-width="3" paint-order="stroke">18.8</text>
+<circle cx="427.1" cy="140.0" r="5" fill="#0f6e56" stroke="#0f6e56" stroke-width="2"/>
+<text x="427.1" y="129.0" text-anchor="middle" font-size="11" fill="#666666" stroke="#ffffff" stroke-width="3" paint-order="stroke">15.74</text>
+<path d="M 464.1 133.0 L 471.1 140.0 L 464.1 147.0 L 457.1 140.0 Z" fill="#d85a30"/>
+<text x="464.1" y="161.0" text-anchor="middle" font-size="11" fill="#d85a30" stroke="#ffffff" stroke-width="3" paint-order="stroke">+1/4 of the excess</text>
+<text x="12.0" y="208.0" text-anchor="start" font-size="12" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">Mass of the propulsion system (1.45)</text>
+<rect x="400.6" y="199.0" width="191.0" height="10" rx="4" fill="#cfeee3"/>
+<circle cx="400.6" cy="204.0" r="5" fill="#0f6e56" stroke="#0f6e56" stroke-width="2"/>
+<text x="400.6" y="193.0" text-anchor="middle" font-size="11" fill="#666666" stroke="#ffffff" stroke-width="3" paint-order="stroke">1.02</text>
+<circle cx="466.1" cy="204.0" r="5" fill="#0f6e56" stroke="#0f6e56" stroke-width="2"/>
+<text x="466.1" y="193.0" text-anchor="middle" font-size="11" fill="#666666" stroke="#ffffff" stroke-width="3" paint-order="stroke">2.02</text>
+<circle cx="582.6" cy="204.0" r="5" fill="#0f6e56" stroke="#0f6e56" stroke-width="2"/>
+<text x="582.6" y="193.0" text-anchor="middle" font-size="11" fill="#666666" stroke="#ffffff" stroke-width="3" paint-order="stroke">3.39</text>
+<circle cx="591.6" cy="204.0" r="5" fill="#0f6e56" stroke="#0f6e56" stroke-width="2"/>
+<path d="M 484.7 197.0 L 491.7 204.0 L 484.7 211.0 L 477.7 204.0 Z" fill="#d85a30"/>
+<text x="484.7" y="225.0" text-anchor="middle" font-size="11" fill="#d85a30" stroke="#ffffff" stroke-width="3" paint-order="stroke">2.27</text>
+<text x="12.0" y="272.0" text-anchor="start" font-size="12" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">Electrical chain from the terminals (0.90)</text>
+<rect x="384.9" y="263.0" width="19.5" height="10" rx="4" fill="#cfeee3"/>
+<circle cx="384.9" cy="268.0" r="5" fill="#0f6e56" stroke="#0f6e56" stroke-width="2"/>
+<text x="384.9" y="257.0" text-anchor="middle" font-size="11" fill="#666666" stroke="#ffffff" stroke-width="3" paint-order="stroke">0.938</text>
+<circle cx="404.5" cy="268.0" r="5" fill="#0f6e56" stroke="#0f6e56" stroke-width="2"/>
+<path d="M 450.9 261.0 L 457.9 268.0 L 450.9 275.0 L 443.9 268.0 Z" fill="#d85a30"/>
+<text x="450.9" y="289.0" text-anchor="middle" font-size="11" fill="#d85a30" stroke="#ffffff" stroke-width="3" paint-order="stroke">0.88</text>
+<text x="12.0" y="336.0" text-anchor="start" font-size="12" fill="#1a1a1a" stroke="#ffffff" stroke-width="3" paint-order="stroke">Relief of the brace on the wing mass (23 %)</text>
+<rect x="406.8" y="327.0" width="25.1" height="10" rx="4" fill="#cfeee3"/>
+<circle cx="406.8" cy="332.0" r="5" fill="#0f6e56" stroke="#0f6e56" stroke-width="2"/>
+<text x="406.8" y="321.0" text-anchor="middle" font-size="11" fill="#666666" stroke="#ffffff" stroke-width="3" paint-order="stroke">45 %</text>
+<circle cx="417.3" cy="332.0" r="5" fill="#0f6e56" stroke="#0f6e56" stroke-width="2"/>
+<circle cx="426.2" cy="332.0" r="5" fill="#0f6e56" stroke="#0f6e56" stroke-width="2"/>
+<circle cx="429.2" cy="332.0" r="5" fill="#0f6e56" stroke="#0f6e56" stroke-width="2"/>
+<circle cx="431.9" cy="332.0" r="5" fill="#0f6e56" stroke="#0f6e56" stroke-width="2"/>
+<path d="M 449.4 325.0 L 456.4 332.0 L 449.4 339.0 L 442.4 332.0 Z" fill="#d85a30"/>
+<text x="449.4" y="353.0" text-anchor="middle" font-size="11" fill="#d85a30" stroke="#ffffff" stroke-width="3" paint-order="stroke">0 %</text>
+<line x1="230.0" y1="374.0" x2="690.0" y2="374.0" stroke="#c2c2c2"/>
+<text x="230.0" y="390.0" text-anchor="middle" font-size="11" fill="#666666" stroke="#ffffff" stroke-width="3" paint-order="stroke">−15</text>
+<text x="295.7" y="390.0" text-anchor="middle" font-size="11" fill="#666666" stroke="#ffffff" stroke-width="3" paint-order="stroke">−10</text>
+<text x="361.4" y="390.0" text-anchor="middle" font-size="11" fill="#666666" stroke="#ffffff" stroke-width="3" paint-order="stroke">−5</text>
+<text x="427.1" y="390.0" text-anchor="middle" font-size="11" fill="#666666" stroke="#ffffff" stroke-width="3" paint-order="stroke">0</text>
+<text x="492.9" y="390.0" text-anchor="middle" font-size="11" fill="#666666" stroke="#ffffff" stroke-width="3" paint-order="stroke">+5</text>
+<text x="558.6" y="390.0" text-anchor="middle" font-size="11" fill="#666666" stroke="#ffffff" stroke-width="3" paint-order="stroke">+10</text>
+<text x="624.3" y="390.0" text-anchor="middle" font-size="11" fill="#666666" stroke="#ffffff" stroke-width="3" paint-order="stroke">+15</text>
+<text x="690.0" y="390.0" text-anchor="middle" font-size="11" fill="#666666" stroke="#ffffff" stroke-width="3" paint-order="stroke">+20</text>
+<text x="460.0" y="408.0" text-anchor="middle" font-size="11" fill="#666666" stroke="#ffffff" stroke-width="3" paint-order="stroke">shift of the margin, points: one input at a time; positive is unfavourable</text>
+<circle cx="236" cy="424.0" r="5" fill="#0f6e56" stroke="#0f6e56" stroke-width="2"/>
+<text x="246.0" y="428.0" text-anchor="start" font-size="11" fill="#666666" stroke="#ffffff" stroke-width="3" paint-order="stroke">published, two readers</text>
+<circle cx="400" cy="424.0" r="5" fill="#ffffff" stroke="#0f6e56" stroke-width="2"/>
+<text x="410.0" y="428.0" text-anchor="start" font-size="11" fill="#666666" stroke="#ffffff" stroke-width="3" paint-order="stroke">published, as reported</text>
+<path d="M 560 417.0 L 567 424.0 L 560 431.0 L 553 424.0 Z" fill="#d85a30"/>
+<text x="572.0" y="428.0" text-anchor="start" font-size="11" fill="#666666" stroke="#ffffff" stroke-width="3" paint-order="stroke">stress of the budget</text>
+</svg>
