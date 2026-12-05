@@ -1,0 +1,66 @@
+# Generated 2026-12-04 - Claude Opus 5.5 - first issue, for KNOT-EWTW-CRZ-001
+# Read by tools/budget_figures.py. Every published value names its record and statement, and whether two readers read it.
+analysis:
+  id: FIG-EWTW-CRZ-001
+  version: '0.1.0'
+  date: 2026-12-04
+  knot: KNOT-EWTW-CRZ-001
+  working_reference: {technology: T1, section: F5, wing: WC, point: P2, span_m: 40.0, aspect_ratio: 17, altitude_ft: 31000, speed_kt: 360}
+
+  budget_lines:
+  - key: propeller
+    label: Propeller efficiency at Mach 0.61
+    nominal: '0.85'
+    stress: {label: '0.80', set: [{where: points, path: points.P2.propulsor_efficiency, value: 0.80}], source: 'Review record of 2026-11-24, first budget'}
+    published:
+    - {label: '0.83', kind: calculated, read: reported, set: [{where: points, path: points.P2.propulsor_efficiency, value: 0.83}], source: 'Record of the propeller of 2026-12-01, statement 5'}
+    - {label: '0.81', kind: measured, read: reported, set: [{where: points, path: points.P2.propulsor_efficiency, value: 0.81}], source: 'Record of the propeller of 2026-12-01, statement 7, moderate loading'}
+    - {label: '0.745', kind: measured, read: reported, set: [{where: points, path: points.P2.propulsor_efficiency, value: 0.745}], source: 'Record of the propeller of 2026-12-01, statement 7, high loading, Mach 0.70'}
+    - {label: '0.71', kind: measured, read: reported, set: [{where: points, path: points.P2.propulsor_efficiency, value: 0.71}], source: 'Record of the propeller of 2026-12-01, statement 7, high loading, Mach 0.60'}
+  - key: drag
+    label: Drag of a propeller aircraft
+    nominal: '15.74'
+    stress: {label: '+1/4 of the excess', set: [{path: drag.propeller_drag_share, value: 1.25}], source: 'Review record of 2026-11-24, first budget'}
+    published:
+    - {label: '15.74', kind: statistic, read: both, set: [], source: 'Record of drag of 2026-12-01, statement 1'}
+    - {label: '18.8', kind: calculated, read: reported, set: [{path: propeller_reference.best_lift_to_drag, value: 18.8}], source: 'Record of drag of 2026-12-01, statement 2'}
+  - key: mass_ratio
+    label: Mass of the propulsion system
+    nominal: '1.45'
+    stress: {label: '2.27', set: [{path: technology.T1.chain_mass_ratio, value: 2.27}], source: 'Review record of 2026-11-24, first budget'}
+    published:
+    - {label: '1.02', kind: calculated, read: both, set: [{path: technology.T1.chain_mass_ratio, value: 1.02}], source: 'Record of the chain of 2026-12-01, statement 11'}
+    - {label: '2.02', kind: calculated, read: both, set: [{path: technology.T1.chain_mass_ratio, value: 2.02}], source: 'Record of the chain of 2026-12-01, statement 9'}
+    - {label: '3.39', kind: calculated, read: both, set: [{path: technology.T1.chain_mass_ratio, value: 3.389}], source: 'Record of the chain of 2026-12-01, statement 10, narrower boundary'}
+    - {label: '3.48', kind: calculated, read: both, set: [{path: technology.T1.chain_mass_ratio, value: 3.477}], source: 'Record of the chain of 2026-12-01, statement 10, narrower boundary'}
+  - key: chain
+    label: Electrical chain from the terminals
+    nominal: '0.90'
+    stress: {label: '0.88', set: [{path: technology.T1.electric_chain_efficiency, value: 0.88}], source: 'Review record of 2026-11-24, first budget'}
+    published:
+    - {label: '0.92', kind: assumption, read: both, set: [{path: technology.T1.electric_chain_efficiency, value: 0.92}], source: 'Configuration screening, note on the chain: the study of Perullo and others'}
+    - {label: '0.938', kind: assumption, read: both, set: [{path: technology.T1.electric_chain_efficiency, value: 0.938}], source: 'Record of the chain of 2026-12-01, statement 13, without its generator'}
+  - key: brace
+    label: Relief of the brace on the wing mass
+    nominal: '23 %'
+    stress: {label: '0 %', set: [{path: mass.braced_factor, value: 1.0}], source: 'Review record of 2026-11-24, first budget'}
+    published:
+    - {label: '18 %', kind: calculated, read: both, set: [{path: mass.braced_factor, value: 0.82}], source: 'Record of drag of 2026-12-01, statements 7 and 8, unmatched fidelity'}
+    - {label: '20.8 %', kind: calculated, read: both, set: [{path: mass.braced_factor, value: 0.792}], source: 'Record of drag of 2026-12-01, statement 7, on the sum of its table'}
+    - {label: '24 %', kind: calculated, read: both, set: [{path: mass.braced_factor, value: 0.76}], source: 'Record of drag of 2026-12-01, statement 9, against aspect ratio 12'}
+    - {label: '33.5 %', kind: calculated, read: both, set: [{path: mass.braced_factor, value: 0.665}], source: 'Record of drag of 2026-12-01, statement 7, on its printed total'}
+    - {label: '45 %', kind: calculated, read: both, set: [{path: mass.braced_factor, value: 0.55}], source: 'Record of drag of 2026-12-01, statement 9, against the same aspect ratio'}
+
+  fold:
+    coefficient: 0.659
+    data_stations: [0.32, 0.48, 0.64]
+    span_m: 40.0
+    folded_spans_m: [35.0, 35.8, 35.9]
+    source: 'Record of drag of 2026-12-01, statements 12 and 23'
+
+  heat:
+    max_loss_mw: 1.2
+    relations:
+    - {label: 'Heat pipes to skin panels, ratio of an earlier NASA design', kg_per_kw: 0.266, read: both, source: 'Record of the chain of 2026-12-01, statement 14'}
+    - {label: 'Liquid to air, water-glycol coolant, nominal case', kg_per_kw: 0.359, read: both, source: 'Record of the chain of 2026-12-01, statement 15'}
+    - {label: 'Liquid to air, dielectric coolant, nominal case', kg_per_kw: 0.461, read: both, source: 'Record of the chain of 2026-12-01, statement 15'}

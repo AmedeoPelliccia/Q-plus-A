@@ -1,4 +1,5 @@
 # Generated 2026-11-26 - Claude Fable 5.2 - first issue, for KNU-EWTW-GEN-001-01 and -02
+# 0.1.1, 2026-12-01: the cruise power of the working reference at the shafts of the gas turbines, from the screening of the configurations
 # Figures of gas turbines and generators read at public sources, and what they give beside
 # the rule of the screening of the cruise points and the two values of the first budget.
 # The statements are those of the research record of 2026-11-26, which is read and not changed.
@@ -9,8 +10,8 @@
 # tools/turbogenerator_figures.py checks the form and writes the tables of the README.
 analysis:
   id: TGF-EWTW-GEN-001
-  version: '0.1.0'
-  date: 2026-11-26
+  version: '0.1.1'
+  date: 2026-12-01
   knot: KNOT-EWTW-GEN-001
   serves: [KNU-EWTW-GEN-001-01, KNU-EWTW-GEN-001-02]
   record: KNOT-EWTW-GEN-001_turbogenerator-efficiency-and-altitude_2026-11-26.md
@@ -22,8 +23,8 @@ analysis:
   reference:
     altitude_ft: {value: 31000, basis: assumption, note: 'Working reference of ruling R2 of KNOT-EWTW-CRZ-001, taken there as an assumption'}
     speed_kt: {value: 360, basis: assumption, note: 'As the altitude'}
-    cruise_mw: {value: 5.6, basis: assumption, note: 'Power at the gas turbines in cruise at the working reference, at first order, as the research brief of 2026-11-24 gives it'}
-    takeoff_mw: {low: 7.9, high: 10.0, basis: assumption, note: 'Take-off power of the working reference, as the same brief gives it'}
+    cruise_mw: {value: 5.808042, basis: assumption, note: 'Power at the shafts of the gas turbines in cruise at the working reference: technology set T1, five abreast, braced wing of 40 m and aspect ratio 17, at 0.95 of the take-off mass, by tools/configuration_screen.py at commit 9aa831cb; 5.634 MW at the terminals of the generators, divided by 0.97. Until 2026-12-01 the value was 5.6, as the research brief of 2026-11-24 gave it: that was the power at the terminals, rounded, called the power at the gas turbines'}
+    takeoff_mw: {low: 7.9, high: 10.0, basis: assumption, note: 'Take-off power of the working reference, as the same brief gives it. The brief names no boundary for it, shaft or terminals: kept as given, open (2026-12-01)'}
     candidates_ft: [25000, 31000, 35000]
     candidates_mach: [0.50, 0.60, 0.65]
     budget:

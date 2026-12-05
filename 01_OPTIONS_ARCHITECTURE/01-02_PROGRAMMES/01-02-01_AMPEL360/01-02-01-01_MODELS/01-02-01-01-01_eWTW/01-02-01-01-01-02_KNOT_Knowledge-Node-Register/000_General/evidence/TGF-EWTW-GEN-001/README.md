@@ -1,6 +1,6 @@
 # TGF-EWTW-GEN-001 — Turbogenerator figures: read at sources, and recomputed
 
-**Version:** 0.1.0 · **Date:** 2026-11-26 · **Status:** first issue, proposed
+**Version:** 0.1.1 · **Date:** 2026-12-01 · **Status:** first issue, amended, proposed
 **For:** `KNOT-EWTW-GEN-001`, `KNU-EWTW-GEN-001-01` Unit ratings, counts and installations on record and `KNU-EWTW-GEN-001-02` Generation sizing by failure case
 **Input:** [`turbogenerator-figures.yaml`](turbogenerator-figures.yaml). It takes the rule of the [screening of the cruise points](../CRP-EWTW-CRZ-001/README.md), which is read and not changed
 **Checked by:** [`tools/turbogenerator_figures.py`](../../../../../../../../../tools/turbogenerator_figures.py)
@@ -15,7 +15,7 @@ This is not a screening. It sizes nothing, it recommends no option, and it state
 
 1. **The rule against two tables.** On a standard day at 25,000 and 30,000 ft the two engines give 1.01 to 1.07 and 1.08 to 1.20 times the power of the rule, when the sea-level figure is the maximum rated power, and 1.28 to 1.53 times when it is the maximum continuous power at rest.
 2. **The speed.** From rest to 350 kt at those altitudes one engine gains 24 to 26 % and the other 9 to 10 %, where the rule gives 22 to 23 %.
-3. **The working reference.** At the nearest tabulated point, 30,000 ft and 350 kt, 5.6 MW ask 12.7 to 12.8 MW of maximum rated power at sea level, or 10.0 MW of maximum continuous power at rest. The rule gives 13.7 MW there, and 14.1 MW at 31,000 ft and 360 kt.
+3. **The working reference.** At the nearest tabulated point, 30,000 ft and 350 kt, 5.6 MW ask 12.7 to 12.8 MW of maximum rated power at sea level, or 10.0 MW of maximum continuous power at rest. The rule gives 13.7 MW there, and 14.1 MW at 31,000 ft and 360 kt. *Note of 2026-12-01, amended in review on 2026-12-05: the 5.6 MW were the power at the terminals of the generators, rounded. Issue 0.1.1 takes 5.808 MW at the shafts of the gas turbines, from the screening of the configurations. At 30,000 ft and 350 kt they ask 13.19 to 13.22 MW of maximum rated power at sea level, or 10.37 to 10.40 MW of maximum continuous power at rest, and the rule gives 14.20 MW there. Carried to 31,000 ft and 360 kt by the shape of the rule, a hypothesis, the tables give 13.56 to 13.60 MW of maximum rated power, and the rule alone gives 14.61 MW. The take-off figure names no boundary.*
 4. **Efficiency.** Twenty-five consumptions turned into shaft efficiency at one heating value, each beside the product with a generator at 0.97. The values of the budget, 0.350 and 0.389 at the terminals, ask 0.361 and 0.401 on the shaft.
 5. **Size.** In one family of models the advanced engines go from 0.279 on the shaft at 0.49 MW to 0.418 at 5.59 MW, and from 4.7 to 16.0 kW for each kilogram.
 6. **Part load.** A model of a regional engine loses under 1 % at 80 % of its cruise power; an engine of one shaft on a bench loses 14 % at 64 % of its take-off power.
@@ -48,7 +48,7 @@ python3 tools/turbogenerator_figures_test.py
 Written by the tool. Do not edit between the markers.
 
 <!-- figures:begin -->
-TGF-EWTW-GEN-001 0.1.0 for KNOT-EWTW-GEN-001: 38 figures, 8 of them assumptions; of those read at a source, 27 by two readers, 2 by the reviewer alone, 1 as reported; rule failures: none
+TGF-EWTW-GEN-001 0.1.1 for KNOT-EWTW-GEN-001: 38 figures, 8 of them assumptions; of those read at a source, 27 by two readers, 2 by the reviewer alone, 1 as reported; rule failures: none
 
 ### The rule of the screening at the candidate points
 
@@ -66,7 +66,7 @@ The air a gas turbine takes in, against sea level at rest, by the rule the scree
 | 35,000 ft | 0.60 | 346 kt | 0.333 |
 | 35,000 ft | 0.65 | 375 kt | 0.344 |
 
-At the working reference, 31,000 ft and 360 kt, Mach 0.614, the share is 0.3976: 5.6 MW at the gas turbines are 14.1 MW referred to sea level, against 7.9 to 10.0 MW at take-off.
+At the working reference, 31,000 ft and 360 kt, Mach 0.614, the share is 0.3976: 5.808 MW at the shafts of the gas turbines, 5.634 MW at the terminals of the generators, are 14.61 MW at the shafts referred to sea level, against 7.9 to 10.0 MW at take-off, a figure that names no boundary.
 
 ### Two published tables beside the rule
 
@@ -116,14 +116,14 @@ Power at 350 kt over power at rest, at the same altitude.
 
 ### The cruise power of the working reference, referred to sea level by each table
 
-The tables stop below the working reference. The nearest tabulated point is taken, and 5.6 MW are asked of the engine there.
+The tables stop below the working reference. The nearest tabulated point is taken, and 5.808 MW at the shafts are asked of the engine there.
 
 | Engine | Nearest tabulated point | Maximum continuous power there, for 7,500 shp rated | Maximum rated power at sea level | Maximum continuous power at sea level, at rest | By the rule at that point |
 |---|---|---|---|---|---|
-| NASA engine of the LCTR2 study | 30,000 ft, 350 kt | 2.456 MW | 12.8 MW | 10.0 MW | 13.7 MW |
-| Rolls-Royce engine of 2015, scaled from 8,100 to 7,500 shp | 30,000 ft, 350 kt | 2.463 MW | 12.7 MW | 10.0 MW | 13.7 MW |
+| NASA engine of the LCTR2 study | 30,000 ft, 350 kt | 2.456 MW | 13.22 MW | 10.40 MW | 14.20 MW |
+| Rolls-Royce engine of 2015, scaled from 8,100 to 7,500 shp | 30,000 ft, 350 kt | 2.463 MW | 13.19 MW | 10.37 MW | 14.20 MW |
 
-Carried from that point to the working reference by the shape of the rule, which is a hypothesis, the maximum rated power becomes 13.1 and 13.1 MW, against 14.1 MW by the rule alone.
+Carried from that point to the working reference, 31,000 ft and 360 kt, by the shape of the rule, which is a hypothesis, the maximum rated power becomes 13.60 and 13.56 MW, against 14.61 MW by the rule alone.
 
 ### Two documents on one engine
 
