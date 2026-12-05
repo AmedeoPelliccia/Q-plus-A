@@ -1,6 +1,6 @@
 # CRP-EWTW-CRZ-001 — Screening of the candidate cruise points
 
-**Version:** 0.3.0 · **Date:** 2026-11-16 · **Status:** third issue, proposed
+**Version:** 0.3.1 · **Date:** 2026-12-01 · **Status:** third issue, amended, proposed
 **For:** `KNOT-EWTW-CRZ-001`, `KNU-EWTW-CRZ-001-02` Mission screening by cruise point. Its section on the gas turbines also serves `KNU-EWTW-GEN-001-02`, and its section on the carbon dioxide metric `KNU-EWTW-CRZ-001-04`
 **Input:** [`cruise-points.yaml`](cruise-points.yaml), and the mission screening [`MSN-EWTW-NRG-001`](../MSN-EWTW-NRG-001/README.md), which is read and not changed
 **Checked by:** [`tools/cruise_points.py`](../../../../../../../../../tools/cruise_points.py)
@@ -12,6 +12,8 @@ This is a screening. It recommends no point and states no conformity with any ru
 *Note of 2026-11-18.* The authority has set the objective at 26 % below the new-type level, and beyond ([record](../KNOT-EWTW-CRZ-001_objective-and-premises_2026-11-18.md)). Item 7 and the section on the metric measure against the former objective, 11 % below. The [screening of the configurations](../CFG-EWTW-AER-001/README.md) gives each point its own polar and each option its own empty mass, and takes the metric at the best lift-to-drag ratio: it replaces items 2 and 7. This screening is kept as issued.
 
 *Note of 2026-11-26.* The research on the gas turbine has returned ([record](../KNOT-EWTW-GEN-001_turbogenerator-efficiency-and-altitude_2026-11-26.md)). Two published tables give the power of turboshaft engines of 5.6 MW against altitude and speed, to 30,000 ft and 350 kt. At 25,000 and 30,000 ft they give 1 to 20 % more than the rule of item 6, when the sea-level figure is the take-off rating; a power referred to sea level has to name its rating, which the rule cannot do. At 30,000 ft and 350 kt the cruise of the working reference of 2026-11-24 still asks more turbine than its take-off. The sheet of point `P2` gives a rating and no altitude, and none was found. The tables are in the [turbogenerator figures](../TGF-EWTW-GEN-001/README.md). This screening is kept as issued.
+
+*Note of 2026-12-01, amended in review on 2026-12-05.* Issue 0.3.1 corrects one boundary. The table of the gas turbines took the power at the terminals of the generators for the power of the gas turbines; it now gives both, and applies the rule to the power at the shafts, with generators at 0.97, an assumption counted with the others. The megawatts of item 6 are at the terminals: at the shafts the cruise referred to sea level is 9.9, 14.3, 15.7 and 26.9 MW, 3.1 % more. The shares of the take-off power in items 3 and 6 read the take-off figure of the mission screening at the terminals of the generators. The records do not settle where it stands: assumption A10 of that screening calls it a shaft power and names no shaft; the same figure counts its motors and its turbogenerators; and its band is the take-off power of two turboprops for each kilogram (limits, below). The tables therefore give each share three times. Read at the shafts of the gas turbines, the shares of item 6 are 112, 163, 178 and 299 %. Read at the shafts of the propulsors they are 98, 142, 156 and 261 %, and those of item 3 are 54, 71, 73 and 99 % where the table had 60, 79, 81 and 111 %. So what items 3 and 6 mean for the sources holds by reading: the cruise sizes the gas turbines at the three faster points on each of the three readings, and at the slowest point on two of them; and at the jet point the cruise asks 99 to 114 % of the take-off power. At the working reference the cruise asks more turbine than the take-off on each reading: the note of 2026-11-26 above holds, and the [record](../KNOT-EWTW-GEN-001_turbogenerator-efficiency-and-altitude_2026-11-26.md) has the figures. Fuel, masses and metric do not change.
 
 ---
 
@@ -26,6 +28,12 @@ This is a screening. It recommends no point and states no conformity with any ru
 7. **Carbon dioxide metric.** The authority took the most stringent of the carbon dioxide requirements in law as the minimum objective of the aircraft: today 11 % below the new-type limit of ICAO Annex 16, Volume III, which is 0.60 kg/km at the take-off mass of the requirement mission. With an assumed cabin of 75 m², the screening gives 0.73 kg/km at the propeller points and 0.84 at the jet point: 23 % and 39 % above the objective. No point meets it at nominal values. The product of the efficiencies and of the lift-to-drag ratio is 4.02 where 4.92 is needed; the favourable values of the mission screening give 5.89.
 
 **What items 3 and 6 mean for the sources.** At the cruise speeds read, the generators and the motors are sized by the cruise at least as much as by the take-off (item 3). At the rule of item 6 the gas turbines are sized by the cruise at every point. The nine units of 1,000 kW that the mission screening counts for the take-off would give 5.0 MW at the slowest point, where the cruise asks 5.3 MW. A battery that only shaves the take-off peak then removes nothing from the rating of the turbogenerators. That is an input to `KNOT-EWTW-STO-001` and `KNOT-EWTW-GEN-001`, not a ruling on them, and it stands on an assumption.
+
+*Note of 2026-12-05, in review.* The conclusions of the paragraph above are conditional. They read the take-off figure of the mission screening at the terminals of the generators, and no record settles where that figure stands: see the note of 2026-12-01 at the head of this page, amended in review on 2026-12-05.
+
+- **The gas turbines.** At `P1` the cruise referred to sea level is 97.72 % of the take-off when the take-off figure is read at the shafts of the propulsors, 98 % in the table: there the take-off asks slightly more of the gas turbines than the cruise. On the two other readings it is 109 and 112 %, and at `P2`, `P3` and `P4` it is above the take-off on all three. So "sized by the cruise at every point" holds on two readings of three.
+- **The generators and the motors.** In the table of the electrical power `P1`, `P2` and `P3` are below the take-off on all three readings, 54 to 84 %, and `P4` crosses 100 % with the boundary: 99, 111 and 114 %. That they are sized by the cruise "at least as much as by the take-off" stands on the jet point, on two readings of three, and on the published point of `P2`, which gives 100, 111 and 114 %.
+- **The battery.** That a battery which only shaves the take-off peak removes nothing from the rating of the turbogenerators follows from the first conclusion and is conditional with it: at `P1`, with the take-off figure at the shafts of the propulsors, the take-off is the larger demand. The question stays open for `KNOT-EWTW-STO-001` and `KNOT-EWTW-GEN-001`.
 
 ## Limits
 
@@ -46,7 +54,7 @@ This is a screening. It recommends no point and states no conformity with any ru
 Generated by the tool from the two inputs. Do not edit between the markers.
 
 <!-- cruise:begin -->
-CRP-EWTW-CRZ-001 0.3.0 for KNOT-EWTW-CRZ-001: 4 points on 3 missions of MSN-EWTW-NRG-001 0.3.0; 29 figures, 6 of them assumptions; rule failures: none
+CRP-EWTW-CRZ-001 0.3.1 for KNOT-EWTW-CRZ-001: 4 points on 3 missions of MSN-EWTW-NRG-001 0.3.0; 30 figures, 7 of them assumptions; rule failures: none
 
 ### Points
 
@@ -81,27 +89,27 @@ The mission screening at its nominal values, with the propulsor efficiency of th
 
 ### Power in cruise against take-off
 
-Electrical power at the terminals of the generators for each kilogram of mass, at a lift-to-drag ratio of 15 and an electric chain of 0.90. The take-off power of the screening is 0.20 kW/kg, between 0.16 and 0.25. The megawatts are for the take-off mass of mission L, so they are an upper bound for the cruise.
+Electrical power at the terminals of the generators for each kilogram of mass, at a lift-to-drag ratio of 15 and an electric chain of 0.90. The take-off power of the screening is 0.20 kW/kg, between 0.16 and 0.25. The megawatts are for the take-off mass of mission L, so they are an upper bound for the cruise. The take-off power of the mission screening names no boundary of the chain. The megawatts of the take-off are that figure as it is given, and each share of it is given three times, with the cruise taken on the boundary where the figure is read: at the shafts of the propulsors, where the cruise is the power at the terminals times the electric chain; at the terminals of the generators; and at the shafts of the gas turbines, where it is the power at the terminals divided by generators at 0.97.
 
-| Point | Cruise, kW/kg | Cruise, MW | Take-off, MW | Cruise against take-off |
-|---|---|---|---|---|
-| `P1` | 0.121 | 5.3 | 8.8 | 60% |
-| `P2` | 0.158 | 7.0 | 8.8 | 79% |
-| `P3` | 0.163 | 7.2 | 8.8 | 81% |
-| `P4` | 0.221 | 9.9 | 9.0 | 111% |
+| Point | Cruise, kW/kg | Cruise, MW | Take-off, MW | Cruise against take-off, with the take-off figure at the shafts of the propulsors | Cruise against take-off, with the take-off figure at the terminals of the generators | Cruise against take-off, with the take-off figure at the shafts of the gas turbines |
+|---|---|---|---|---|---|---|
+| `P1` | 0.121 | 5.3 | 8.8 | 54% | 60% | 62% |
+| `P2` | 0.158 | 7.0 | 8.8 | 71% | 79% | 82% |
+| `P3` | 0.163 | 7.2 | 8.8 | 73% | 81% | 84% |
+| `P4` | 0.221 | 9.9 | 9.0 | 99% | 111% | 114% |
 
-**Check on a published point, `P2`.** De Havilland Canada, specification sheet of the Dash 8-400, issue 11, two engines at maximum cruise power and at normal take-off power, at the maximum take-off mass: 0.199 kW of shaft power in cruise for each kilogram of take-off mass, 86% of the take-off power of the same engines. At the same speed the model gives 0.142 kW/kg at the shaft, 72% of the published figure: the published point implies a product of lift-to-drag and propulsor efficiency of 9.1, against 12.8 in the model. With the published figure and the electric chain, the cruise of this point asks 0.221 kW/kg, 111% of the nominal take-off power.
+**Check on a published point, `P2`.** De Havilland Canada, specification sheet of the Dash 8-400, issue 11, two engines at maximum cruise power and at normal take-off power, at the maximum take-off mass: 0.199 kW of shaft power in cruise for each kilogram of take-off mass, 86% of the take-off power of the same engines. At the same speed the model gives 0.142 kW/kg at the shaft, 72% of the published figure: the published point implies a product of lift-to-drag and propulsor efficiency of 9.1, against 12.8 in the model. With the published figure and the electric chain, the cruise of this point asks 0.221 kW/kg at the terminals of the generators: 100%, 111% or 114% of the nominal take-off power, as that figure is read at the shafts of the propulsors, at the terminals of the generators or at the shafts of the gas turbines.
 
 ### Gas turbines: the cruise power referred to sea level
 
-A gas turbine held at one point of its map takes in air in proportion to the total pressure at its inlet and to the inverse of the square root of the total temperature. The second column is that air flow at the cruise point against the flow at sea level and at rest, in the standard atmosphere, behind an inlet that loses nothing. The cruise power divided by it is the power at sea level of machines that give the same work for each kilogram of air at both conditions. That rule is an assumption of this screening, of first order. It is not the fall of power of a machine, and none is on record for a turbogenerator.
+A gas turbine held at one point of its map takes in air in proportion to the total pressure at its inlet and to the inverse of the square root of the total temperature. The second column is that air flow at the cruise point against the flow at sea level and at rest, in the standard atmosphere, behind an inlet that loses nothing. The cruise power at the terminals of the generators is that of the section above; the gas turbines give it through generators at 0.97, so their shafts carry it divided by that. The power at the shafts divided by the air flow is the power at sea level of machines that give the same work for each kilogram of air at both conditions. That rule is an assumption of this screening, of first order. It is not the fall of power of a machine, and none is on record for a turbogenerator. The last three columns set that power at sea level against the take-off power, both at the shafts of the gas turbines. The take-off power names no boundary, so it is carried to those shafts once for each reading, with the efficiencies of the cruise: from the shafts of the propulsors, through the electric chain and the generators; from the terminals of the generators, through the generators; and as it is given, at the shafts of the gas turbines.
 
-| Point | Air flow against sea level at rest | Cruise, MW | Referred to sea level, MW | Against take-off power |
-|---|---|---|---|---|
-| `P1` | 56% | 5.3 | 9.6 | 109% |
-| `P2` | 50% | 7.0 | 13.9 | 158% |
-| `P3` | 47% | 7.2 | 15.3 | 173% |
-| `P4` | 38% | 9.9 | 26.1 | 290% |
+| Point | Air flow against sea level at rest | Cruise at the terminals, MW | Cruise at the shafts of the gas turbines, MW | Those shafts referred to sea level, MW | Against take-off power, with the take-off figure at the shafts of the propulsors | Against take-off power, with the take-off figure at the terminals of the generators | Against take-off power, with the take-off figure at the shafts of the gas turbines |
+|---|---|---|---|---|---|---|---|
+| `P1` | 56% | 5.3 | 5.5 | 9.9 | 98% | 109% | 112% |
+| `P2` | 50% | 7.0 | 7.2 | 14.3 | 142% | 158% | 163% |
+| `P3` | 47% | 7.2 | 7.4 | 15.7 | 156% | 173% | 178% |
+| `P4` | 38% | 9.9 | 10.3 | 26.9 | 261% | 290% | 299% |
 
 **The same rule on the published point, `P2`.** The sheet rates its engines at 7,894 shp at maximum cruise. If they give it at this point, where the air flow is 50% of that at sea level, the rule above makes them machines of 15,734 shp at sea level and at rest, 172% of the take-off power the sheet gives. The sheet does not say at what altitude the rating is given, nor how much of the difference is a take-off rating held below what the engines give at sea level.
 
@@ -147,7 +155,7 @@ python3 tools/cruise_points.py "$REG/000_General/evidence/CRP-EWTW-CRZ-001" "$RE
 python3 tools/cruise_points_test.py
 ```
 
-The tool first runs the mission screening through its own check. Its tests compare the standard atmosphere with the published table, and compute by hand the speed, the time, the mission at the jet point, the cruise power, the published point, the air flow of a gas turbine, the power referred to sea level, the carbon dioxide metric with its limit and its objective, the compression and the interpolation of the inception voltage.
+The tool first runs the mission screening through its own check. Its tests compare the standard atmosphere with the published table, and compute by hand the speed, the time, the mission at the jet point, the cruise power, the published point, the air flow of a gas turbine, the power referred to sea level, the shares of the take-off power on its three readings, the carbon dioxide metric with its limit and its objective, the compression and the interpolation of the inception voltage.
 
 ## Revision history
 
@@ -156,3 +164,4 @@ The tool first runs the mission screening through its own check. Its tests compa
 | 0.1.0 | 2026-11-15 | First issue: four points on the three missions of the eWTW. 19 figures, 4 of them assumptions |
 | 0.2.0 | 2026-11-15 | Gas turbines: a declared rule for the air a machine takes in, and the cruise power referred to sea level, for `KNU-EWTW-GEN-001-02`. The published point is said to take a rating as a cruise power. 20 figures, 5 of them assumptions |
 | 0.3.0 | 2026-11-16 | The carbon dioxide metric of ICAO Annex 16, Volume III, at first order with an assumed cabin area, against the minimum objective decided by the authority, for `KNU-EWTW-CRZ-001-04`. 29 figures, 6 of them assumptions |
+| 0.3.1 | 2026-12-01 | Gas turbines: the table gives the cruise power at the terminals of the generators and at the shafts of the gas turbines, and applies the rule to the power at the shafts; the generator efficiency, 0.97, is a declared assumption. Amended in review on 2026-12-05: that efficiency is counted among the figures, each share of the take-off power is given for the three boundaries its figure can stand at, and a dated note under what items 3 and 6 mean for the sources says that its conclusions are conditional on that boundary. 30 figures, 7 of them assumptions |

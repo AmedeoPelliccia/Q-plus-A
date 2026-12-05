@@ -1,4 +1,4 @@
-# Generated 2026-11-26 - turbogenerator_figures.py (0.1.0)
+# Generated 2026-12-01 - turbogenerator_figures.py (0.1.1, amended in review on 2026-12-05)
 """Figures of gas turbines and generators read at public sources, set beside the rule of the cruise-point screening.
 
     python3 tools/turbogenerator_figures.py <analysis folder> <KNOT register> [--check | --write]
@@ -333,7 +333,8 @@ def render(a, r):
              "| Altitude | Mach | True airspeed | Share of sea level at rest |", "|---|---|---|---|"]
     lines += [f"| {h:,.0f} ft | {m:.2f} | {kt:.0f} kt | {share:.3f} |" for h, m, share, kt in r["candidates"]]
     lines += ["", f"At the working reference, {ref['altitude_ft']['value']:,.0f} ft and {ref['speed_kt']['value']:.0f} kt, Mach {r['reference']['mach']:.3f}, the share is {r['reference']['rule']:.4f}: "
-              f"{mw:.1f} MW at the gas turbines are {r['reference']['sea_level_mw']:.1f} MW referred to sea level, against {band['low']:.1f} to {band['high']:.1f} MW at take-off."]
+              f"{mw:.3f} MW at the shafts of the gas turbines, {mw * gen:.3f} MW at the terminals of the generators, are {r['reference']['sea_level_mw']:.2f} MW at the shafts referred to sea level, "
+              f"against {band['low']:.1f} to {band['high']:.1f} MW at take-off, a figure that names no boundary."]
     lines += ["", "### Two published tables beside the rule", "",
               "Each cell gives the power of the table in shp, then that power over the power the rule gives, twice: first with the maximum rated power as the sea-level figure, "
               "then with the maximum continuous power at sea level and at rest. Above 1, the engine of the table gives more than the rule."]
@@ -350,14 +351,15 @@ def render(a, r):
     for k, (key, _, share) in enumerate(r["tables"][0]["worth"]):
         lines.append(f"| {key} | " + " | ".join(f"{t['worth'][k][1]:.3f}" for t in r["tables"]) + f" | {share:.3f} |")
     lines += ["", "### The cruise power of the working reference, referred to sea level by each table", "",
-              f"The tables stop below the working reference. The nearest tabulated point is taken, and {mw:.1f} MW are asked of the engine there.", "",
+              f"The tables stop below the working reference. The nearest tabulated point is taken, and {mw:.3f} MW at the shafts are asked of the engine there.", "",
               "| Engine | Nearest tabulated point | Maximum continuous power there, for 7,500 shp rated | Maximum rated power at sea level | Maximum continuous power at sea level, at rest | By the rule at that point |",
               "|---|---|---|---|---|---|"]
     for t in r["tables"]:
         n = t["near"]
-        lines.append(f"| {t['table']['name']} | {n['altitude_ft']:,.0f} ft, {n['kt']:.0f} kt | {n['mw']:.3f} MW | {n['rated_mw']:.1f} MW | {n['continuous_mw']:.1f} MW | {n['by_rule_mw']:.1f} MW |")
-    lines += ["", "Carried from that point to the working reference by the shape of the rule, which is a hypothesis, the maximum rated power becomes "
-              + " and ".join(f"{t['near']['carried_mw']:.1f}" for t in r["tables"]) + f" MW, against {r['reference']['sea_level_mw']:.1f} MW by the rule alone."]
+        lines.append(f"| {t['table']['name']} | {n['altitude_ft']:,.0f} ft, {n['kt']:.0f} kt | {n['mw']:.3f} MW | {n['rated_mw']:.2f} MW | {n['continuous_mw']:.2f} MW | {n['by_rule_mw']:.2f} MW |")
+    lines += ["", f"Carried from that point to the working reference, {ref['altitude_ft']['value']:,.0f} ft and {ref['speed_kt']['value']:.0f} kt, by the shape of the rule, "
+              "which is a hypothesis, the maximum rated power becomes "
+              + " and ".join(f"{t['near']['carried_mw']:.2f}" for t in r["tables"]) + f" MW, against {r['reference']['sea_level_mw']:.2f} MW by the rule alone."]
     s, second = r["second"], a["second_document"]
     lines += ["", "### Two documents on one engine", "",
               f"{second['name']}: {second['available_hp']:,.0f} hp available for {second['engines']} engines at {second['altitude_ft']:,.0f} ft and {second['speed_kt']:.0f} kt, Mach {s['mach']:.3f}, "
