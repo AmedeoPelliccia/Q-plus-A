@@ -77,7 +77,7 @@ knot:
   criteria: []
   maturity_required: []
   assumptions:
-  - text: 'two published tables give the maximum continuous power of turboshaft engines of 5.6 MW against altitude and speed, to 30,000 ft and 350 kt; there the 5.6 MW of the working reference ask 12.7 to 12.8 MW of maximum rated power at sea level, or 10.0 MW of maximum continuous power at rest, against 13.7 MW by the rule of the screening; nothing is tabulated at 31,000 or 35,000 ft, and neither table is a measurement. Note of 2026-12-01: the 5.6 MW were the power at the terminals of the generators, rounded; at the shafts of the gas turbines 5.808 MW ask 13.19 to 13.22 MW of maximum rated power at sea level, or 10.37 to 10.40 MW of maximum continuous power at rest, against 14.20 MW by the rule'
+  - text: 'two published tables give the maximum continuous power of turboshaft engines of 5.6 MW against altitude and speed, to 30,000 ft and 350 kt; there the 5.6 MW of the working reference ask 12.7 to 12.8 MW of maximum rated power at sea level, or 10.0 MW of maximum continuous power at rest, against 13.7 MW by the rule of the screening; nothing is tabulated at 31,000 or 35,000 ft, and neither table is a measurement. Note of 2026-12-01, amended in review on 2026-12-05: the 5.6 MW were the power at the terminals of the generators, rounded; at the shafts of the gas turbines 5.808 MW ask, at 30,000 ft and 350 kt, 13.19 to 13.22 MW of maximum rated power at sea level, or 10.37 to 10.40 MW of maximum continuous power at rest, against 14.20 MW by the rule there; carried to the working reference, 31,000 ft and 360 kt, by the shape of the rule, a hypothesis, 13.56 to 13.60 MW of maximum rated power, against 14.61 MW by the rule alone'
     ref:
       view: EBS
       ref: 000_General/evidence/KNOT-EWTW-GEN-001_turbogenerator-efficiency-and-altitude_2026-11-26.md
@@ -105,7 +105,7 @@ knot:
     ref:
       view: EBS
       ref: 000_General/evidence/KNOT-EWTW-PRP-001_propulsion-chain_2026-11-14.md
-  - text: the cruise power referred to sea level, which is above the take-off power at every candidate cruise point, rests on a rule for the air a gas turbine takes in that no machine on record confirms
+  - text: 'the cruise power referred to sea level, which is above the take-off power at every candidate cruise point, rests on a rule for the air a gas turbine takes in that no machine on record confirms. Note of 2026-12-05: the take-off power names no boundary; at the slowest candidate point the cruise power referred to sea level is 98, 109 or 112 % of it as it is read at the shafts of the propulsors, at the terminals of the generators or at the shafts of the gas turbines, and 142 % or more at the three other points'
     ref:
       view: EBS
       ref: 000_General/evidence/CRP-EWTW-CRZ-001/README.md

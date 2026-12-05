@@ -1,4 +1,4 @@
-# Generated 2026-11-26 - turbogenerator_figures_test.py (0.1.0)
+# Generated 2026-12-01 - turbogenerator_figures_test.py (0.1.1)
 """Tests of tools/turbogenerator_figures.py on the turbogenerator figures of the eWTW. Run from the repository root:
 
     python3 tools/turbogenerator_figures_test.py

@@ -1,4 +1,4 @@
-# Generated 2026-11-26 - turbogenerator_figures.py (0.1.0)
+# Generated 2026-12-01 - turbogenerator_figures.py (0.1.1, amended in review on 2026-12-05)
 """Figures of gas turbines and generators read at public sources, set beside the rule of the cruise-point screening.
 
     python3 tools/turbogenerator_figures.py <analysis folder> <KNOT register> [--check | --write]
@@ -357,7 +357,8 @@ def render(a, r):
     for t in r["tables"]:
         n = t["near"]
         lines.append(f"| {t['table']['name']} | {n['altitude_ft']:,.0f} ft, {n['kt']:.0f} kt | {n['mw']:.3f} MW | {n['rated_mw']:.2f} MW | {n['continuous_mw']:.2f} MW | {n['by_rule_mw']:.2f} MW |")
-    lines += ["", "Carried from that point to the working reference by the shape of the rule, which is a hypothesis, the maximum rated power becomes "
+    lines += ["", f"Carried from that point to the working reference, {ref['altitude_ft']['value']:,.0f} ft and {ref['speed_kt']['value']:.0f} kt, by the shape of the rule, "
+              "which is a hypothesis, the maximum rated power becomes "
               + " and ".join(f"{t['near']['carried_mw']:.2f}" for t in r["tables"]) + f" MW, against {r['reference']['sea_level_mw']:.2f} MW by the rule alone."]
     s, second = r["second"], a["second_document"]
     lines += ["", "### Two documents on one engine", "",
