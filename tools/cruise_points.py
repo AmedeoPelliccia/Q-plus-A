@@ -1,4 +1,4 @@
-# Generated 2026-12-01 - cruise_points.py (0.3.1, amended in review on 2026-12-05)
+# Generated 2026-12-06 - cruise_points.py (0.3.2)
 """Screening of candidate cruise points: speed, time, the missions of option B, cruise power, gas turbines, carbon dioxide metric, cabin and insulation.
 
     python3 tools/cruise_points.py <analysis folder> <KNOT register> [--check | --write]
@@ -8,11 +8,13 @@ point it gives the true airspeed in the standard atmosphere, the time at cruise 
 of option B flown with the propulsor efficiency of the point, the power in cruise against the take-off power, that
 power referred to sea level by the air a gas turbine takes in, the carbon dioxide metric of ICAO against the
 minimum objective, the pressure ratio to the cabin and the insulation margin left at that pressure. The take-off
-power of the mission screening names no boundary of the chain, so every share of it is printed three times, once
-for each boundary it can stand at. The README of the folder holds the output between two markers: --check fails
-when it differs, --write replaces it. Every figure printed follows from the figures of the two inputs, and the
-output says how many are assumptions. The tool states no conformity with any rule. It exits with status 1 on a
-failure and then prints only its first line.
+power of the mission screening is a demand at one boundary of the chain, which that screening names with the ruling
+that fixed it. Every share of it is still printed three times, once for each boundary: the one the screening names
+is marked as the convention, and the two others are kept for the record of the readings compared before the
+ruling. The README of the folder holds the output between two markers: --check fails when it differs, --write
+replaces it. Every figure printed follows from the figures of the two inputs, and the output says how many are
+assumptions. The tool states no conformity with any rule. It exits with status 1 on a failure and then prints only
+its first line.
 """
 import copy
 import math
@@ -28,7 +30,7 @@ BASES = ("assumption", "source", "decision")
 SECTIONS = ("id", "version", "date", "knot", "serves", "missions", "option", "cabin_altitude_ft", "gas_turbine", "co2_metric", "points", "insulation")
 RULE = "corrected-flow"                                     # the one rule this tool knows for the air a gas turbine takes in
 ROLES = ("sensitivity", "scoring", "requirement")          # the missions of the aircraft; a reference is not flown here
-BOUNDARIES = ("the shafts of the propulsors", "the terminals of the generators", "the shafts of the gas turbines")   # where the take-off power can stand: the mission screening names none
+BOUNDARIES = tuple(mc.BOUNDARIES.values())                 # where a power of the chain can stand, from the propulsors upstream: the words of the mission screening
 BEGIN, END = "<!-- cruise:begin -->", "<!-- cruise:end -->"
 KEY = re.compile(r"P\d")
 FT, KT, SHP = 0.3048, 1852 / 3600, 0.745699872             # metres in a foot, metres per second in a knot, kilowatts in a horsepower
@@ -156,6 +158,17 @@ def on_each_boundary(row):
     return row["propulsors"], row["cruise"], row["turbines"]
 
 
+def convention(missions):
+    """Where the take-off demand of the mission screening stands, in the words of BOUNDARIES, and the act that put it there."""
+    stated = missions["takeoff_demand"]["boundary"]
+    return mc.BOUNDARIES[stated["value"]], stated["ref"]
+
+
+def listed(items):
+    """A, B and C."""
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
 def compute(a, missions):
     """One row of results for each point. Masses in kg, power in kW for each kg of take-off mass, speed in m/s."""
     base = mc.Model(missions, "nominal")
@@ -203,6 +216,8 @@ def render(a, missions, rows):
 
     par, keys, gen = missions["parameters"], list(rows[0]["flights"]), a["gas_turbine"]["generator_efficiency"]["value"]
     band = [par["takeoff_kw_per_kg"][s] for s in mc.SETS]
+    agreed, act = convention(missions)
+    mark = lambda b: ": the convention" if b == agreed else ": kept for the record"
     lines = ["### Points", "", "| Point | Option | Mach | True airspeed | Altitude | Ambient pressure | Propulsor efficiency | Basis of speed · altitude · efficiency |", "|---|---|---|---|---|---|---|---|"]
     lines += [f"| `{r['point']['key']}` {r['point']['name']} | {r['point']['option']} | {r['mach']:.2f} | {r['tas'] / KT:.0f} kt · {r['tas'] * 3.6:.0f} km/h | "
               f"{r['point']['altitude_ft']['value']:,.0f} ft | {r['pressure'] / 100:.0f} hPa | {r['point']['propulsor_efficiency']['value']:.2f} | "
@@ -219,10 +234,12 @@ def render(a, missions, rows):
               f"Electrical power at the terminals of the generators for each kilogram of mass, at a lift-to-drag ratio of {par['lift_to_drag']['nominal']:g} and an electric chain of "
               f"{par['electric_chain_efficiency']['nominal']:.2f}. The take-off power of the screening is {band[1]:.2f} kW/kg, between {min(band):.2f} and {max(band):.2f}. "
               f"The megawatts are for the take-off mass of mission {rows[0]['requirement']}, so they are an upper bound for the cruise. "
-              "The take-off power of the mission screening names no boundary of the chain. The megawatts of the take-off are that figure as it is given, "
-              f"and each share of it is given three times, with the cruise taken on the boundary where the figure is read: at {BOUNDARIES[0]}, where the cruise is the power at the terminals "
-              f"times the electric chain; at {BOUNDARIES[1]}; and at {BOUNDARIES[2]}, where it is the power at the terminals divided by generators at {gen:.2f}.", "",
-              "| Point | Cruise, kW/kg | Cruise, MW | Take-off, MW | " + " | ".join(f"Cruise against take-off, with the take-off figure at {b}" for b in BOUNDARIES) + " |", "|---|---|---|---|" + "---|" * len(BOUNDARIES)]
+              f"The take-off power of the mission screening is a demand at {agreed} ({act}), and the megawatts of the take-off are that demand. "
+              f"Each share of it is given three times, with the cruise taken on the boundary where the take-off figure is read: at {BOUNDARIES[0]}, where the cruise is the power at the terminals "
+              f"times the electric chain; at {BOUNDARIES[1]}; and at {BOUNDARIES[2]}, where it is the power at the terminals divided by generators at {gen:.2f}. "
+              f"The reading at {agreed} is the convention. The two others are kept for the record: they are the readings compared before the ruling.", "",
+              f"| Point | Cruise, kW/kg | Cruise, MW | Take-off demand at {agreed}, MW | " + " | ".join(f"Cruise against take-off, with the take-off figure at {b}{mark(b)}" for b in BOUNDARIES) + " |",
+              "|---|---|---|---|" + "---|" * len(BOUNDARIES)]
     for r in rows:
         mass = r["flights"][r["requirement"]]["mass"]
         mw = ("—", "—") if mass is None else (f"{r['cruise'] * mass / 1000:.1f}", f"{r['takeoff'] * mass / 1000:.1f}")
@@ -235,22 +252,28 @@ def render(a, missions, rows):
                       f"the published point implies a product of lift-to-drag and propulsor efficiency of {q['product']:.1f}, against {par['lift_to_drag']['nominal'] * p['propulsor_efficiency']['value']:.1f} in the model. "
                       f"With the published figure and the electric chain, the cruise of this point asks {q['cruise']:.3f} kW/kg at the terminals of the generators: "
                       + ", ".join(f"{x / r['takeoff']:.0%}" for x in (q["per_kg"], q["cruise"])) + f" or {q['cruise'] / gen / r['takeoff']:.0%} of the nominal take-off power, "
-                      f"as that figure is read at {BOUNDARIES[0]}, at {BOUNDARIES[1]} or at {BOUNDARIES[2]}."]
+                      f"as that figure is read at {BOUNDARIES[0]}, at {BOUNDARIES[1]} or at {BOUNDARIES[2]}. The reading at {agreed} is the convention."]
     lines += ["", "### Gas turbines: the cruise power referred to sea level", "",
               "A gas turbine held at one point of its map takes in air in proportion to the total pressure at its inlet and to the inverse of the square root of the total temperature. "
               "The second column is that air flow at the cruise point against the flow at sea level and at rest, in the standard atmosphere, behind an inlet that loses nothing. "
               f"The cruise power at the terminals of the generators is that of the section above; the gas turbines give it through generators at {gen:.2f}, "
               "so their shafts carry it divided by that. The power at the shafts divided by the air flow is the power at sea level of machines that give the same work for each kilogram of air at both conditions. "
               "That rule is an assumption of this screening, of first order. It is not the fall of power of a machine, and none is on record for a turbogenerator. "
-              "The last three columns set that power at sea level against the take-off power, both at the shafts of the gas turbines. The take-off power names no boundary, "
-              f"so it is carried to those shafts once for each reading, with the efficiencies of the cruise: from {BOUNDARIES[0]}, through the electric chain and the generators; "
-              f"from {BOUNDARIES[1]}, through the generators; and as it is given, at {BOUNDARIES[2]}.", "",
+              "The last three columns set that power at sea level against the take-off power, both at the shafts of the gas turbines. "
+              f"The take-off demand stands at {agreed}. It is carried to the shafts of the gas turbines once for each reading, with the efficiencies of the cruise: from {BOUNDARIES[0]}, "
+              f"through the electric chain and the generators; from {BOUNDARIES[1]}, through the generators; and as it is given, at {BOUNDARIES[2]}. "
+              f"The reading from {agreed} is the convention, and the two others are kept for the record.", "",
               "| Point | Air flow against sea level at rest | Cruise at the terminals, MW | Cruise at the shafts of the gas turbines, MW | Those shafts referred to sea level, MW | "
-              + " | ".join(f"Against take-off power, with the take-off figure at {b}" for b in BOUNDARIES) + " |", "|---|---|---|---|---|" + "---|" * len(BOUNDARIES)]
+              + " | ".join(f"Against take-off power, with the take-off figure at {b}{mark(b)}" for b in BOUNDARIES) + " |", "|---|---|---|---|---|" + "---|" * len(BOUNDARIES)]
     for r in rows:
         mass = r["flights"][r["requirement"]]["mass"]
         mw = ("—", "—", "—") if mass is None else (f"{r['cruise'] * mass / 1000:.1f}", f"{r['turbines'] * mass / 1000:.1f}", f"{r['turbines'] / r['air'] * mass / 1000:.1f}")
         lines.append(f"| `{r['point']['key']}` | {r['air']:.0%} | {mw[0]} | {mw[1]} | {mw[2]} | " + " | ".join(f"{x / r['air'] / r['takeoff']:.0%}" for x in on_each_boundary(r)) + " |")
+    share = {r["point"]["key"]: on_each_boundary(r)[BOUNDARIES.index(agreed)] / r["air"] / r["takeoff"] for r in rows}
+    below, above = [f"`{k}`, {x:.0%}," for k, x in share.items() if x < 1], [f"`{k}`" for k, x in share.items() if x >= 1]
+    lines += ["", "By the convention the cruise referred to sea level is below the take-off demand at " + (listed(below) if below else "no point,") + " and above it at "
+              + (listed(above) if above else "no point") + ". The rule refers the cruise to sea level at rest on a standard day. "
+              "A hot day, a high field and the loss of a unit are not in the comparison."]
     for r in rows:
         if "published" in r:
             q, pub = r["published"], r["point"]["published"]

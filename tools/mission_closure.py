@@ -1,4 +1,4 @@
-# Generated 2026-11-14 - mission_closure.py (0.3.0)
+# Generated 2026-12-06 - mission_closure.py (0.4.0)
 """First-order closure of candidate missions: which energy carrier flies each mission in an airframe of the class.
 
     python3 tools/mission_closure.py <analysis folder> <KNOT register> [--check | --write]
@@ -10,9 +10,15 @@ It then runs at three sets of parameters: favourable, nominal and unfavourable. 
 conformity. It exits with status 1 on a failure and then prints only its first line.
 
 Options are those of the energy-carrier KNOT: A batteries alone, B fuel for a turbogenerator, C both.
+
+The take-off power is a demand at the shafts of the propulsors. A ruling of that KNOT puts it there: the input names
+the ruling, and the tool fails when the record of the KNOT does not hold it. The tool carries the demand to the
+terminals of the generators and counts each unit against the demand at the boundary of its rating. That boundary
+is an assumption of the input, so a count is a conditional result.
 """
 import math
 import pathlib
+import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -26,10 +32,20 @@ PARAMETERS = ("lift_to_drag", "propulsor_efficiency", "electric_chain_efficiency
               "pack_usable_share", "terminal_share", "empty_mass_share", "takeoff_kw_per_kg")
 SHARES = PARAMETERS[1:5]                                # parameters that lie above 0 and below 1
 SECTIONS = ("id", "version", "date", "knot", "serves", "scope", "assumptions", "reference", "missions", "payload", "reserves",
-            "fuel_energy_mj_per_kg", "empty_growth_share", "parameters", "pack_levels", "hybrid_shares", "units")
+            "fuel_energy_mj_per_kg", "empty_growth_share", "parameters", "pack_levels", "hybrid_shares", "takeoff_demand", "units")
+BOUNDARIES = {"propulsor-shafts": "the shafts of the propulsors", "generator-terminals": "the terminals of the generators",
+              "turbine-shafts": "the shafts of the gas turbines"}    # where a power of the chain can stand, from the propulsors upstream
+DEMAND_AT = "propulsor-shafts"                           # where the take-off demand stands: the ruling that the input names
+REACHED = ("propulsor-shafts", "generator-terminals")    # the boundaries this screening carries the demand to: it has no generator efficiency
+RATED_AT = {"motor": "propulsor-shafts", "turbogenerator": "generator-terminals"}   # the boundary at which this screening can count each unit
+STATED = {("takeoff_demand", "boundary"): DEMAND_AT, ("takeoff_demand", "chain_efficiency"): "as-cruise",
+          ("units", "motor_at"): RATED_AT["motor"], ("units", "turbogenerator_at"): RATED_AT["turbogenerator"]}   # records that state a boundary or a rule: the one value the tool knows
 SINGLES = (("payload", "kg_per_passenger"), ("reserves", "contingency_share"), ("reserves", "alternate_km"),
-           ("reserves", "final_reserve_min"), ("reserves", "holding_speed_kmh"), ("units", "motor_kw"), ("units", "turbogenerator_kw"),
+           ("reserves", "final_reserve_min"), ("reserves", "holding_speed_kmh"),
+           ("takeoff_demand", "boundary"), ("takeoff_demand", "chain_efficiency"), ("takeoff_demand", "storage_share"), ("takeoff_demand", "other_loads_kw"),
+           ("units", "motor_kw"), ("units", "motor_at"), ("units", "turbogenerator_kw"), ("units", "turbogenerator_at"),
            ("reference", "basic_operating_kg"), ("reference", "sizing_takeoff_kg"), ("reference", "takeoff_limit_kg"), ("reference", "fuel_lb_per_usg"))
+RULING = re.compile(r"\bruling (R\d+)\b")
 BEGIN, END = "<!-- screening:begin -->", "<!-- screening:end -->"
 
 
@@ -57,7 +73,11 @@ def validate(a, knot):
         bad.append("assumptions: each has an id and a text")
     value = lambda record: record.get("value") if isinstance(record, dict) else None
     for section, key in SINGLES:
-        if not isinstance(a[section], dict) or not (number(value(a[section].get(key))) and value(a[section][key]) >= 0):
+        got = value(a[section].get(key)) if isinstance(a[section], dict) else None
+        if (section, key) in STATED:
+            if got != STATED[section, key]:
+                bad.append(f"{section}.{key}: a record with the value `{STATED[section, key]}`, the one this tool knows")
+        elif not (number(got) and got >= 0):
             bad.append(f"{section}.{key}: a record with a value that is not negative")
     if not (number(value(a["fuel_energy_mj_per_kg"])) and value(a["fuel_energy_mj_per_kg"]) > 0):
         bad.append("fuel_energy_mj_per_kg: a record with a positive value")
@@ -69,6 +89,12 @@ def validate(a, knot):
         bad.append("payload: passengers is a whole number above zero, and the mass of each is positive")
     if not (value(a["reserves"]["contingency_share"]) < 1 and min(value(a["units"][k]) for k in ("motor_kw", "turbogenerator_kw")) > 0):
         bad.append("the contingency is a share, and unit ratings are positive")
+    if not value(a["takeoff_demand"]["storage_share"]) < 1:
+        bad.append("takeoff_demand.storage_share: the share of the demand that storage supplies is below 1")
+    boundary = a["takeoff_demand"]["boundary"]
+    act = RULING.search(boundary["ref"]) if rp.has_text(boundary.get("ref")) else None
+    if boundary.get("basis") != "decision" or not (act and a["knot"] in boundary["ref"] and act.group(1) in rulings(knot)):
+        bad.append(f"takeoff_demand.boundary: a decision, whose ref names {a['knot']} and a complete ruling in its record")
 
     ref = a["reference"]
     sectors, check = ref.get("sectors"), ref.get("range_check")
@@ -126,6 +152,35 @@ def option_states(knot):
             if isinstance(o, dict) and rp.has_text(o.get("id")) and rp.has_text(o.get("state"))}
 
 
+def rulings(knot):
+    """The complete rulings in the record of the KNOT, by id."""
+    return {r["id"] for r in knot.get("rulings") or [] if isinstance(r, dict) and rp.has_text(r.get("id")) and r.get("state") == "COMPLETE"}
+
+
+def carried(shafts, chain, storage_share=0.0, other_loads=0.0, generator=None):
+    """A take-off demand at the shafts of the propulsors carried to each boundary upstream, in the unit it is given in. At the terminals of
+    the generators it is what storage does not supply, through the electric chain, plus the other electrical loads. Where a generator
+    efficiency is given, the shafts of the gas turbines carry that through the generators."""
+    out = {"propulsor-shafts": shafts, "generator-terminals": shafts * (1 - storage_share) / chain + other_loads}
+    if generator is not None:
+        out["turbine-shafts"] = out["generator-terminals"] / generator
+    return out
+
+
+def takeoff_demand(a, mass, chain, generator=None, kw_per_kg=None):
+    """Take-off demand in kW at a take-off mass in kg, as an analysis states it, at each boundary upstream: the power for each kilogram
+    that the ruling defines, at its nominal value or at the one given, with the storage and the loads of the analysis and an electric
+    chain and a generator of the caller. For the screenings that read this one."""
+    stated = a["takeoff_demand"]
+    per_kg = a["parameters"]["takeoff_kw_per_kg"]["nominal"] if kw_per_kg is None else kw_per_kg
+    return carried(mass * per_kg, chain, stated["storage_share"]["value"], stated["other_loads_kw"]["value"], generator)
+
+
+def units(a, demand):
+    """Units of each kind: the demand at the boundary of its rating over that rating, rounded up. Demand in kW at each boundary."""
+    return {k: math.ceil(round(demand[a["units"][f"{k}_at"]["value"]] / a["units"][f"{k}_kw"]["value"], 9)) for k in RATED_AT}
+
+
 def reserve_km(a):
     r = a["reserves"]
     return r["alternate_km"]["value"] + r["holding_speed_kmh"]["value"] * r["final_reserve_min"]["value"] / 60
@@ -168,6 +223,7 @@ class Model:
         self.limit, self.sizing = ref["takeoff_limit_kg"]["value"], ref["sizing_takeoff_kg"]["value"]
         self.empty, self.growth = ref["basic_operating_kg"]["value"] * self.p["empty_mass_share"], a["empty_growth_share"]["value"]
         self.contingency, self.reserve_km = a["reserves"]["contingency_share"]["value"], reserve_km(a)
+        self.storage_share, self.other_loads_kw = (a["takeoff_demand"][k]["value"] for k in ("storage_share", "other_loads_kw"))
         self.terminal_km = fitted["terminal_km"] * self.p["terminal_share"]
         chain = self.p["electric_chain_efficiency"] * self.p["propulsor_efficiency"] * self.p["lift_to_drag"]
         self.product_b = self.p["turbogenerator_efficiency"] * chain          # overall efficiency times lift-to-drag of option B
@@ -225,6 +281,13 @@ class Model:
     def closes(self, mass):
         return mass is not None and mass <= self.limit
 
+    def takeoff_demand(self, mass, kw_per_kg=None):
+        """Take-off demand in kW at a take-off mass, at each boundary of REACHED. At the shafts of the propulsors it is the power for each
+        kilogram that the ruling defines. The generators give what storage does not, through the electric chain at its cruise value,
+        and the other electrical loads."""
+        per_kg = self.p["takeoff_kw_per_kg"] if kw_per_kg is None else kw_per_kg
+        return carried(mass * per_kg, self.p["electric_chain_efficiency"], self.storage_share, self.other_loads_kw)
+
 
 def render(a, knot):
     fitted = fit(a)
@@ -268,19 +331,34 @@ def render(a, knot):
               f"A mission closes when the take-off mass stays within {nominal.limit / 1000:g} t."]
 
     lines += ["", "### Option B — fuel for a turbogenerator, no propulsion battery", "",
-              "| Mission | Take-off mass t, favourable · nominal · unfavourable | Fuel kg | Take-off power MW | Motors | Turbogenerators |", "|---|---:|---:|---:|---:|---:|"]
+              "| Mission | Take-off mass t, favourable · nominal · unfavourable | Fuel kg | " + " | ".join(f"Take-off demand at {BOUNDARIES[b]} MW" for b in REACHED)
+              + " | Motors | Turbogenerators |", "|---|---:|---:|" + "---:|" * (len(REACHED) + 2)]
     for m in a["missions"]:
         mass = nominal.option_b(m)
         if nominal.closes(mass):
-            power = mass * nominal.p["takeoff_kw_per_kg"]
-            tail = (f"{mass * nominal.fuel_fraction(nominal.equivalent_km(m)):.0f} | {power / 1000:.1f} | {math.ceil(power / a['units']['motor_kw']['value'])} | "
-                    f"{math.ceil(power / a['units']['turbogenerator_kw']['value'])}")
+            demand = nominal.takeoff_demand(mass)
+            count = units(a, demand)
+            tail = (f"{mass * nominal.fuel_fraction(nominal.equivalent_km(m)):.0f} | " + " | ".join(f"{demand[b] / 1000:.1f}" for b in REACHED)
+                    + f" | {count['motor']} | {count['turbogenerator']}")
         else:
-            tail = "— | — | — | —"
+            tail = " | ".join(["—"] * (len(REACHED) + 3))
         lines.append(f"| {m['key']} | {three(lambda x: tonnes(x, x.option_b(m)))} | {tail} |")
-    lines += ["", f"Fuel, with reserves, power and units are at nominal values. Units are counted at {a['units']['motor_kw']['value']:g} kW for a motor and "
-              f"{a['units']['turbogenerator_kw']['value']:g} kW for a turbogenerator, with all the take-off power from the turbogenerators. "
+    lines += ["", "Fuel, with reserves, demand and units are at nominal values. "
               f"Against the cruise fitted to the reference, the cruise of option B costs {three(lambda x: format(fitted['product'] / x.product_b, '.2f'))} times as much fuel."]
+    stated, rated, band = a["takeoff_demand"], a["units"], a["parameters"]["takeoff_kw_per_kg"]
+    text = (f"The take-off demand is the mechanical power required at {BOUNDARIES[DEMAND_AT]}, summed over all of them ({cell(stated['boundary']['ref'])}): "
+            f"{band['nominal']:.2f} kW for each kilogram of take-off mass. At {BOUNDARIES['generator-terminals']} it is that demand, less the {stated['storage_share']['value']:.0%} that storage supplies, "
+            f"divided by the electric chain at {nominal.p['electric_chain_efficiency']:.2f}, its cruise value, plus {stated['other_loads_kw']['value']:g} kW of other electrical loads. "
+            f"A motor of {rated['motor_kw']['value']:g} kW is counted against the demand at {BOUNDARIES[rated['motor_at']['value']]}, and a turbogenerator of {rated['turbogenerator_kw']['value']:g} kW "
+            f"against the demand at {BOUNDARIES[rated['turbogenerator_at']['value']]}. The boundary of each rating is an assumption, so the counts are conditional results: they fix no quantity.")
+    mass = nominal.option_b(required)
+    if nominal.closes(mass):
+        ends = [nominal.takeoff_demand(mass, band[s]) for s in (SETS[0], SETS[-1])]
+        counts = [units(a, d) for d in ends]
+        text += (f" With that one figure at {band[SETS[0]]:.2f} and {band[SETS[-1]]:.2f} kW for each kilogram, and the take-off mass of mission {required['key']} at its nominal value, "
+                 f"the demand at {BOUNDARIES[DEMAND_AT]} is " + " and ".join(f"{d[DEMAND_AT] / 1000:.1f}" for d in ends) + " MW: "
+                 + " and ".join(str(c["motor"]) for c in counts) + " motors, " + " and ".join(str(c["turbogenerator"]) for c in counts) + " turbogenerators.")
+    lines += ["", text]
 
     lines += ["", "### Option A — batteries alone", "", "| Mission | Pack needed Wh/kg, favourable · nominal · unfavourable | " + " | ".join(f"Mass t at {h}" for h in head) + " |",
               "|---|---:|" + "---:|" * len(head)]
@@ -319,7 +397,8 @@ def render(a, knot):
     lines += ["", "### Parameters", "", "| Parameter | Favourable | Nominal | Unfavourable | Basis | Note |", "|---|---:|---:|---:|---|---|"]
     lines += [f"| {k} | " + " | ".join(f"{a['parameters'][k][s]:g}" for s in SETS) + f" | {a['parameters'][k]['basis']} | {source(a['parameters'][k])} |" for k in PARAMETERS]
     lines += ["", "| Figure | Value | Basis | Source or note |", "|---|---:|---|---|"]
-    lines += [f"| {label} | {x['value']:g} | {x['basis']} | {source(x)} |" for label, x in figures(a) if "value" in x]
+    lines += [f"| {label} | " + (f"{x['value']:g}" if number(x["value"]) else cell(x["value"])) + f" | {x['basis']} | {source(x)}"
+              + (f". {cell(x['note'])}" if x.get("ref") and x.get("note") else "") + " |" for label, x in figures(a) if "value" in x]
     lines += ["", "### Assumptions", "", "| Id | Assumption |", "|---|---|"] + [f"| {x['id']} | {cell(x['text'])} |" for x in a["assumptions"]]
     return lines
 

@@ -1,4 +1,4 @@
-# Generated 2026-12-04 - budget_figures.py (0.1.0)
+# Generated 2026-12-06 - budget_figures.py (0.1.1)
 """Figures of the first budget of criterion M5 of the eWTW: where the published values read stand against its stresses.
 
     python3 tools/budget_figures.py <analysis folder> <KNOT register> [--check | --write]
@@ -11,7 +11,8 @@ reference, changes one input at a time and draws:
     F1  the shift of the margin for each published value and for the stress of each line;
     F5  the added mass of a folding tip against the station of its hinge, with the range of the data of the method;
     F6  the mass of heat rejection against the power lost, for each relation, with the losses of the working reference;
-    F7  the power of the working reference at its four boundaries, as a Mermaid diagram.
+    F7  the power of the working reference at its four boundaries, as a Mermaid diagram, with the take-off demand of
+        the mission screening at three of them, in words.
 
 The SVG files and the README section between two markers are written by the tool: --check fails when either differs,
 --write replaces them. The SVG text is plain and deterministic, so a byte compare is a check. Every figure follows from
@@ -132,7 +133,10 @@ def compute(f, screening):
     stations = [(s, s / 2 / half, fold["coefficient"] * (1 - s / fold["span_m"])) for s in fold["folded_spans_m"]]
     pw = base["power"]
     losses = {"downstream": pw["terminals"] - pw["propeller"], "with generators": pw["shafts"] - pw["propeller"]}
-    return {"base": base, "lines": lines, "fold": stations, "losses": losses}, None
+    takeoff = {k: x / 1000 for k, x in mc.takeoff_demand(missions, base["takeoff"], pw["chain"], pw["generator"]).items()}      # MW, from the propulsors upstream
+    stated = {"act": missions["takeoff_demand"]["boundary"]["ref"], "at": missions["takeoff_demand"]["boundary"]["value"], "per_kg": missions["parameters"]["takeoff_kw_per_kg"]["nominal"],
+              "storage_share": missions["takeoff_demand"]["storage_share"]["value"], "other_loads_kw": missions["takeoff_demand"]["other_loads_kw"]["value"]}
+    return {"base": base, "lines": lines, "fold": stations, "losses": losses, "takeoff": takeoff, "stated": stated}, None
 
 
 # ---------------------------------------------------------------- SVG, written as plain text
@@ -258,7 +262,11 @@ def render(f, r):
               f'  T -->|"chain {pw["chain"]:.2f} · −{pw["terminals"] - pw["propeller"]:.3f} MW"| P["Propeller shafts<br/>{pw["propeller"]:.3f} MW"]',
               f'  P -->|"propeller {pw["eta_p"]:.2f} · −{pw["propeller"] - pw["useful"]:.3f} MW"| U["Useful power<br/>{pw["useful"]:.3f} MW"]',
               "```", "",
-              "The take-off power of the mission screening names no boundary, and is not drawn.", ""]
+              f"The take-off demand of the mission screening stands at {mc.BOUNDARIES[r['stated']['at']]}, here the propeller shafts ({r['stated']['act']}). "
+              f"At {r['stated']['per_kg']:.2f} kW for each kilogram of the take-off mass of this case, {r['base']['takeoff']:,.1f} kg, it is {r['takeoff']['propulsor-shafts']:.3f} MW there. "
+              f"At the generator terminals it is that demand, less the {r['stated']['storage_share']:.0%} that storage supplies, divided by the chain, plus {r['stated']['other_loads_kw']:g} kW "
+              f"of other electrical loads: {r['takeoff']['generator-terminals']:.3f} MW. At the turbine shafts, through the generator, it is {r['takeoff']['turbine-shafts']:.3f} MW. "
+              "The efficiencies are those of the diagram, which is the cruise. The take-off is not drawn.", ""]
     lines += ["### F1 · Stress of the first budget against the published values", "",
               f"![F1]({SVG_FILES['F1']})", "",
               "Each value changes one input of the working reference. A published value of another aircraft is a transfer, class D, "

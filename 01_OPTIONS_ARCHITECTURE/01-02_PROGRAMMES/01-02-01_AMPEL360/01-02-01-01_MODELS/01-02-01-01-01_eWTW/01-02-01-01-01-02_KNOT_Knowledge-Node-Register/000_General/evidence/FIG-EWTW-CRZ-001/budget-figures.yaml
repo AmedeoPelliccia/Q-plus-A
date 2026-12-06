@@ -1,9 +1,10 @@
 # Generated 2026-12-04 - Claude Opus 5.5 - first issue, for KNOT-EWTW-CRZ-001
+# 0.1.1, 2026-12-06: no figure of this input changes; the tool gives the take-off demand of the mission screening under F7, at the boundary of ruling R4 of KNOT-EWTW-NRG-001
 # Read by tools/budget_figures.py. Every published value names its record and statement, and whether two readers read it.
 analysis:
   id: FIG-EWTW-CRZ-001
-  version: '0.1.0'
-  date: 2026-12-04
+  version: '0.1.1'
+  date: 2026-12-06
   knot: KNOT-EWTW-CRZ-001
   working_reference: {technology: T1, section: F5, wing: WC, point: P2, span_m: 40.0, aspect_ratio: 17, altitude_ft: 31000, speed_kt: 360}
 

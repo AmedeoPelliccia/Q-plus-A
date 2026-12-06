@@ -7,7 +7,7 @@ knot:
   raised_at: null
   question: 'Generation architecture: how many turbogenerators, of what rating, and where are they installed?'
   context: >-
-    A turbogenerator is a main source of the eWTW in every option since ruling R1 of KNOT-EWTW-SRC-001, and its installation is authorised for definition. That ruling defers the electrical sources to the role of storage, which decides whether a battery is carried and not how many turbogenerators there are. Their number, their rating and their position are a decision of their own, held here. The first-order screening puts the take-off power near 8.8 MW, and the units on record are of about 1 MW. The rating depends on the cruise point, which sets the power needed in climb and cruise against take-off, and on whether a buffer battery takes the peaks. The number depends on the failure case, and the position on where the propulsors are. The research has to say what ratings exist, how many units published concepts of the class adopt and why, and where they install them.
+    A turbogenerator is a main source of the eWTW in every option since ruling R1 of KNOT-EWTW-SRC-001, and its installation is authorised for definition. That ruling defers the electrical sources to the role of storage, which decides whether a battery is carried and not how many turbogenerators there are. Their number, their rating and their position are a decision of their own, held here. The first-order screening puts the take-off demand near 8.8 MW at the shafts of the propulsors, and the units on record are of about 1 MW. The rating depends on the cruise point, which sets the power needed in climb and cruise against take-off, and on whether a buffer battery takes the peaks. The number depends on the failure case, and the position on where the propulsors are. The research has to say what ratings exist, how many units published concepts of the class adopt and why, and where they install them.
   effectivity:
   - model: eWTW
     variants: []
@@ -97,7 +97,7 @@ knot:
     ref:
       view: EBS
       ref: 000_General/evidence/KNOT-EWTW-AER-001_easa-co2-database_2026-11-18.md
-  - text: the take-off power of about 8.8 MW and the count of nine units of 1,000 kW come from a first-order screening that takes all the take-off power from the turbogenerators
+  - text: 'the take-off power of about 8.8 MW and the count of nine units of 1,000 kW come from a first-order screening that takes all the take-off power from the turbogenerators. Note of 2026-12-06, on ruling R4 of KNOT-EWTW-NRG-001: the 8.8 MW are a demand at the shafts of the propulsors, on the requirement mission; with the electric chain at its cruise value, 0.90, no supply from storage and no other load they are 9.8 MW at the terminals of the generators, where the mission screening, 0.4.0, counts ten units of 1,000 kW, and nine on the short stage, as conditional results; the rating of a turbogenerator is taken at the terminals of its generator and that of a motor at the shaft of its propulsor, neither boundary is documented, and no quantity is fixed in the product breakdown before they are'
     ref:
       view: EBS
       ref: 000_General/evidence/MSN-EWTW-NRG-001/README.md
@@ -105,10 +105,14 @@ knot:
     ref:
       view: EBS
       ref: 000_General/evidence/KNOT-EWTW-PRP-001_propulsion-chain_2026-11-14.md
-  - text: 'the cruise power referred to sea level, which is above the take-off power at every candidate cruise point, rests on a rule for the air a gas turbine takes in that no machine on record confirms. Note of 2026-12-05: the take-off power names no boundary; at the slowest candidate point the cruise power referred to sea level is 98, 109 or 112 % of it as it is read at the shafts of the propulsors, at the terminals of the generators or at the shafts of the gas turbines, and 142 % or more at the three other points'
+  - text: 'the cruise power referred to sea level, which is above the take-off power at every candidate cruise point, rests on a rule for the air a gas turbine takes in that no machine on record confirms. Note of 2026-12-05: the take-off power names no boundary; at the slowest candidate point the cruise power referred to sea level is 98, 109 or 112 % of it as it is read at the shafts of the propulsors, at the terminals of the generators or at the shafts of the gas turbines, and 142 % or more at the three other points. Note of 2026-12-06, on ruling R4 of KNOT-EWTW-NRG-001: the take-off power is a demand at the shafts of the propulsors; by that convention the cruise power referred to sea level is 98 % of the take-off demand at the slowest candidate point, where the take-off is the larger, and 142, 156 and 261 % at the three others'
     ref:
       view: EBS
       ref: 000_General/evidence/CRP-EWTW-CRZ-001/README.md
+  - text: 'by ruling R4 of KNOT-EWTW-NRG-001 the take-off demand is 0.20 kW for each kilogram at the shafts of the propulsors, an assumption between 0.16 and 0.25; at the working reference it is 10.01, 7.83 and 7.64 MW there for the technology sets T0, T1 and T2, and 11.46, 8.97 and 8.47 MW at the shafts of the gas turbines, with the efficiencies of the cruise, no supply from storage and no other load; the size the cruise asks over that demand is at least 1.44 for T0 and 1.47 for T1 by two published tables at 30,000 ft and 350 kt, and 1.48 and 1.51 when carried to 31,000 ft and 360 kt by the shape of the rule, a hypothesis; a hot day, a high field and the loss of a unit are not computed'
+    ref:
+      view: EBS
+      ref: 000_General/evidence/TGF-EWTW-GEN-001/README.md
   - text: a turbogenerator used for propulsion falls under the definition of an engine, by a certification memorandum of the Agency; the certification basis of the eWTW, which would make that reading binding here, is not declared
     ref:
       view: EBS

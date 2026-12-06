@@ -1,11 +1,12 @@
-# Generated 2026-12-04 - budget_figures_test.py (0.1.0)
+# Generated 2026-12-06 - budget_figures_test.py (0.1.1)
 """Tests of tools/budget_figures.py on the figures of the first budget of the eWTW. Run from the repository root:
 
     python3 tools/budget_figures_test.py
 
 Each test copies the KNOT register to a temporary folder, changes one input and expects the matching result. The power
-at the four boundaries is computed again by hand and checked against the turbogenerator figures, the fold method and the
-heat relations are computed again, and two runs must write the same bytes.
+at the four boundaries is computed again by hand and checked against the turbogenerator figures, and so is the take-off
+demand of the mission screening; the fold method and the heat relations are computed again, and two runs must write the
+same bytes.
 """
 import pathlib
 import shutil
@@ -56,7 +57,7 @@ class BudgetFigures(unittest.TestCase):
     def test_committed_analysis_passes_and_its_figures_are_current(self):
         bad, lines = bf.run(FIG, REG, "check")
         self.assertEqual(bad, [])
-        self.assertTrue(lines[0].startswith("FIG-EWTW-CRZ-001 0.1.0 for KNOT-EWTW-CRZ-001: 5 lines of the budget, 22 values"))
+        self.assertTrue(lines[0].startswith("FIG-EWTW-CRZ-001 0.1.1 for KNOT-EWTW-CRZ-001: 5 lines of the budget, 22 values"))
 
     def test_power_at_four_boundaries_by_hand_and_against_the_turbogenerator_figures(self):
         _, r = self.computed()
@@ -68,6 +69,22 @@ class BudgetFigures(unittest.TestCase):
         self.assertAlmostEqual(p["shafts"], cruise, places=6)             # one working reference in both folders
         self.assertAlmostEqual(r["losses"]["downstream"], p["terminals"] * 0.10, places=12)
         self.assertAlmostEqual(r["losses"]["with generators"], p["shafts"] - p["terminals"] * 0.90, places=12)
+
+    def test_take_off_demand_by_hand_and_against_the_turbogenerator_figures(self):
+        _, r = self.computed()
+        mass, t = r["base"]["takeoff"], r["takeoff"]
+        self.assertEqual(list(t), ["propulsor-shafts", "generator-terminals", "turbine-shafts"])
+        self.assertAlmostEqual(t["propulsor-shafts"], 0.20 * mass / 1000, places=12)          # MW, where the ruling puts the demand
+        self.assertAlmostEqual(t["generator-terminals"], 0.20 * mass / 1000 / 0.90, places=12)
+        self.assertAlmostEqual(t["turbine-shafts"], 0.20 * mass / 1000 / 0.90 / 0.97, places=12)
+        self.assertEqual(r["stated"], {"act": "KNOT-EWTW-NRG-001, ruling R4 of 2026-12-05", "at": "propulsor-shafts", "per_kg": 0.20, "storage_share": 0.0, "other_loads_kw": 0.0})
+        demand = yaml.safe_load(TGF.read_text(encoding="utf-8"))["analysis"]["reference"]["takeoff_demand"]
+        same = next(s for s in demand["sets"] if s["key"] == demand["working_set"])
+        self.assertAlmostEqual(mass, same["takeoff_kg"], delta=0.05)                           # one working reference in both folders
+        _, lines = bf.run(self.folder, self.reg)
+        self.assertTrue(any(line.startswith("The take-off demand of the mission screening stands at the shafts of the propulsors, here the propeller shafts "
+                                            "(KNOT-EWTW-NRG-001, ruling R4 of 2026-12-05). At 0.20 kW for each kilogram of the take-off mass of this case, 39,138.5 kg, it is 7.828 MW there.")
+                            and "other electrical loads: 8.697 MW. At the turbine shafts, through the generator, it is 8.966 MW." in line for line in lines))
 
     def test_nominal_comparator_moves_nothing_and_the_stresses_match_the_budget(self):
         _, r = self.computed()

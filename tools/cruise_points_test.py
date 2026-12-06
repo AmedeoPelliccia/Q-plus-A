@@ -1,4 +1,4 @@
-# Generated 2026-12-01 - cruise_points_test.py (0.3.1, amended in review on 2026-12-05)
+# Generated 2026-12-06 - cruise_points_test.py (0.3.2)
 """Tests of tools/cruise_points.py on the cruise-point screening of the eWTW. Run from the repository root:
 
     python3 tools/cruise_points_test.py
@@ -59,7 +59,7 @@ class CruisePoints(unittest.TestCase):
     def test_committed_analysis_passes_and_its_readme_is_current(self):
         bad, lines = cp.run(CRP, REG, "check")
         self.assertEqual(bad, [])
-        self.assertEqual(lines[0], "CRP-EWTW-CRZ-001 0.3.1 for KNOT-EWTW-CRZ-001: 4 points on 3 missions of MSN-EWTW-NRG-001 0.3.0; "
+        self.assertEqual(lines[0], "CRP-EWTW-CRZ-001 0.3.2 for KNOT-EWTW-CRZ-001: 4 points on 3 missions of MSN-EWTW-NRG-001 0.4.0; "
                                    "30 figures, 7 of them assumptions; rule failures: none")
 
     def test_standard_atmosphere_matches_its_table(self):
@@ -154,6 +154,30 @@ class CruisePoints(unittest.TestCase):
         self.assertEqual([x.strip() for x in row.strip("|").split("|")][5:], ["98%", "109%", "112%"])                 # at the slowest point one reading is below the take-off
         self.assertAlmostEqual(rows["P2"]["published"]["sea_level_shp"], 7894 / rows["P2"]["air"], places=6)   # 15,700 shp
         self.assertAlmostEqual(rows["P2"]["published"]["sea_level_shp"] / 9160, 1.72, delta=0.01)
+
+    def test_convention_is_read_from_the_mission_screening_and_the_three_readings_are_kept(self):
+        _, missions = self.rows()
+        self.assertEqual(cp.BOUNDARIES, ("the shafts of the propulsors", "the terminals of the generators", "the shafts of the gas turbines"))
+        self.assertEqual(cp.BOUNDARIES, tuple(mc.BOUNDARIES.values()), "one vocabulary for the boundaries in both screenings")
+        self.assertEqual(cp.convention(missions), ("the shafts of the propulsors", "KNOT-EWTW-NRG-001, ruling R4 of 2026-12-05"))
+        _, lines = cp.run(self.crp, self.reg)
+        for start, words in (("| Point | Cruise, kW/kg |", "Cruise against take-off"), ("| Point | Air flow against sea level at rest |", "Against take-off power")):
+            cells = [x.strip() for x in next(l for l in lines if l.startswith(start)).strip("|").split("|")][-3:]
+            self.assertEqual(cells, [f"{words}, with the take-off figure at the shafts of the propulsors: the convention",
+                                     f"{words}, with the take-off figure at the terminals of the generators: kept for the record",
+                                     f"{words}, with the take-off figure at the shafts of the gas turbines: kept for the record"])
+        self.assertTrue(any(l.startswith("| Point | Cruise, kW/kg | Cruise, MW | Take-off demand at the shafts of the propulsors, MW |") for l in lines))
+        self.assertTrue(any("is a demand at the shafts of the propulsors (KNOT-EWTW-NRG-001, ruling R4 of 2026-12-05), and the megawatts of the take-off are that demand." in l for l in lines))
+        self.assertIn("By the convention the cruise referred to sea level is below the take-off demand at `P1`, 98%, and above it at `P2`, `P3` and `P4`. "
+                      "The rule refers the cruise to sea level at rest on a standard day. A hot day, a high field and the loss of a unit are not in the comparison.", lines)
+
+    def test_outcome_by_the_convention_follows_the_figures(self):
+        self.edit(lambda a: self.point(a, "P1")["propulsor_efficiency"].update(value=0.80))                   # the slowest point then asks more than the take-off
+        _, lines = cp.run(self.crp, self.reg)
+        self.assertTrue(any(l.startswith("By the convention the cruise referred to sea level is below the take-off demand at no point, and above it at `P1`, `P2`, `P3` and `P4`.") for l in lines))
+        self.assertEqual(cp.listed(["a"]), "a")
+        self.assertEqual(cp.listed(["a", "b"]), "a and b")
+        self.assertEqual(cp.listed(["a", "b", "c"]), "a, b and c")
 
     def test_gas_turbine_rule_is_a_declared_assumption(self):
         self.edit(lambda a: a["gas_turbine"].update(basis="source"))
@@ -320,6 +344,13 @@ class CruisePoints(unittest.TestCase):
         msn = self.crp.parent / "MSN-EWTW-NRG-001" / "missions.yaml"
         msn.write_text(msn.read_text(encoding="utf-8").replace("id: MSN-EWTW-NRG-001", "id: ''", 1), encoding="utf-8")
         self.fails("the mission screening MSN-EWTW-NRG-001 fails its own check")
+
+    def test_mission_screening_without_its_boundary_fails(self):
+        msn = self.crp.parent / "MSN-EWTW-NRG-001" / "missions.yaml"
+        text = msn.read_text(encoding="utf-8")
+        self.assertEqual(text.count("boundary: {value: propulsor-shafts, basis: decision"), 1)
+        msn.write_text(text.replace("boundary: {value: propulsor-shafts, basis: decision", "boundary: {value: propulsor-shafts, basis: assumption", 1), encoding="utf-8")
+        self.fails("the mission screening MSN-EWTW-NRG-001 fails its own check")                              # the boundary is a decision, with its act on record
 
 
 if __name__ == "__main__":

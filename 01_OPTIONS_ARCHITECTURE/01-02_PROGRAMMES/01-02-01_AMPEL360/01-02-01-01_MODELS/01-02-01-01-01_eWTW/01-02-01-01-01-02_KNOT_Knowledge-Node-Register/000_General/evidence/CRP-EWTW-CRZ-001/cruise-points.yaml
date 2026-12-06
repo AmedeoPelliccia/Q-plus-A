@@ -2,6 +2,7 @@
 # 0.2.0, 2026-11-15: the rule for the air a gas turbine takes in, for KNU-EWTW-GEN-001-02
 # 0.3.0, 2026-11-16: the carbon dioxide metric against the minimum objective, for KNU-EWTW-CRZ-001-04
 # 0.3.1, 2026-12-01: the table of the gas turbines gives both boundaries, terminals and shafts; generator efficiency declared
+# 0.3.2, 2026-12-06: the take-off demand read at the boundary that the mission screening names, by ruling R4 of KNOT-EWTW-NRG-001; no figure of this input changes
 # Candidate cruise points of the eWTW and what each costs at first order. The points come
 # from the research record of 2026-11-15; the missions, the masses and the efficiencies
 # come from the mission screening MSN-EWTW-NRG-001, which is read and not changed.
@@ -9,8 +10,8 @@
 # tools/cruise_points.py checks the form and writes the tables of the README.
 analysis:
   id: CRP-EWTW-CRZ-001
-  version: '0.3.1'
-  date: 2026-12-01
+  version: '0.3.2'
+  date: 2026-12-06
   knot: KNOT-EWTW-CRZ-001
   serves: KNU-EWTW-CRZ-001-02
   missions: MSN-EWTW-NRG-001

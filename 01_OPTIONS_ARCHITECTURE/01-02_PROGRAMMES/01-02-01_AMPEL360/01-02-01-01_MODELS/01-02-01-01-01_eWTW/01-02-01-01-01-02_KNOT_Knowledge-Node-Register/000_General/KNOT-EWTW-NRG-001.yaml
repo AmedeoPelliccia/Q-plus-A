@@ -307,6 +307,31 @@ knot:
       description: Conventional fuel storage installation, S-ATLAS 028, common to options B and C. Where it is carried is the question of KNOT-EWTW-FUL-001
     embodied_in: []
     record: '000_General/evidence/KNOT-EWTW-NRG-001_ruling-R3_2026-11-14.md — PR #74, ratified by its merge'
+  - id: R4
+    date: '2026-12-05'
+    authority: AM.PEL — architecture authority
+    statement: 'For LC-A screening, takeoff_kw_per_kg denotes the total mechanical power required at the propulsor input shafts at take-off, summed over all propulsors and divided by the take-off mass of the case being evaluated. Use 0.20 kW/kg as the nominal screening assumption and 0.16–0.25 kW/kg for sensitivity. For each technology set, derive generator-terminal demand using that set’s electrical-chain efficiency and turbine-shaft demand using the generator efficiency. State the assumed take-off efficiencies, the contribution of storage and the electrical loads included. Compare demand with each component’s available rating at the same physical boundary and operating condition'
+    effect: the take-off power of the mission screening is a demand at the propulsor input shafts, and each unit is counted against the demand at the boundary of its rating; the coefficient stays an assumption; from this act that reading is the convention for new calculations, and the three readings of the review of 2026-12-05 stay on record
+    rationale: 'Assumption A10 of the mission screening called the take-off power a shaft power and named no shaft, and the screening counted motors and turbogenerators against the same megawatts, without the loss of the chain between them. The review of 2026-12-05 gave each share of that power on three readings, at the shafts of the propulsors, at the terminals of the generators and at the shafts of the gas turbines, and at the slowest candidate cruise point the result changes with the reading (CRP-EWTW-CRZ-001 0.3.1). The band of the figure is the take-off power in shaft horsepower of two turboprops for each kilogram, so the reading at the shafts of the propulsors makes explicit the interpretation that A10 supports. The word is demand, because the power available is set by the rating of a component at the conditions considered. The boundary is decided and the coefficient stays an assumption. The comparison with twin-engine aircraft supports its order of magnitude, and take-off on a hot day, from a high field and with one unit lost remain cases to be computed for the architecture of the eWTW. The ruling scores no option and fixes no quantity'
+    rationale_recorded: '2026-12-05'
+    evidence:
+    - view: EBS
+      ref: 000_General/evidence/KNOT-EWTW-NRG-001_ruling-R4_2026-12-05.md
+    - view: EBS
+      ref: 000_General/evidence/CRP-EWTW-CRZ-001/README.md
+    - view: EBS
+      ref: 000_General/evidence/KNOT-EWTW-CRZ-001_cruise-point_2026-11-15.md
+    - view: EBS
+      ref: 000_General/evidence/MSN-EWTW-NRG-001/README.md
+    waiver: null
+    state: COMPLETE
+    effectivity:
+    - model: eWTW
+      variants: []
+      from_baseline: null
+    effects: []
+    embodied_in: []
+    record: '000_General/evidence/KNOT-EWTW-NRG-001_ruling-R4_2026-12-05.md — PR #91, ratified by its merge'
   reopen_if:
   - condition: A battery pack demonstrated, not projected, closes the requirement mission at 100 seats with the cycle life of service. A cell does not meet the condition
     reopens: option A
