@@ -11,8 +11,9 @@ conformity. It exits with status 1 on a failure and then prints only its first l
 
 Options are those of the energy-carrier KNOT: A batteries alone, B fuel for a turbogenerator, C both.
 
-The take-off power is a demand at the shafts of the propulsors. A ruling of that KNOT puts it there: the input names
-the ruling, and the tool fails when the record of the KNOT does not hold it. The tool carries the demand to the
+The take-off power is a demand at the shafts of the propulsors. Ruling R4 of that KNOT puts it there: the input names
+that ruling with its date, and the tool fails when it names another act, or when the record of the KNOT does not hold
+that ruling, complete and with that date. The tool carries the demand to the
 terminals of the generators and counts each unit against the demand at the boundary of its rating. That boundary
 is an assumption of the input, so a count is a conditional result.
 """
@@ -35,7 +36,8 @@ SECTIONS = ("id", "version", "date", "knot", "serves", "scope", "assumptions", "
             "fuel_energy_mj_per_kg", "empty_growth_share", "parameters", "pack_levels", "hybrid_shares", "takeoff_demand", "units")
 BOUNDARIES = {"propulsor-shafts": "the shafts of the propulsors", "generator-terminals": "the terminals of the generators",
               "turbine-shafts": "the shafts of the gas turbines"}    # where a power of the chain can stand, from the propulsors upstream
-DEMAND_AT = "propulsor-shafts"                           # where the take-off demand stands: the ruling that the input names
+DEMAND_AT = "propulsor-shafts"                           # where the take-off demand stands: the act below put it there
+DEMAND_ACT = ("KNOT-EWTW-NRG-001", "R4")                 # the act that decided that boundary: this ruling of this KNOT, and no other
 REACHED = ("propulsor-shafts", "generator-terminals")    # the boundaries this screening carries the demand to: it has no generator efficiency
 RATED_AT = {"motor": "propulsor-shafts", "turbogenerator": "generator-terminals"}   # the boundary at which this screening can count each unit
 STATED = {("takeoff_demand", "boundary"): DEMAND_AT, ("takeoff_demand", "chain_efficiency"): "as-cruise",
@@ -45,7 +47,7 @@ SINGLES = (("payload", "kg_per_passenger"), ("reserves", "contingency_share"), (
            ("takeoff_demand", "boundary"), ("takeoff_demand", "chain_efficiency"), ("takeoff_demand", "storage_share"), ("takeoff_demand", "other_loads_kw"),
            ("units", "motor_kw"), ("units", "motor_at"), ("units", "turbogenerator_kw"), ("units", "turbogenerator_at"),
            ("reference", "basic_operating_kg"), ("reference", "sizing_takeoff_kg"), ("reference", "takeoff_limit_kg"), ("reference", "fuel_lb_per_usg"))
-RULING = re.compile(r"\bruling (R\d+)\b")
+ACT = re.compile(r"(KNOT-[A-Z0-9-]+), ruling (R\d+) of (\d{4}-\d{2}-\d{2})")   # how the input names the act: its KNOT, its id and its date
 BEGIN, END = "<!-- screening:begin -->", "<!-- screening:end -->"
 
 
@@ -91,10 +93,17 @@ def validate(a, knot):
         bad.append("the contingency is a share, and unit ratings are positive")
     if not value(a["takeoff_demand"]["storage_share"]) < 1:
         bad.append("takeoff_demand.storage_share: the share of the demand that storage supplies is below 1")
-    boundary = a["takeoff_demand"]["boundary"]
-    act = RULING.search(boundary["ref"]) if rp.has_text(boundary.get("ref")) else None
-    if boundary.get("basis") != "decision" or not (act and a["knot"] in boundary["ref"] and act.group(1) in rulings(knot)):
-        bad.append(f"takeoff_demand.boundary: a decision, whose ref names {a['knot']} and a complete ruling in its record")
+    boundary, (home, key) = a["takeoff_demand"]["boundary"], DEMAND_ACT
+    named = ACT.fullmatch(boundary["ref"]) if rp.has_text(boundary.get("ref")) else None
+    act = ruling(knot, key) if a["knot"] == home else None                                   # the record at hand is that of the KNOT of the analysis
+    if boundary.get("basis") != "decision" or not named:
+        bad.append(f"takeoff_demand.boundary: a decision, whose ref reads `{home}, ruling {key} of` and the date of that ruling")
+    elif named.group(1, 2) != DEMAND_ACT:
+        bad.append(f"takeoff_demand.boundary: the act that decided it is ruling {key} of {home}; the ref names ruling {named.group(2)} of {named.group(1)}")
+    elif act is None or act.get("state") != "COMPLETE":
+        bad.append(f"takeoff_demand.boundary: ruling {key} is not a complete ruling in the record of {home}")
+    elif str(act.get("date")) != named.group(3):
+        bad.append(f"takeoff_demand.boundary: the ref dates ruling {key} {named.group(3)}; the record of {home} dates it {act.get('date')}")
 
     ref = a["reference"]
     sectors, check = ref.get("sectors"), ref.get("range_check")
@@ -152,9 +161,9 @@ def option_states(knot):
             if isinstance(o, dict) and rp.has_text(o.get("id")) and rp.has_text(o.get("state"))}
 
 
-def rulings(knot):
-    """The complete rulings in the record of the KNOT, by id."""
-    return {r["id"] for r in knot.get("rulings") or [] if isinstance(r, dict) and rp.has_text(r.get("id")) and r.get("state") == "COMPLETE"}
+def ruling(knot, key):
+    """The ruling with that id in the record of the KNOT, or None."""
+    return next((r for r in knot.get("rulings") or [] if isinstance(r, dict) and r.get("id") == key), None)
 
 
 def carried(shafts, chain, storage_share=0.0, other_loads=0.0, generator=None):

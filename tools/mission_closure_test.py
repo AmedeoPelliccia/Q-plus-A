@@ -260,24 +260,54 @@ class MissionClosure(unittest.TestCase):
                                           "the demand at the shafts of the propulsors is 7.1 and 11.0 MW: 10 and 15 motors, 8 and 13 turbogenerators.") for line in self.run_tool()[1]))
 
     def test_boundary_of_the_demand_is_a_decision_on_record(self):
-        failure = "takeoff_demand.boundary: a decision, whose ref names KNOT-EWTW-NRG-001 and a complete ruling in its record"
+        absent = "takeoff_demand.boundary: ruling R4 is not a complete ruling in the record of KNOT-EWTW-NRG-001"
+        form = "takeoff_demand.boundary: a decision, whose ref reads `KNOT-EWTW-NRG-001, ruling R4 of` and the date of that ruling"
+        self.assertEqual(mc.DEMAND_ACT, ("KNOT-EWTW-NRG-001", "R4"))
         self.assertTrue(any("(KNOT-EWTW-NRG-001, ruling R4 of 2026-12-05): 0.20 kW for each kilogram" in line for line in self.run_tool()[1]))
         self.knot(lambda k: k.update(rulings=[r for r in k["rulings"] if r["id"] != "R4"]))
-        self.fails(failure)                                                                              # the act is not in the record
+        self.fails(absent)                                                                               # the act is not in the record
         shutil.rmtree(self.reg)
         shutil.copytree(REG, self.reg)
         self.knot(lambda k: next(r for r in k["rulings"] if r["id"] == "R4").update(state="PROVISIONAL"))
-        self.fails(failure)                                                                              # a provisional ruling is no basis
+        self.fails(absent)                                                                               # a provisional ruling is no basis
         shutil.rmtree(self.reg)
         shutil.copytree(REG, self.reg)
         self.analysis(lambda a: a["takeoff_demand"]["boundary"].update(basis="assumption"))
-        self.fails(failure)
+        self.fails(form)
+        self.restore()
+        self.analysis(lambda a: a["takeoff_demand"]["boundary"].update(ref="ruling R4"))
+        self.fails(form)                                                                                 # the act is named in full: its KNOT, its id and its date
         self.restore()
         self.analysis(lambda a: a["takeoff_demand"]["boundary"].update(ref="KNOT-EWTW-GEN-001, ruling R4 of 2026-12-05"))
-        self.fails(failure)                                                                              # the ruling of another KNOT
+        self.fails("takeoff_demand.boundary: the act that decided it is ruling R4 of KNOT-EWTW-NRG-001; the ref names ruling R4 of KNOT-EWTW-GEN-001")
         self.restore()
         self.analysis(lambda a: a["takeoff_demand"]["boundary"].update(value="generator-terminals"))
         self.fails("takeoff_demand.boundary: a record with the value `propulsor-shafts`, the one this tool knows")
+
+    def test_act_behind_the_boundary_is_ruling_r4_and_no_other(self):
+        other = "takeoff_demand.boundary: the act that decided it is ruling R4 of KNOT-EWTW-NRG-001; the ref names ruling R3 of KNOT-EWTW-NRG-001"
+        complete = {r["id"]: (r["state"], r["date"]) for r in yaml.safe_load(next(self.reg.rglob("KNOT-EWTW-NRG-001.yaml")).read_text(encoding="utf-8"))["knot"]["rulings"]}
+        self.assertEqual(complete["R3"][0], "COMPLETE", "the case needs another complete ruling of the same KNOT")
+        self.assertEqual(complete["R4"], ("COMPLETE", "2026-12-05"))
+        self.analysis(lambda a: a["takeoff_demand"]["boundary"].update(ref=f"KNOT-EWTW-NRG-001, ruling R3 of {complete['R3'][1]}"))
+        self.fails(other)                                                                                # R3 is complete, and it decides the energy carrier
+        self.knot(lambda k: k.update(rulings=[r for r in k["rulings"] if r["id"] != "R4"]))
+        self.fails(other)                                                                                # the case of the audit: R4 taken out, the ref moved to R3
+        shutil.rmtree(self.reg)
+        shutil.copytree(REG, self.reg)
+        self.restore()
+        self.analysis(lambda a: a["takeoff_demand"]["boundary"].update(ref="KNOT-EWTW-NRG-001, ruling R4 of 2026-12-04"))
+        self.fails("takeoff_demand.boundary: the ref dates ruling R4 2026-12-04; the record of KNOT-EWTW-NRG-001 dates it 2026-12-05")
+        self.restore()
+        self.knot(lambda k: next(r for r in k["rulings"] if r["id"] == "R4").update(date="2026-12-06"))
+        self.fails("takeoff_demand.boundary: the ref dates ruling R4 2026-12-05; the record of KNOT-EWTW-NRG-001 dates it 2026-12-06")
+        shutil.rmtree(self.reg)
+        shutil.copytree(REG, self.reg)
+        self.analysis(lambda a: a.update(knot="KNOT-EWTW-GEN-001"))
+        bad, _ = self.run_tool()
+        self.assertIn("takeoff_demand.boundary: ruling R4 is not a complete ruling in the record of KNOT-EWTW-NRG-001", bad)   # the record at hand is that of another KNOT
+        self.restore()
+        self.assertEqual(self.run_tool()[0], [])
 
     def test_efficiency_at_take_off_and_boundaries_of_the_ratings_are_stated(self):
         self.analysis(lambda a: a["takeoff_demand"]["chain_efficiency"].update(value=0.95))

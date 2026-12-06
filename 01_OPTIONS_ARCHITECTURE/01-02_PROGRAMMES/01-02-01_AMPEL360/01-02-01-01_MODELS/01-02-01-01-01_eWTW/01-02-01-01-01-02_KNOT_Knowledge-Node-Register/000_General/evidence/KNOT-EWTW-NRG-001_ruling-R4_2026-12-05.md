@@ -119,12 +119,13 @@ On A5: the column of that cell is headed *Meanwhile*. The note of the reviewer c
 - It scores and excludes no option, and it changes the state of no KNOT and of no KNU. `KNOT-EWTW-NRG-001` stays deferred to `KNOT-EWTW-STO-001` by ruling R3.
 - It fixes no number of propulsors, of motors or of turbogenerators, and no rating. Those are the questions of `KNOT-EWTW-PRP-001` and of `KNOT-EWTW-GEN-001`.
 - It does not change the coefficient, and it does not make it more than an assumption.
-- It does not settle whether a battery takes the take-off peak. By the convention, at first order, the take-off is the larger demand of the gas turbines at the slowest candidate cruise point and the cruise at the three others; for the generators and the motors the take-off is the larger demand at every point.
+- It does not settle whether a battery takes the take-off peak. By the convention, at first order and with the generators alone on the take-off, the take-off is the larger demand of the gas turbines at the slowest candidate cruise point and the cruise at the three others; for the generators and the motors the take-off is the larger demand at every point. A battery lowers the power asked of the gas turbines at take-off wherever it supplies part of it, and their rating only where the take-off sets it.
 - It approves no criterion and sets no readiness level.
 
 ## Checked before recording
 
-- `tools/mission_closure.py` 0.4.0 fails when the ruling that its input names is not complete in the record of the KNOT. Its tests remove the ruling, make it provisional and name the ruling of another KNOT, and each is refused.
+- `tools/mission_closure.py` 0.4.0 takes this ruling alone as the act behind the boundary: it fails when its input names another act, or when the record of the KNOT does not hold this ruling, complete and with the date the input gives. Its tests remove the ruling, make it provisional, change its date, and name the ruling of another KNOT and another complete ruling of this one, and each is refused.
+- `tools/cruise_points.py` 0.3.2 sets each machine against the demand on its own boundary, as the mission screening states it. A test gives a quarter of the demand to storage and 300 kW of other loads to the generators at take-off, and the larger demand of the gas turbines at the slowest point passes from the take-off to the cruise.
 - `tools/knot_check.py` accepts the register with the ruling, and reports no provisional ruling.
 - The values that the authority confirmed are those the tools give from the inputs on record: the three rows of the demand by technology set, the four ratios, and the two triples of counts. The tests of `tools/turbogenerator_figures.py` and of `tools/mission_closure.py` compute them again by hand.
 - A test computes again the mass, the electric chain and the cruise power of each technology set by the screening of the configurations.
