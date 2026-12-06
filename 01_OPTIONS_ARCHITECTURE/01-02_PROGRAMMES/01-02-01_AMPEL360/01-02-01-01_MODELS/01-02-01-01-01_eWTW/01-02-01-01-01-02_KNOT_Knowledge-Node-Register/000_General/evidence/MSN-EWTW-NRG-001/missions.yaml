@@ -3,8 +3,8 @@
 # A parameter has three values: favourable, nominal and unfavourable to closing the mission.
 analysis:
   id: MSN-EWTW-NRG-001
-  version: 0.3.0
-  date: '2026-11-14'
+  version: 0.4.0
+  date: '2026-12-06'
   knot: KNOT-EWTW-NRG-001
   serves: KNU-EWTW-NRG-001-02
   prepared_by: Claude, for review by STK_SE
@@ -33,7 +33,7 @@ analysis:
   - id: A9
     text: Fuel burned makes the aircraft lighter, and the test credits it with the logarithmic form of the range equation. A battery keeps its mass
   - id: A10
-    text: Take-off shaft power is a fixed power for each kilogram of take-off mass. Units are counted at the ratings that the research record gives for a motor and for a turbogenerator
+    text: Take-off power is a demand, the total mechanical power required at the propulsor input shafts at take-off, summed over all propulsors, taken as a fixed power for each kilogram of the take-off mass of the case (KNOT-EWTW-NRG-001, ruling R4 of 2026-12-05). This screening calls that boundary the shafts of the propulsors. The demand at the terminals of the generators follows through the electric chain, taken at take-off at its cruise value, less what storage supplies, plus the other electrical loads. Each unit is counted against the demand at the boundary of its rating, at the ratings that the research record gives for a motor and for a turbogenerator. The boundary of each rating is an assumption, so a count is a conditional result
   - id: A11
     text: The range the reference type is offered with is a check of the test, flown with the reserve of the charts of that type. It is not a requirement of the eWTW until the test reproduces it within a written tolerance (KNOT-EWTW-NRG-001, ruling R2 of 2026-11-14)
   reference:
@@ -82,13 +82,20 @@ analysis:
     pack_usable_share: {favourable: 0.85, nominal: 0.72, unfavourable: 0.65, basis: assumption, note: 'Nominal is 0.90 usable times 0.80 at the end of service life, as in ELA-EWTW-ESS-001'}
     terminal_share: {favourable: 0.6, nominal: 1.0, unfavourable: 1.2, basis: assumption, note: 'Share of the terminal distance fitted to the reference. Favourable stands for a lower and slower cruise'}
     empty_mass_share: {favourable: 0.80, nominal: 1.00, unfavourable: 1.12, basis: assumption, note: 'Share of the basic operating weight of the reference'}
-    takeoff_kw_per_kg: {favourable: 0.16, nominal: 0.20, unfavourable: 0.25, basis: assumption}
+    takeoff_kw_per_kg: {favourable: 0.16, nominal: 0.20, unfavourable: 0.25, basis: assumption, note: 'Demand at the shafts of the propulsors for each kilogram of take-off mass (takeoff_demand). The band is the take-off power of two turboprops of the class for each kilogram of their maximum take-off mass, 0.16 for the ATR 72-600 and 0.23 to 0.26 for the Dash 8-400 (research record of the cruise point, 2026-11-15, statements 1 and 2). A hot day, a high field and the loss of a unit are not computed'}
   pack_levels:
   - {wh_per_kg: 177, label: 'Pack of a type-certificated two-seat aeroplane, 24.8 kWh', basis: source, ref: 'Pipistrel, Velis Electro product page, read on 2026-11-14: two batteries, 24.8 kWh in total, about 70 kg each'}
   - {wh_per_kg: 480.9, label: 'Laboratory pack, 25 cycles', basis: source, ref: 'Research record of 2026-11-14, statement 11'}
   - {wh_per_kg: 650, label: 'Assumption of a NASA study', basis: source, ref: 'Research record of 2026-11-14, statement 8, as reported'}
   - {wh_per_kg: 1000, label: 'Level one study needs for economic feasibility', basis: source, ref: 'Research record of 2026-11-14, statement 6'}
   hybrid_shares: [0.10, 0.25, 0.50]
+  takeoff_demand:
+    boundary: {value: propulsor-shafts, basis: decision, ref: 'KNOT-EWTW-NRG-001, ruling R4 of 2026-12-05', note: 'The total mechanical power required at the propulsor input shafts at take-off, summed over all propulsors and divided by the take-off mass of the case'}
+    chain_efficiency: {value: as-cruise, basis: assumption, note: 'The electric chain at take-off is taken at its cruise value, the parameter electric_chain_efficiency. No take-off value is on record'}
+    storage_share: {value: 0.0, basis: assumption, note: 'Share of the demand at the shafts of the propulsors that storage supplies at take-off. Zero, so the generators give all of it. Whether a battery takes the peaks is the question of KNOT-EWTW-STO-001'}
+    other_loads_kw: {value: 0.0, basis: assumption, note: 'Electrical loads other than propulsion that the generators supply at take-off. None is included, and the loads of the systems are not in this screening'}
   units:
     motor_kw: {value: 750, basis: source, ref: 'Research record of 2026-11-14, statement 15: offered rating of a motor tested in the laboratory'}
+    motor_at: {value: propulsor-shafts, basis: assumption, note: 'The research record gives the rating without its boundary. Taken as mechanical power at the shaft that drives the propulsor. To be documented before a quantity is fixed in the product breakdown'}
     turbogenerator_kw: {value: 1000, basis: source, ref: 'Research record of 2026-11-14, statement 16, as reported: in development'}
+    turbogenerator_at: {value: generator-terminals, basis: assumption, note: 'The research record gives the rating without its boundary. Taken as electrical power at the terminals of the generator. To be documented before a quantity is fixed in the product breakdown'}

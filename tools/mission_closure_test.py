@@ -1,10 +1,11 @@
-# Generated 2026-11-14 - mission_closure_test.py (0.3.0)
+# Generated 2026-12-06 - mission_closure_test.py (0.4.0)
 """Tests of tools/mission_closure.py on the candidate missions of the eWTW. Run from the repository root:
 
     python3 tools/mission_closure_test.py
 
 Each test copies the analysis and the KNOT register to a temporary folder, changes one input
-and expects the matching result. The fit and the equations of the committed input are computed again by hand.
+and expects the matching result. The fit, the equations and the take-off demand of the committed input are computed
+again by hand.
 """
 import math
 import pathlib
@@ -68,7 +69,7 @@ class MissionClosure(unittest.TestCase):
     def test_committed_analysis_passes_and_its_readme_is_current(self):
         bad, lines = mc.run(MSN, REG, mode="check")
         self.assertEqual(bad, [])
-        self.assertTrue(lines[0].endswith("3 missions, 4 pack levels, 6 reference sectors; 31 figures, 14 of them assumptions; rule failures: none"), lines[0])
+        self.assertTrue(lines[0].endswith("3 missions, 4 pack levels, 6 reference sectors; 37 figures, 19 of them assumptions; rule failures: none"), lines[0])
 
     # the fit to the reference
     def test_fit_by_another_implementation(self):
@@ -193,7 +194,7 @@ class MissionClosure(unittest.TestCase):
         self.assertFalse(unf.closes(unf.option_b(missions["L"])))
         self.assertFalse(unf.closes(None))
         lines = self.run_tool()[1]
-        self.assertIn("| L | 35.3 · 44.1 · over | 6839 | 8.8 | 12 | 9 |", lines)
+        self.assertIn("| L | 35.3 · 44.1 · over | 6839 | 8.8 | 9.8 | 12 | 10 |", lines)
         self.assertIn("| S | 673 · 1635 · 3186 | none | over | over | over |", lines)
 
     def test_fuel_burned_is_compared_in_kilograms(self):
@@ -212,11 +213,120 @@ class MissionClosure(unittest.TestCase):
         self.assertAlmostEqual(m.option_b(missions["S"]) / 1000, 25.5, places=1)
         self.assertAlmostEqual(m.pack_needed_a(missions["S"]), 1734, delta=1)
 
-    def test_units_are_counted_at_take_off_power(self):
+    # the take-off demand and the units
+    def test_take_off_demand_by_hand(self):
+        m, missions = self.model()
+        mass = m.option_b(missions["L"])
+        demand = m.takeoff_demand(mass)
+        self.assertEqual(tuple(demand), mc.REACHED)
+        self.assertAlmostEqual(demand["propulsor-shafts"], mass * 0.20, places=9)                        # kW at the shafts of the propulsors
+        self.assertAlmostEqual(demand["generator-terminals"], mass * 0.20 / 0.90, places=9)              # no storage, no other load
+        self.assertAlmostEqual(demand["propulsor-shafts"] / 1000, 8.82, places=2)
+        self.assertAlmostEqual(demand["generator-terminals"] / 1000, 9.80, places=2)
+        self.assertAlmostEqual(m.takeoff_demand(mass, 0.25)["propulsor-shafts"], mass * 0.25, places=9)
+        self.assertEqual(mc.takeoff_demand(self.read(), mass, 0.90), demand, "the function for the other screenings and the model agree at nominal values")
+        upstream = mc.carried(9.0, 0.9, 0.5, 1.0, 0.97)                                                    # any unit: half from storage, one of other loads
+        self.assertEqual(list(upstream), list(mc.BOUNDARIES), "from the propulsors upstream, in the order of the boundaries")
+        self.assertAlmostEqual(upstream["generator-terminals"], 9.0 * 0.5 / 0.9 + 1.0, places=12)
+        self.assertAlmostEqual(upstream["turbine-shafts"], (9.0 * 0.5 / 0.9 + 1.0) / 0.97, places=12)
+        self.assertEqual(list(mc.carried(9.0, 0.9)), list(mc.REACHED), "without a generator efficiency the shafts of the gas turbines are not reached")
+        self.analysis(lambda a: (a["takeoff_demand"]["storage_share"].update(value=0.25), a["takeoff_demand"]["other_loads_kw"].update(value=300)))
+        m, missions = self.model()
+        demand = m.takeoff_demand(mass)
+        self.assertAlmostEqual(demand["propulsor-shafts"], mass * 0.20, places=9)                        # the demand does not move with what supplies it
+        self.assertAlmostEqual(demand["generator-terminals"], mass * 0.20 * 0.75 / 0.90 + 300, places=9)
+        self.assertTrue(any("less the 25% that storage supplies" in line and "plus 300 kW of other electrical loads" in line for line in self.run_tool()[1]))
+
+    def test_units_are_counted_against_the_demand_at_the_boundary_of_their_rating(self):
         m, missions = self.model()
         power = m.option_b(missions["M"]) * 0.20
-        self.assertEqual((math.ceil(power / 750), math.ceil(power / 1000)), (12, 9))
-        self.assertIn("| M | 34.0 · 41.8 · 48.5 | 4535 | 8.4 | 12 | 9 |", self.run_tool()[1])
+        self.assertEqual((math.ceil(power / 750), math.ceil(power / 0.90 / 1000)), (12, 10))
+        self.assertEqual(math.ceil(power / 1000), 9, "the count of the issue before: turbogenerators against the demand at the propulsors")
+        lines = self.run_tool()[1]
+        self.assertIn("| M | 34.0 · 41.8 · 48.5 | 4535 | 8.4 | 9.3 | 12 | 10 |", lines)
+        self.assertIn("| S | 33.2 · 40.3 · 46.0 | 3066 | 8.1 | 9.0 | 11 | 9 |", lines)
+        self.assertIn("| X | 39.0 · 51.0 · over | 13758 | 10.2 | 11.3 | 14 | 12 |", lines)
+        self.assertTrue(any("so the counts are conditional results: they fix no quantity." in line for line in lines))
+        a = self.read()
+        self.assertEqual(mc.units(a, {"propulsor-shafts": 7500.0, "generator-terminals": 9000.0}), {"motor": 10, "turbogenerator": 9})    # an exact multiple adds no unit
+        self.assertEqual(mc.units(a, {"propulsor-shafts": 7501.0, "generator-terminals": 9001.0}), {"motor": 11, "turbogenerator": 10})
+
+    def test_demand_at_the_ends_of_its_band(self):
+        m, missions = self.model()
+        mass = m.option_b(missions["L"])
+        self.assertEqual([round(mass * x / 1000, 1) for x in (0.16, 0.25)], [7.1, 11.0])
+        self.assertEqual([(math.ceil(mass * x / 750), math.ceil(mass * x / 0.90 / 1000)) for x in (0.16, 0.25)], [(10, 8), (15, 13)])
+        self.assertTrue(any(line.endswith("With that one figure at 0.16 and 0.25 kW for each kilogram, and the take-off mass of mission L at its nominal value, "
+                                          "the demand at the shafts of the propulsors is 7.1 and 11.0 MW: 10 and 15 motors, 8 and 13 turbogenerators.") for line in self.run_tool()[1]))
+
+    def test_boundary_of_the_demand_is_a_decision_on_record(self):
+        absent = "takeoff_demand.boundary: ruling R4 is not a complete ruling in the record of KNOT-EWTW-NRG-001"
+        form = "takeoff_demand.boundary: a decision, whose ref reads `KNOT-EWTW-NRG-001, ruling R4 of` and the date of that ruling"
+        self.assertEqual(mc.DEMAND_ACT, ("KNOT-EWTW-NRG-001", "R4"))
+        self.assertTrue(any("(KNOT-EWTW-NRG-001, ruling R4 of 2026-12-05): 0.20 kW for each kilogram" in line for line in self.run_tool()[1]))
+        self.knot(lambda k: k.update(rulings=[r for r in k["rulings"] if r["id"] != "R4"]))
+        self.fails(absent)                                                                               # the act is not in the record
+        shutil.rmtree(self.reg)
+        shutil.copytree(REG, self.reg)
+        self.knot(lambda k: next(r for r in k["rulings"] if r["id"] == "R4").update(state="PROVISIONAL"))
+        self.fails(absent)                                                                               # a provisional ruling is no basis
+        shutil.rmtree(self.reg)
+        shutil.copytree(REG, self.reg)
+        self.analysis(lambda a: a["takeoff_demand"]["boundary"].update(basis="assumption"))
+        self.fails(form)
+        self.restore()
+        self.analysis(lambda a: a["takeoff_demand"]["boundary"].update(ref="ruling R4"))
+        self.fails(form)                                                                                 # the act is named in full: its KNOT, its id and its date
+        self.restore()
+        self.analysis(lambda a: a["takeoff_demand"]["boundary"].update(ref="KNOT-EWTW-GEN-001, ruling R4 of 2026-12-05"))
+        self.fails("takeoff_demand.boundary: the act that decided it is ruling R4 of KNOT-EWTW-NRG-001; the ref names ruling R4 of KNOT-EWTW-GEN-001")
+        self.restore()
+        self.analysis(lambda a: a["takeoff_demand"]["boundary"].update(value="generator-terminals"))
+        self.fails("takeoff_demand.boundary: a record with the value `propulsor-shafts`, the one this tool knows")
+
+    def test_act_behind_the_boundary_is_ruling_r4_and_no_other(self):
+        other = "takeoff_demand.boundary: the act that decided it is ruling R4 of KNOT-EWTW-NRG-001; the ref names ruling R3 of KNOT-EWTW-NRG-001"
+        complete = {r["id"]: (r["state"], r["date"]) for r in yaml.safe_load(next(self.reg.rglob("KNOT-EWTW-NRG-001.yaml")).read_text(encoding="utf-8"))["knot"]["rulings"]}
+        self.assertEqual(complete["R3"][0], "COMPLETE", "the case needs another complete ruling of the same KNOT")
+        self.assertEqual(complete["R4"], ("COMPLETE", "2026-12-05"))
+        self.analysis(lambda a: a["takeoff_demand"]["boundary"].update(ref=f"KNOT-EWTW-NRG-001, ruling R3 of {complete['R3'][1]}"))
+        self.fails(other)                                                                                # R3 is complete, and it decides the energy carrier
+        self.knot(lambda k: k.update(rulings=[r for r in k["rulings"] if r["id"] != "R4"]))
+        self.fails(other)                                                                                # the case of the audit: R4 taken out, the ref moved to R3
+        shutil.rmtree(self.reg)
+        shutil.copytree(REG, self.reg)
+        self.restore()
+        self.analysis(lambda a: a["takeoff_demand"]["boundary"].update(ref="KNOT-EWTW-NRG-001, ruling R4 of 2026-12-04"))
+        self.fails("takeoff_demand.boundary: the ref dates ruling R4 2026-12-04; the record of KNOT-EWTW-NRG-001 dates it 2026-12-05")
+        self.restore()
+        self.knot(lambda k: next(r for r in k["rulings"] if r["id"] == "R4").update(date="2026-12-06"))
+        self.fails("takeoff_demand.boundary: the ref dates ruling R4 2026-12-05; the record of KNOT-EWTW-NRG-001 dates it 2026-12-06")
+        shutil.rmtree(self.reg)
+        shutil.copytree(REG, self.reg)
+        self.analysis(lambda a: a.update(knot="KNOT-EWTW-GEN-001"))
+        bad, _ = self.run_tool()
+        self.assertIn("takeoff_demand.boundary: ruling R4 is not a complete ruling in the record of KNOT-EWTW-NRG-001", bad)   # the record at hand is that of another KNOT
+        self.restore()
+        self.assertEqual(self.run_tool()[0], [])
+
+    def test_efficiency_at_take_off_and_boundaries_of_the_ratings_are_stated(self):
+        self.analysis(lambda a: a["takeoff_demand"]["chain_efficiency"].update(value=0.95))
+        self.fails("takeoff_demand.chain_efficiency: a record with the value `as-cruise`, the one this tool knows")
+        self.restore()
+        self.analysis(lambda a: a["units"]["motor_at"].update(value="generator-terminals"))
+        self.fails("units.motor_at: a record with the value `propulsor-shafts`, the one this tool knows")
+        self.restore()
+        self.analysis(lambda a: a["units"].pop("turbogenerator_at"))
+        self.fails("units.turbogenerator_at: a record with the value `generator-terminals`, the one this tool knows")
+        self.restore()
+        self.analysis(lambda a: a["units"]["turbogenerator_at"].update(basis="source"))
+        self.fails("units.turbogenerator_at: a figure with a source names it in ref")
+        self.restore()
+        self.analysis(lambda a: a["takeoff_demand"]["storage_share"].update(value=1.0))
+        self.fails("takeoff_demand.storage_share: the share of the demand that storage supplies is below 1")
+        self.restore()
+        self.analysis(lambda a: a.pop("takeoff_demand"))
+        self.fails("`analysis` must hold")
 
     def test_longer_final_reserve_costs_the_battery_more(self):
         before = self.model()[0].pack_needed_a(self.model()[1]["S"])

@@ -1,4 +1,4 @@
-# Generated 2026-12-01 - turbogenerator_figures.py (0.1.1, amended in review on 2026-12-05)
+# Generated 2026-12-06 - turbogenerator_figures.py (0.2.0)
 """Figures of gas turbines and generators read at public sources, set beside the rule of the cruise-point screening.
 
     python3 tools/turbogenerator_figures.py <analysis folder> <KNOT register> [--check | --write]
@@ -7,10 +7,13 @@ Reads turbogenerator-figures.yaml in the analysis folder. It holds figures that 
 tables of power against altitude and speed, consumptions of engines and of engine models, part-load points, and masses.
 The tool sets the tables beside the rule that the screening of the cruise points states for the air a gas turbine takes
 in, which it takes from tools/cruise_points.py and does not restate. It turns consumptions into efficiencies at a declared
-heating value, and it refers the cruise power of the working reference to sea level by each table. The README of the
-folder holds the output between two markers: --check fails when it differs, --write replaces it. Every figure printed
-follows from the figures of the input, and the output says how many are assumptions and who read the others. The tool
-sizes nothing and states no conformity with any rule. It exits with status 1 on a failure and then prints only its first line.
+heating value, and it refers the cruise power of the working reference to sea level by each table. It sets that
+power beside the take-off demand of each technology set: the mission screening behind the cruise-point screening gives
+the demand for each kilogram and the boundary where a ruling put it, and this tool carries it to the terminals of the
+generators and to the shafts of the gas turbines. The README of the folder holds the output between two markers:
+--check fails when it differs, --write replaces it. Every figure printed follows from the figures of the input and of
+that mission screening, and the output says how many are assumptions and who read the others. The tool sizes nothing
+and states no conformity with any rule. It exits with status 1 on a failure and then prints only its first line.
 """
 import math
 import pathlib
@@ -101,6 +104,22 @@ def flight_mach(indicated_kt, altitude_ft):
     return math.sqrt(5 * ((impact / pressure + 1) ** (2 / 7) - 1))
 
 
+def mission_screening(a, folder, register):
+    """The mission screening behind the cruise-point screening that the analysis names, checked by its own tool: (analysis, failure)."""
+    screening, failure = rp.read_yaml(folder.parent / a["screening"] / "cruise-points.yaml")
+    name = None if failure or not isinstance(screening, dict) else (screening.get("analysis") or {}).get("missions")
+    if not rp.has_text(name) or not (folder.parent / name / "missions.yaml").is_file():
+        return None, f"the screening {a['screening']} names no mission screening beside this folder"
+    if mc.run(folder.parent / name, register)[0]:
+        return None, f"the mission screening {name} fails its own check"
+    return rp.read_yaml(folder.parent / name / "missions.yaml")[0]["analysis"], None
+
+
+def takeoff_demand(missions, takeoff_kg, chain, generator, kw_per_kg=None):
+    """Take-off demand in MW at the three boundaries, from the propulsors upstream, by the formula of the mission screening."""
+    return tuple(x / 1000 for x in mc.takeoff_demand(missions, takeoff_kg, chain, generator, kw_per_kg).values())
+
+
 def validate(a, knot, folder):
     """Return the failures of the analysis against its form, its KNOT, its record and the screening it names."""
     bad = [f"missing section {s}" for s in SECTIONS if s not in a]
@@ -131,6 +150,15 @@ def validate(a, knot, folder):
             and all(0 < h <= 36000 for h in ref["candidates_ft"] + [ref["altitude_ft"]["value"]]) and all(0 < m < 1 for m in ref["candidates_mach"])
             and ref["budget"] and all(isinstance(b, dict) and rp.has_text(b.get("key")) and positive(b.get("value")) and b["value"] < 1 for b in ref["budget"])):
         bad.append("reference: an altitude up to 36,000 ft, a speed, a cruise power and a take-off band, candidate altitudes and Mach numbers, and the values of the budget below 1")
+    else:
+        demand = ref.get("takeoff_demand")
+        sets = demand.get("sets") if isinstance(demand, dict) else None
+        if not (isinstance(sets, list) and sets and all(isinstance(s, dict) and rp.has_text(s.get("key")) and rp.has_text(s.get("name"))
+                                                       and positive(s.get("takeoff_kg"), s.get("chain_efficiency"), s.get("cruise_mw")) and s["chain_efficiency"] <= 1 for s in sets)
+                and len({s["key"] for s in sets}) == len(sets)):
+            bad.append("reference.takeoff_demand: sets with one key each, a name, a take-off mass, an electric chain not above 1 and a cruise power")
+        elif [s["cruise_mw"] for s in sets if s["key"] == demand.get("working_set")] != [ref["cruise_mw"]["value"]]:
+            bad.append("reference.takeoff_demand: working_set names the set whose cruise power is that of the working reference")
     tables = a["power_tables"]
     if not (isinstance(tables, list) and tables and all(isinstance(t, dict) and rp.has_text(t.get("key")) and rp.has_text(t.get("name")) and rp.has_text(t.get("rating")) for t in tables)):
         return bad + ["power_tables: each table has a key, a name and a rating"]
@@ -204,6 +232,11 @@ def validate(a, knot, folder):
     return bad
 
 
+def listed(items):
+    """A, B and C."""
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
 def bracket(table, altitude_ft, speed_kt):
     """The two standard-day conditions and the two speeds of a table that enclose a point, or None."""
     standard = [r for r in table["conditions"] if r["isa_k"] == 0]
@@ -230,7 +263,7 @@ def nearest(table, ref):
     return row, i
 
 
-def compute(a):
+def compute(a, missions):
     """The derived figures, as one mapping. Powers in shp or MW, consumptions in kg/kWh, efficiencies as shares."""
     ref, lhv, gen = a["reference"], a["heating_value_mj_kg"], a["generator_efficiency"]["value"]
     out = {"candidates": [], "tables": [], "efficiencies": [], "sizes": [], "loads": [], "lines": [], "masses": []}
@@ -260,6 +293,17 @@ def compute(a):
         out["tables"].append({"table": t, "grid": grid, "near": near, "worth": worth, "at_rest": at_rest,
                               "rated_range": (min(c["rated"] for c in high), max(c["rated"] for c in high)),
                               "continuous_range": (min(c["continuous"] for c in high), max(c["continuous"] for c in high))})
+    stated, band = missions["takeoff_demand"], missions["parameters"]["takeoff_kw_per_kg"]
+    out["demand"] = {"boundary": mc.BOUNDARIES[stated["boundary"]["value"]], "act": stated["boundary"]["ref"], "source": f"{missions['id']} {missions['version']}",
+                     "kw_per_kg": [band[s] for s in mc.SETS], "storage_share": stated["storage_share"]["value"], "other_loads_kw": stated["other_loads_kw"]["value"], "sets": []}
+    for s in ref["takeoff_demand"]["sets"]:
+        shafts, terminals, turbines = takeoff_demand(missions, s["takeoff_kg"], s["chain_efficiency"], gen)
+        size = s["cruise_mw"] / ref["cruise_mw"]["value"]                              # the size the cruise asks goes with the cruise power at the shafts
+        ends = [takeoff_demand(missions, s["takeoff_kg"], s["chain_efficiency"], gen, band[k])[2] for k in (mc.SETS[0], mc.SETS[-1])]
+        rated = [t["near"]["rated_mw"] * size for t in out["tables"]]
+        out["demand"]["sets"].append({"set": s, "working": s["key"] == ref["takeoff_demand"]["working_set"], "shafts": shafts, "terminals": terminals, "turbines": turbines,
+                                      "rated": [x / turbines for x in rated], "carried": [t["near"]["carried_mw"] * size / turbines for t in out["tables"]],
+                                      "rule": s["cruise_mw"] / rule / turbines, "rated_at_ends": [min(rated) / x for x in ends]})
     second = a["second_document"]
     table = next(t for t in a["power_tables"] if t["key"] == second["table"])
     scaled = second["available_hp"] / second["engines"] * table["rated_shp"] / second["rated_hp"]
@@ -332,9 +376,12 @@ def render(a, r):
              "in the standard atmosphere, behind an inlet that loses nothing. The screening takes the same work for each kilogram of air, so this is also its share of the sea-level power.", "",
              "| Altitude | Mach | True airspeed | Share of sea level at rest |", "|---|---|---|---|"]
     lines += [f"| {h:,.0f} ft | {m:.2f} | {kt:.0f} kt | {share:.3f} |" for h, m, share, kt in r["candidates"]]
-    lines += ["", f"At the working reference, {ref['altitude_ft']['value']:,.0f} ft and {ref['speed_kt']['value']:.0f} kt, Mach {r['reference']['mach']:.3f}, the share is {r['reference']['rule']:.4f}: "
-              f"{mw:.3f} MW at the shafts of the gas turbines, {mw * gen:.3f} MW at the terminals of the generators, are {r['reference']['sea_level_mw']:.2f} MW at the shafts referred to sea level, "
-              f"against {band['low']:.1f} to {band['high']:.1f} MW at take-off, a figure that names no boundary."]
+    d = r["demand"]
+    working = next(x for x in d["sets"] if x["working"])
+    here = f"{ref['altitude_ft']['value']:,.0f} ft and {ref['speed_kt']['value']:.0f} kt"
+    lines += ["", f"At the working reference, {here}, Mach {r['reference']['mach']:.3f}, the share is {r['reference']['rule']:.4f}: "
+              f"{mw:.3f} MW at the shafts of the gas turbines, {mw * gen:.3f} MW at the terminals of the generators, are {r['reference']['sea_level_mw']:.2f} MW at the shafts referred to sea level. "
+              f"The take-off demand of the same technology set, `{working['set']['key']}`, is {working['turbines']:.2f} MW at those shafts: the section on the take-off demand, below, has it for each set."]
     lines += ["", "### Two published tables beside the rule", "",
               "Each cell gives the power of the table in shp, then that power over the power the rule gives, twice: first with the maximum rated power as the sea-level figure, "
               "then with the maximum continuous power at sea level and at rest. Above 1, the engine of the table gives more than the rule."]
@@ -357,9 +404,36 @@ def render(a, r):
     for t in r["tables"]:
         n = t["near"]
         lines.append(f"| {t['table']['name']} | {n['altitude_ft']:,.0f} ft, {n['kt']:.0f} kt | {n['mw']:.3f} MW | {n['rated_mw']:.2f} MW | {n['continuous_mw']:.2f} MW | {n['by_rule_mw']:.2f} MW |")
-    lines += ["", f"Carried from that point to the working reference, {ref['altitude_ft']['value']:,.0f} ft and {ref['speed_kt']['value']:.0f} kt, by the shape of the rule, "
+    lines += ["", f"Carried from that point to the working reference, {here}, by the shape of the rule, "
               "which is a hypothesis, the maximum rated power becomes "
               + " and ".join(f"{t['near']['carried_mw']:.2f}" for t in r["tables"]) + f" MW, against {r['reference']['sea_level_mw']:.2f} MW by the rule alone."]
+    near = [f"{t['near']['altitude_ft']:,.0f} ft and {t['near']['kt']:.0f} kt" for t in r["tables"]]
+    lines += ["", "### Take-off demand by technology set, and the size the cruise asks against it", "",
+              f"The take-off power of the mission screening is a demand at {d['boundary']} ({d['act']}): {d['kw_per_kg'][1]:.2f} kW for each kilogram of the take-off mass of the case, "
+              f"{min(d['kw_per_kg']):.2f} to {max(d['kw_per_kg']):.2f} for sensitivity ({d['source']}). For each technology set of the screening of the configurations at the working reference, "
+              f"the demand at the terminals of the generators is that demand, less the {d['storage_share']:.0%} that storage supplies, divided by the electric chain of the set, plus {d['other_loads_kw']:g} kW "
+              f"of other electrical loads; the demand at the shafts of the gas turbines is that divided by generators at {gen:.2f}. The efficiencies are those of the cruise, taken at take-off too.", "",
+              "| Technology set | Take-off mass | Electric chain | Take-off demand at the shafts of the propulsors | at the terminals of the generators | at the shafts of the gas turbines | "
+              "Cruise at the shafts of the gas turbines |", "|---|---|---|---|---|---|---|"]
+    lines += [f"| `{x['set']['key']}` {x['set']['name']} | {x['set']['takeoff_kg']:,.1f} kg | {x['set']['chain_efficiency']:.2f} | {x['shafts']:.2f} MW | {x['terminals']:.2f} MW | {x['turbines']:.2f} MW | "
+              f"{x['set']['cruise_mw']:.3f} MW |" for x in d["sets"]]
+    lines += ["", "The size the cruise asks is the maximum rated power at sea level of the section above, in proportion to the cruise power of the set. Each ratio below is that size over the take-off demand, "
+              "both at the shafts of the gas turbines, and names its point and its method: by each table at its nearest tabulated point; the same carried to the working reference by the shape of the rule, "
+              "which is a hypothesis; and by the rule alone.", "",
+              "| Technology set | " + " | ".join(f"{t['table']['name']}, at {n}" for t, n in zip(r["tables"], near)) + " | "
+              + " | ".join(f"{t['table']['name']}, carried to {here}" for t in r["tables"]) + f" | The rule alone, at {here} |", "|---|" + "---|" * (2 * len(r["tables"]) + 1)]
+    lines += [f"| `{x['set']['key']}` | " + " | ".join(f"{v:.2f}" for v in x["rated"] + x["carried"]) + f" | {x['rule']:.2f} |" for x in d["sets"]]
+    lowest = lambda field: listed([f"{min(x[field]):.2f} for `{x['set']['key']}`" for x in d["sets"]])
+    worst = [min(x["rated_at_ends"][k] for x in d["sets"]) for k in (0, 1)]
+    lines += ["", f"The lowest ratio by the tables, at {listed(sorted(set(near)))}, is {lowest('rated')}. Carried to {here}, it is {lowest('carried')}. "
+              f"With the demand at {d['kw_per_kg'][0]:.2f} and at {d['kw_per_kg'][-1]:.2f} kW for each kilogram, the ends of its band, the lowest ratio by the tables over the sets is {worst[0]:.2f} and {worst[1]:.2f}. "
+              "A ratio above 1 says that the cruise asks a larger gas turbine than the take-off, at sea level on a standard day, with every unit running and the efficiencies of the cruise. "
+              "A hot day, a high field and the loss of a unit are not computed, and neither table is a measurement."]
+    by_end = [min(d["sets"], key=lambda x: abs(x["shafts"] - end)) for end in (band["low"], band["high"])]
+    told = [f"{end:.1f} MW equals the demand of `{x['set']['key']}` at the shafts of the propulsors to one decimal, {x['shafts']:.2f} MW" if round(x["shafts"], 1) == end
+            else f"{end:.1f} MW is nearest to that of `{x['set']['key']}`, {x['shafts']:.2f} MW, and does not reproduce it" for end, x in zip((band["low"], band["high"]), by_end)]
+    lines += ["", f"The research brief of 2026-11-24 gave {band['low']:.1f} to {band['high']:.1f} MW at take-off for the working reference, with no boundary. It is kept in the input as a historic figure and enters no result. "
+              f"Of its two ends, {told[1]}; {told[0]}. The origin of the figure is open."]
     s, second = r["second"], a["second_document"]
     lines += ["", "### Two documents on one engine", "",
               f"{second['name']}: {second['available_hp']:,.0f} hp available for {second['engines']} engines at {second['altitude_ft']:,.0f} ft and {second['speed_kt']:.0f} kt, Mach {s['mach']:.3f}, "
@@ -424,13 +498,16 @@ def run(folder, register, mode=None):
             bad.append(failure or f"{found[0].name}: the top-level key is `knot`")
         else:
             bad += validate(a, record["knot"], folder)
+            if not bad:
+                missions, failure = mission_screening(a, folder, register)
+                bad += [failure] if failure else []
     head, body = "turbogenerator figures; rule failures: ", []
     if not bad:
         counted = figures(a)
         read = {k: sum(1 for x in counted if x.get("read") == k) for k in READ}
         head = (f"{a['id']} {a['version']} for {a['knot']}: {len(counted)} figures, {sum(1 for x in counted if x['basis'] == 'assumption')} of them assumptions; "
                 f"of those read at a source, {read['both']} by two readers, {read['reviewer']} by the reviewer alone, {read['reported']} as reported; rule failures: ")
-        body = [rp.safe(line) for line in [""] + render(a, compute(a))]
+        body = [rp.safe(line) for line in [""] + render(a, compute(a, missions))]
         if mode:
             failure = rp.generated_section(folder / "README.md", "\n".join([rp.safe(head) + "none"] + body), mode == "write", BEGIN, END)
             bad += [failure] if failure else []

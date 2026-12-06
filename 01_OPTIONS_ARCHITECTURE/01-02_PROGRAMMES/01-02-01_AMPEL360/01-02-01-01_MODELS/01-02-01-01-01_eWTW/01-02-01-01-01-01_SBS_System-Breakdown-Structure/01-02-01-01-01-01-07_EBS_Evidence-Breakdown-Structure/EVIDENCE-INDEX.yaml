@@ -712,6 +712,24 @@ rows:
       - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-NRG-001.yaml
       - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-SRC-001.yaml
 
+  - class: ratified-act-or-convention
+    subject: KNOT-EWTW-NRG-001
+    path: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/KNOT-EWTW-NRG-001_ruling-R4_2026-12-05.md
+    status: on-disk
+    note: >
+      Decision record of ruling R4 of the energy carrier, of 2026-12-05, by the architecture
+      authority: the take-off power of the screenings is a demand at the shafts of the
+      propulsors, 0.20 kW for each kilogram as an assumption; the three readings of the
+      review of that day stay on record; the seven assumptions of that review decided. No
+      option scored and no quantity fixed. Ratified by the merge of the pull request that
+      carries it.
+    citedBy:
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-NRG-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/MSN-EWTW-NRG-001/README.md
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/CRP-EWTW-CRZ-001/README.md
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/TGF-EWTW-GEN-001/README.md
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/README.md
+
   - class: analysis-or-test-record
     subject: KNOT-EWTW-ESS-001
     path: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/KNOT-EWTW-ESS-001_regulatory-basis_2026-11-13.md

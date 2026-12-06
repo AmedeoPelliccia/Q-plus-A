@@ -1,11 +1,13 @@
-# Generated 2026-12-01 - turbogenerator_figures_test.py (0.1.1)
+# Generated 2026-12-06 - turbogenerator_figures_test.py (0.2.0)
 """Tests of tools/turbogenerator_figures.py on the turbogenerator figures of the eWTW. Run from the repository root:
 
     python3 tools/turbogenerator_figures_test.py
 
 Each test copies the KNOT register to a temporary folder, changes one input and expects the matching result. The
 arithmetic of the committed input is computed again by hand, the rule is checked against the screening it comes from,
-and the megawatts that a research report gave are checked against the horsepower read in the table.
+and the megawatts that a research report gave are checked against the horsepower read in the table. The take-off
+demand of each technology set is computed again by hand, and the mass, the electric chain and the cruise power of
+each set are computed again by the screening of the configurations.
 """
 import math
 import pathlib
@@ -17,6 +19,7 @@ import unittest
 import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import budget_figures as bf  # noqa: E402
 import cruise_points as cp  # noqa: E402
 import turbogenerator_figures as tg  # noqa: E402
 
@@ -68,13 +71,22 @@ class TurbogeneratorFigures(unittest.TestCase):
         self.assertTrue(any(text in b for b in bad), bad)
         self.assertEqual(len(lines), 1)
 
+    def missions(self):
+        return yaml.safe_load((self.folder.parent / "MSN-EWTW-NRG-001" / "missions.yaml").read_text(encoding="utf-8"))["analysis"]
+
+    def edit_missions(self, change):
+        path = self.folder.parent / "MSN-EWTW-NRG-001" / "missions.yaml"
+        doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+        change(doc["analysis"])
+        path.write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True), encoding="utf-8")
+
     def result(self):
-        return tg.compute(self.analysis())
+        return tg.compute(self.analysis(), self.missions())
 
     def test_committed_analysis_passes_and_its_readme_is_current(self):
         bad, lines = tg.run(TGF, REG, "check")
         self.assertEqual(bad, [])
-        self.assertTrue(lines[0].startswith("TGF-EWTW-GEN-001 0.1.1 for KNOT-EWTW-GEN-001: 38 figures, 8 of them assumptions"))
+        self.assertTrue(lines[0].startswith("TGF-EWTW-GEN-001 0.2.0 for KNOT-EWTW-GEN-001: 41 figures, 11 of them assumptions"))
         self.assertTrue(lines[0].endswith("27 by two readers, 2 by the reviewer alone, 1 as reported; rule failures: none"))
 
     def test_rule_is_the_rule_of_the_screening(self):
@@ -114,6 +126,100 @@ class TurbogeneratorFigures(unittest.TestCase):
         self.assertAlmostEqual(cots["continuous_mw"], self.CRUISE * 5900 / 3303, places=6)  # 10.37
         self.assertAlmostEqual(nasa["by_rule_mw"], self.CRUISE / rule(30000, 350), places=3)  # 14.2
         self.assertAlmostEqual(nasa["carried_mw"], nasa["rated_mw"] * rule(30000, 350) / rule(31000, 360), places=3)
+
+    # the take-off demand by technology set
+    SETS = {"T0": (50025.9, 0.90, 7.275150), "T1": (39138.5, 0.90, 5.808042), "T2": (38205.7, 0.93, 5.374162)}       # kg, electric chain, MW at the shafts in cruise
+
+    def test_take_off_demand_by_set_by_hand(self):
+        d = self.result()["demand"]
+        self.assertEqual((d["boundary"], d["act"], d["source"]), ("the shafts of the propulsors", "KNOT-EWTW-NRG-001, ruling R4 of 2026-12-05", "MSN-EWTW-NRG-001 0.4.0"))
+        self.assertEqual((d["kw_per_kg"], d["storage_share"], d["other_loads_kw"]), ([0.16, 0.20, 0.25], 0.0, 0.0))
+        self.assertEqual([x["set"]["key"] for x in d["sets"]], list(self.SETS))
+        for x in d["sets"]:
+            kg, chain, _ = self.SETS[x["set"]["key"]]
+            self.assertAlmostEqual(x["shafts"], 0.20 * kg / 1000, places=9)                 # MW at the shafts of the propulsors
+            self.assertAlmostEqual(x["terminals"], 0.20 * kg / 1000 / chain, places=9)      # the electric chain of the set
+            self.assertAlmostEqual(x["turbines"], 0.20 * kg / 1000 / chain / 0.97, places=9)
+        self.assertEqual([[round(x[k], 2) for k in ("shafts", "terminals", "turbines")] for x in d["sets"]],
+                         [[10.01, 11.12, 11.46], [7.83, 8.70, 8.97], [7.64, 8.22, 8.47]])
+        self.assertEqual([x["working"] for x in d["sets"]], [False, True, False])
+
+    def test_ratio_of_the_size_the_cruise_asks_names_its_point_and_its_method(self):
+        d = self.result()["demand"]
+        for x in d["sets"]:
+            kg, chain, cruise = self.SETS[x["set"]["key"]]
+            demand = 0.20 * kg / 1000 / chain / 0.97
+            self.assertAlmostEqual(x["rated"][0], cruise * 7500 / 3294 / demand, places=6)             # the NASA table at 30,000 ft and 350 kt
+            self.assertAlmostEqual(x["rated"][1], cruise * 7500 / 3303 / demand, places=6)             # the other table at the same point
+            for k, shp in enumerate((3294, 3303)):
+                self.assertAlmostEqual(x["carried"][k], cruise * 7500 / shp * rule(30000, 350) / rule(31000, 360) / demand, places=3)
+            self.assertAlmostEqual(x["rule"], cruise / rule(31000, 360) / demand, places=3)
+            self.assertAlmostEqual(x["rated_at_ends"][0], min(x["rated"]) * 0.20 / 0.16, places=9)     # no storage and no other load: the ratio goes as the inverse of the demand
+            self.assertAlmostEqual(x["rated_at_ends"][1], min(x["rated"]) * 0.20 / 0.25, places=9)
+        lowest = {x["set"]["key"]: (round(min(x["rated"]), 2), round(min(x["carried"]), 2), round(x["rule"], 2)) for x in d["sets"]}
+        self.assertEqual(lowest, {"T0": (1.44, 1.48, 1.60), "T1": (1.47, 1.51, 1.63), "T2": (1.44, 1.48, 1.60)})
+        _, lines = tg.run(self.folder, self.reg)
+        self.assertIn("| `T1` | 1.47 | 1.47 | 1.52 | 1.51 | 1.63 |", lines)
+        self.assertIn("| `T0` | 1.45 | 1.44 | 1.49 | 1.48 | 1.60 |", lines)
+        self.assertTrue(any(l.startswith("The lowest ratio by the tables, at 30,000 ft and 350 kt, is 1.44 for `T0`, 1.47 for `T1` and 1.44 for `T2`. "
+                                         "Carried to 31,000 ft and 360 kt, it is 1.48 for `T0`, 1.51 for `T1` and 1.48 for `T2`. ") for l in lines))
+        self.assertTrue(any("the lowest ratio by the tables over the sets is 1.80 and 1.15." in l for l in lines))
+
+    def test_sets_are_those_of_the_screening_of_the_configurations(self):
+        fig = self.folder.parent / "FIG-EWTW-CRZ-001"
+        spec = yaml.safe_load((fig / "budget-figures.yaml").read_text(encoding="utf-8"))["analysis"]["working_reference"]
+        screening, failure = bf.load_screening(fig, self.reg)
+        self.assertIsNone(failure)
+        demand = self.analysis()["reference"]["takeoff_demand"]
+        self.assertEqual(demand["working_set"], spec["technology"])                     # one working reference in both folders
+        for s in demand["sets"]:
+            case = bf.solve(*screening, dict(spec, technology=s["key"]))
+            self.assertAlmostEqual(case["takeoff"], s["takeoff_kg"], delta=0.05)
+            self.assertEqual(case["power"]["chain"], s["chain_efficiency"])
+            self.assertAlmostEqual(case["power"]["shafts"], s["cruise_mw"], delta=5e-7)
+            self.assertEqual(case["power"]["generator"], self.analysis()["generator_efficiency"]["value"])
+            self.assertEqual(next(t["name"] for t in screening[0]["technology"] if t["key"] == s["key"]), s["name"])
+
+    def test_working_set_carries_the_cruise_power_of_the_reference(self):
+        self.edit(lambda a: a["reference"]["takeoff_demand"].update(working_set="T0"))
+        self.fails("reference.takeoff_demand: working_set names the set whose cruise power is that of the working reference")
+        self.again()
+        self.edit(lambda a: a["reference"]["takeoff_demand"]["sets"][2].update(chain_efficiency=1.2))
+        self.fails("reference.takeoff_demand: sets with one key each")
+        self.again()
+        self.edit(lambda a: a["reference"]["takeoff_demand"]["sets"][2].update(key="T0"))
+        self.fails("reference.takeoff_demand: sets with one key each")
+        self.again()
+        self.edit(lambda a: a["reference"]["takeoff_demand"]["sets"][0].pop("note"))
+        self.fails("a figure gives a basis")
+
+    def test_demand_follows_what_the_mission_screening_states(self):
+        before = self.result()["demand"]["sets"][1]
+        self.edit_missions(lambda m: (m["takeoff_demand"]["storage_share"].update(value=0.25), m["takeoff_demand"]["other_loads_kw"].update(value=300)))
+        after = self.result()["demand"]["sets"][1]
+        self.assertAlmostEqual(after["shafts"], before["shafts"], places=12)                           # the demand at the propulsors does not move with what supplies it
+        self.assertAlmostEqual(after["terminals"], before["shafts"] * 0.75 / 0.90 + 0.3, places=9)
+        self.assertAlmostEqual(after["turbines"], (before["shafts"] * 0.75 / 0.90 + 0.3) / 0.97, places=9)
+        self.assertGreater(min(after["rated"]), min(before["rated"]))
+        _, lines = tg.run(self.folder, self.reg)
+        self.assertTrue(any("less the 25% that storage supplies, divided by the electric chain of the set, plus 300 kW of other electrical loads" in l for l in lines))
+        self.edit_missions(lambda m: m["takeoff_demand"]["boundary"].update(basis="assumption"))
+        self.fails("the mission screening MSN-EWTW-NRG-001 fails its own check")
+        self.again()
+        path = self.folder.parent / "CRP-EWTW-CRZ-001" / "cruise-points.yaml"
+        path.write_text(path.read_text(encoding="utf-8").replace("  missions: MSN-EWTW-NRG-001\n", "  missions: MSN-EWTW-XXX-001\n", 1), encoding="utf-8")
+        self.fails("the screening CRP-EWTW-CRZ-001 names no mission screening beside this folder")
+
+    def test_take_off_band_of_the_brief_enters_no_result(self):
+        before = self.result()["demand"]
+        _, lines = tg.run(self.folder, self.reg)
+        self.assertIn("The research brief of 2026-11-24 gave 7.9 to 10.0 MW at take-off for the working reference, with no boundary. It is kept in the input as a historic figure and enters no result. "
+                      "Of its two ends, 10.0 MW equals the demand of `T0` at the shafts of the propulsors to one decimal, 10.01 MW; 7.9 MW is nearest to that of `T1`, 7.83 MW, and does not reproduce it. "
+                      "The origin of the figure is open.", lines)
+        self.edit(lambda a: a["reference"]["takeoff_mw"].update(low=7.8, high=12.0))
+        self.assertEqual(self.result()["demand"], before)
+        _, lines = tg.run(self.folder, self.reg)
+        self.assertTrue(any("Of its two ends, 12.0 MW is nearest to that of `T0`, 10.01 MW, and does not reproduce it; 7.8 MW equals the demand of `T1` at the shafts of the propulsors to one decimal, 7.83 MW." in l for l in lines))
 
     def test_tables_against_the_rule(self):
         nasa, cots = self.result()["tables"]
@@ -234,7 +340,7 @@ class TurbogeneratorFigures(unittest.TestCase):
         self.fails("masses: each has a name, a power, and a mass in lb or in kg, not both")
 
     def test_generated_section_follows_the_input(self):
-        self.edit(lambda a: a["reference"]["cruise_mw"].update(value=6.0))
+        self.edit(lambda a: (a["reference"]["cruise_mw"].update(value=6.0), a["reference"]["takeoff_demand"]["sets"][1].update(cruise_mw=6.0)))
         self.fails("the generated section differs from the output", "check")
         bad, _ = tg.run(self.folder, self.reg, "write")
         self.assertEqual(bad, [])

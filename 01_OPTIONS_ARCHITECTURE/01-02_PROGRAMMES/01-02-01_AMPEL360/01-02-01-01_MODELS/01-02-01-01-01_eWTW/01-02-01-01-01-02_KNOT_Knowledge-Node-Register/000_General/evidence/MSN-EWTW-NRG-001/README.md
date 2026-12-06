@@ -9,9 +9,9 @@ standard_scope: governance
 |---|---|
 | KNOT | [`KNOT-EWTW-NRG-001`](../../KNOT-EWTW-NRG-001.yaml) Energy carrier |
 | Serves | `KNU-EWTW-NRG-001-02` Design mission and reserve policy; a first input to `KNU-EWTW-NRG-001-03` |
-| Version | 0.3.0 · 2026-11-14 |
+| Version | 0.4.0 · 2026-12-06 |
 | Prepared by | Claude, for review by `STK_SE` |
-| State | The mission set is adopted by [ruling R2](../KNOT-EWTW-NRG-001_ruling-R2_2026-11-14.md) of 2026-11-14. The test stays a first-order screening |
+| State | The mission set is adopted by [ruling R2](../KNOT-EWTW-NRG-001_ruling-R2_2026-11-14.md) of 2026-11-14, and the boundary of the take-off demand by [ruling R4](../KNOT-EWTW-NRG-001_ruling-R4_2026-12-05.md) of 2026-12-05. The test stays a first-order screening |
 
 This analysis holds the three missions of the eWTW, each with its role, and tests at first order which energy carrier flies each of them in an airframe of the class: batteries alone (option A), fuel for a turbogenerator (option B), or both (option C). It follows the direction given by the authority on 2026-11-14: carry forward the mission that the technologies available today can fly, and record what the candidates for more ambitious missions still have to reach.
 
@@ -32,6 +32,8 @@ Ruling R2 also fixes 100 passengers, takes 30 minutes as the final reserve of th
 
 ## What changed
 
+**In 0.4.0, with ruling R4.** The take-off power is a demand, and it has a boundary: the total mechanical power required at the shafts of the propulsors, 0.20 kW for each kilogram of the take-off mass of the case, between 0.16 and 0.25. Issue 0.3.0 called it a shaft power, named no shaft, and counted motors and turbogenerators against the same megawatts. The screening now carries the demand to the terminals of the generators through the electric chain, and counts each unit against the demand at the boundary of its rating: a motor at the shafts of the propulsors, a turbogenerator at the terminals of its generator. On missions S, M and L the motors stay at eleven, twelve and twelve, and the turbogenerators go from nine, nine and nine to nine, ten and ten. The boundary of each rating is an assumption, so the counts are conditional results. No mass, no fuel and no result on the options changes.
+
 **In 0.3.0, with ruling R2.** The missions carry their roles. The check on the range of the reference type uses the reserve of the charts of that type, 100 nm alternate and 45 minutes, and not the reserve of the eWTW: the difference moves from 7 % to about 5 %. The screening shows the state of each option in the KNOT.
 
 **In 0.2.0, after an audit.** Version 0.1.0 let the aircraft shrink with its mission and found take-off masses of 27 to 33 t. An [audit of 2026-11-14](../KNOT-EWTW-NRG-001_audit-of-mission-closure_2026-11-14.md) pointed out that this closed the model and not an aircraft of the class: no in-service type of 100 seats takes off at that mass, and the model had not reproduced the fuel of one. The audit was right. Since 0.2.0 the test is anchored to a reference type, the Embraer 190:
@@ -48,6 +50,7 @@ Ruling R2 also fixes 100 passengers, takes 30 minutes as the final reserve of th
 - Each result is given at three sets of parameters: *favourable*, *nominal* and *unfavourable* to closing the mission. The sets are judgement, not statistics.
 - *Pack needed* is the specific energy at pack level, as installed, at which the mission just closes. It is not a cell figure.
 - A figure has a basis: `assumption`, `source` or `decision`. A decision is an act of the authority, named in the reference of the figure.
+- *Take-off demand* is the power the propulsors ask at their shafts at take-off. It is not the power installed: what a component can give is its rating at the conditions considered. A count sets the two side by side at one boundary, and it is a conditional result while the boundary of the rating is an assumption.
 
 ## What the screening shows
 
@@ -56,7 +59,7 @@ Ruling R2 also fixes 100 passengers, takes 30 minutes as the final reserve of th
 3. **Fuel flies the requirement mission at nominal values.** Option B takes off at 40 to 44 t on the three missions, with 3 to 7 t of fuel, reserves included. At unfavourable values the requirement mission does not close. At nominal values the cruise of option B is set equal to that of the reference: the test cannot say whether a turbogenerator with electric motors does better or worse than a turbofan.
 4. **Batteries alone fly none of the missions.** On the requirement mission, option A needs between about 1,560 and 6,600 Wh/kg at pack level, 3,500 at nominal values. On the short stage it needs 670 to 3,200, and 1,640 at nominal values. With the one laboratory pack on record, 480.9 Wh/kg over 25 cycles, the longest trip is zero at nominal values and under 200 km at favourable ones.
 5. **Whether a battery beside the fuel saves fuel depends on the airframe.** With the airframe of the reference as it is, a battery that flies a quarter of the short stage breaks even at about 480 Wh/kg and saves about 6 to 11 % of the fuel from 650 to 1,000 Wh/kg. If the empty mass grows with the take-off mass, the saving starts later: between 650 and 1,000 Wh/kg, or beyond. With the pack of today the battery can fly a tenth of the short stage, and the aircraft burns about 16 % more.
-6. **Take-off needs 8 to 9 MW at nominal values.** At the ratings on record that is eleven or twelve motors and nine turbogenerators. How many propulsors the aircraft has is the question of `KNOT-EWTW-PRP-001`.
+6. **Take-off asks 8 to 9 MW at the shafts of the propulsors at nominal values, and 9 to 10 MW at the terminals of the generators.** With a motor of 750 kW counted at the shafts and a turbogenerator of 1,000 kW counted at the terminals, that is eleven or twelve motors and nine or ten turbogenerators. These counts are conditional results: the boundary of each rating is an assumption, the electric chain at take-off is taken at its cruise value, storage supplies nothing and no other load is included. They fix no quantity. How many propulsors the aircraft has is the question of `KNOT-EWTW-PRP-001`, and how many turbogenerators that of `KNOT-EWTW-GEN-001`.
 
 No option is scored while the criteria of the KNOT are proposed (CM-004, rule 5). The maturity required of each critical element is in the record of the KNOT, under `maturity_required`.
 
@@ -65,7 +68,7 @@ No option is scored while the criteria of the KNOT are proposed (CM-004, rule 5)
 - **One reference, one source of block fuel.** The fit takes two quantities from six sectors of one type, published in 2009, flown at long-range cruise with 114 seats. One point outside the fit checks it. A second type would test it.
 - **The eWTW is not the reference.** Its speed and altitude are not defined. The favourable set gives it 60 % of the terminal distance of the reference, for a lower and slower cruise: that share is an assumption.
 - **The three options have the same empty mass.** What the electric chain adds and what the turbofans remove is not on record.
-- **Power is not sized.** The test counts units at take-off power. It does not check the power a battery can deliver, and it gives option C no credit for a thermal machine sized to cruise with a battery covering the peaks. That role of the battery is the question of `KNOT-EWTW-STO-001`.
+- **Power is not sized.** The test counts units against the take-off demand, each at its rating on record and with every unit running. The rating of a unit on a hot day or at a high field, the loss of a unit and the climb are not computed. The coefficient of the demand is an assumption, and its band is the take-off power of two turboprops for each kilogram. The test does not check the power a battery can deliver, and it gives option C no credit for a thermal machine sized to cruise with a battery covering the peaks. That role of the battery is the question of `KNOT-EWTW-STO-001`.
 - **The final reserve is an assumption.** Ruling R2 takes the floor of turbine-engined aeroplanes. For the check on the reference, that the published range uses the reserve of the charts is an assumption, and so is the speed of its 45 minutes.
 - **The pack of today is of another class.** 24.8 kWh on a two-seat aeroplane. It shows a specific energy, not a pack of megawatt-hour size, its cycle life or its containment.
 - **Cost and emissions are not in the test.** Electricity is counted as no fuel, and its origin is not considered.
@@ -80,14 +83,14 @@ python3 tools/mission_closure.py "$REG/000_General/evidence/MSN-EWTW-NRG-001" "$
 python3 tools/mission_closure_test.py
 ```
 
-The tool checks the form of the input, that one mission is the requirement, and that options A, B and C are in the record of the KNOT. With `--check` it fails when the section below differs from what the input gives. `--write` replaces the section. The fit is in the function `fit` and the equations in the class `Model`; the tests compute both again by hand for the committed input.
+The tool checks the form of the input, that one mission is the requirement, that options A, B and C are in the record of the KNOT, and that the act which the input names for the boundary of the take-off demand is ruling R4 of that KNOT, complete in its record and with the date the input gives. With `--check` it fails when the section below differs from what the input gives. `--write` replaces the section. The fit is in the function `fit` and the equations in the class `Model`; the tests compute both again by hand for the committed input, with the take-off demand and the counts.
 
 ---
 
 ## Screening
 
 <!-- screening:begin -->
-MSN-EWTW-NRG-001 0.3.0 for KNOT-EWTW-NRG-001: 3 missions, 4 pack levels, 6 reference sectors; 31 figures, 14 of them assumptions; rule failures: none
+MSN-EWTW-NRG-001 0.4.0 for KNOT-EWTW-NRG-001: 3 missions, 4 pack levels, 6 reference sectors; 37 figures, 19 of them assumptions; rule failures: none
 
 Scope: Three missions for an aircraft of 100 passengers, each with its role, and a first-order test of which energy carrier flies each of them in an airframe of the class. The test is a range equation, fitted to the published block fuel of one in-service type of the class. It ranks nothing and sizes nothing: it shows the order of magnitude and which figures decide.
 
@@ -124,14 +127,16 @@ Payload: 100 passengers at 95 kg, 9500 kg. At nominal values the terminal phases
 
 ### Option B — fuel for a turbogenerator, no propulsion battery
 
-| Mission | Take-off mass t, favourable · nominal · unfavourable | Fuel kg | Take-off power MW | Motors | Turbogenerators |
-|---|---:|---:|---:|---:|---:|
-| S | 33.2 · 40.3 · 46.0 | 3066 | 8.1 | 11 | 9 |
-| M | 34.0 · 41.8 · 48.5 | 4535 | 8.4 | 12 | 9 |
-| L | 35.3 · 44.1 · over | 6839 | 8.8 | 12 | 9 |
-| X | 39.0 · 51.0 · over | 13758 | 10.2 | 14 | 11 |
+| Mission | Take-off mass t, favourable · nominal · unfavourable | Fuel kg | Take-off demand at the shafts of the propulsors MW | Take-off demand at the terminals of the generators MW | Motors | Turbogenerators |
+|---|---:|---:|---:|---:|---:|---:|
+| S | 33.2 · 40.3 · 46.0 | 3066 | 8.1 | 9.0 | 11 | 9 |
+| M | 34.0 · 41.8 · 48.5 | 4535 | 8.4 | 9.3 | 12 | 10 |
+| L | 35.3 · 44.1 · over | 6839 | 8.8 | 9.8 | 12 | 10 |
+| X | 39.0 · 51.0 · over | 13758 | 10.2 | 11.3 | 14 | 12 |
 
-Fuel, with reserves, power and units are at nominal values. Units are counted at 750 kW for a motor and 1000 kW for a turbogenerator, with all the take-off power from the turbogenerators. Against the cruise fitted to the reference, the cruise of option B costs 0.69 · 1.01 · 1.50 times as much fuel.
+Fuel, with reserves, demand and units are at nominal values. Against the cruise fitted to the reference, the cruise of option B costs 0.69 · 1.01 · 1.50 times as much fuel.
+
+The take-off demand is the mechanical power required at the shafts of the propulsors, summed over all of them (KNOT-EWTW-NRG-001, ruling R4 of 2026-12-05): 0.20 kW for each kilogram of take-off mass. At the terminals of the generators it is that demand, less the 0% that storage supplies, divided by the electric chain at 0.90, its cruise value, plus 0 kW of other electrical loads. A motor of 750 kW is counted against the demand at the shafts of the propulsors, and a turbogenerator of 1000 kW against the demand at the terminals of the generators. The boundary of each rating is an assumption, so the counts are conditional results: they fix no quantity. With that one figure at 0.16 and 0.25 kW for each kilogram, and the take-off mass of mission L at its nominal value, the demand at the shafts of the propulsors is 7.1 and 11.0 MW: 10 and 15 motors, 8 and 13 turbogenerators.
 
 ### Option A — batteries alone
 
@@ -189,7 +194,7 @@ The test runs at 0%. At 100 % the empty mass is a fixed share of the take-off ma
 | pack_usable_share | 0.85 | 0.72 | 0.65 | assumption | Nominal is 0.90 usable times 0.80 at the end of service life, as in ELA-EWTW-ESS-001 |
 | terminal_share | 0.6 | 1 | 1.2 | assumption | Share of the terminal distance fitted to the reference. Favourable stands for a lower and slower cruise |
 | empty_mass_share | 0.8 | 1 | 1.12 | assumption | Share of the basic operating weight of the reference |
-| takeoff_kw_per_kg | 0.16 | 0.2 | 0.25 | assumption | — |
+| takeoff_kw_per_kg | 0.16 | 0.2 | 0.25 | assumption | Demand at the shafts of the propulsors for each kilogram of take-off mass (takeoff_demand). The band is the take-off power of two turboprops of the class for each kilogram of their maximum take-off mass, 0.16 for the ATR 72-600 and 0.23 to 0.26 for the Dash 8-400 (research record of the cruise point, 2026-11-15, statements 1 and 2). A hot day, a high field and the loss of a unit are not computed |
 
 | Figure | Value | Basis | Source or note |
 |---|---:|---|---|
@@ -198,8 +203,14 @@ The test runs at 0%. At 100 % the empty mass is a fixed share of the take-off ma
 | reserves.alternate_km | 185 | assumption | — |
 | reserves.final_reserve_min | 30 | decision | KNOT-EWTW-NRG-001, ruling R2 of 2026-11-14: the floor of Regulation (EU) 2021/1296, CAT.OP.MPA.181(c)(5), for turbine-engined aeroplanes, taken as an assumption |
 | reserves.holding_speed_kmh | 400 | assumption | — |
+| takeoff_demand.boundary | propulsor-shafts | decision | KNOT-EWTW-NRG-001, ruling R4 of 2026-12-05. The total mechanical power required at the propulsor input shafts at take-off, summed over all propulsors and divided by the take-off mass of the case |
+| takeoff_demand.chain_efficiency | as-cruise | assumption | The electric chain at take-off is taken at its cruise value, the parameter electric_chain_efficiency. No take-off value is on record |
+| takeoff_demand.storage_share | 0 | assumption | Share of the demand at the shafts of the propulsors that storage supplies at take-off. Zero, so the generators give all of it. Whether a battery takes the peaks is the question of KNOT-EWTW-STO-001 |
+| takeoff_demand.other_loads_kw | 0 | assumption | Electrical loads other than propulsion that the generators supply at take-off. None is included, and the loads of the systems are not in this screening |
 | units.motor_kw | 750 | source | Research record of 2026-11-14, statement 15: offered rating of a motor tested in the laboratory |
+| units.motor_at | propulsor-shafts | assumption | The research record gives the rating without its boundary. Taken as mechanical power at the shaft that drives the propulsor. To be documented before a quantity is fixed in the product breakdown |
 | units.turbogenerator_kw | 1000 | source | Research record of 2026-11-14, statement 16, as reported: in development |
+| units.turbogenerator_at | generator-terminals | assumption | The research record gives the rating without its boundary. Taken as electrical power at the terminals of the generator. To be documented before a quantity is fixed in the product breakdown |
 | reference.basic_operating_kg | 27753 | source | Embraer 190 specification sheet, read on 2026-11-14: basic operating weight, standard |
 | reference.sizing_takeoff_kg | 50300 | source | Embraer 190 specification sheet, read on 2026-11-14: maximum take-off weight, LR |
 | reference.takeoff_limit_kg | 51800 | source | Embraer 190 specification sheet, read on 2026-11-14: maximum take-off weight, AR |
@@ -220,7 +231,7 @@ The test runs at 0%. At 100 % the empty mass is a fixed share of the take-off ma
 | A7 | A battery delivers its specific energy reduced by one share, which covers the capacity held back and the capacity lost at the end of service life |
 | A8 | In option C the battery supplies a stated share of the trip energy, and fuel supplies the rest of the trip and all the reserves |
 | A9 | Fuel burned makes the aircraft lighter, and the test credits it with the logarithmic form of the range equation. A battery keeps its mass |
-| A10 | Take-off shaft power is a fixed power for each kilogram of take-off mass. Units are counted at the ratings that the research record gives for a motor and for a turbogenerator |
+| A10 | Take-off power is a demand, the total mechanical power required at the propulsor input shafts at take-off, summed over all propulsors, taken as a fixed power for each kilogram of the take-off mass of the case (KNOT-EWTW-NRG-001, ruling R4 of 2026-12-05). This screening calls that boundary the shafts of the propulsors. The demand at the terminals of the generators follows through the electric chain, taken at take-off at its cruise value, less what storage supplies, plus the other electrical loads. Each unit is counted against the demand at the boundary of its rating, at the ratings that the research record gives for a motor and for a turbogenerator. The boundary of each rating is an assumption, so a count is a conditional result |
 | A11 | The range the reference type is offered with is a check of the test, flown with the reserve of the charts of that type. It is not a requirement of the eWTW until the test reproduces it within a written tolerance (KNOT-EWTW-NRG-001, ruling R2 of 2026-11-14) |
 <!-- screening:end -->
 
@@ -233,3 +244,4 @@ The test runs at 0%. At 100 % the empty mass is a fixed share of the take-off ma
 | 0.1.0 | 2026-11-14 | First issue: three candidate missions and one reference, four pack levels, three sets of parameters |
 | 0.2.0 | 2026-11-14 | After the audit of 2026-11-14: energy fitted to six published sectors of the Embraer 190 and checked on its published range; airframe, empty mass and take-off mass limit of that type; the pack of today from a manufacturer page; a sensitivity to the growth of the empty mass. Take-off masses of option B move from 27–33 t to 40–44 t, and the pack that option A needs on the short stage from about 850 to about 1,640 Wh/kg |
 | 0.3.0 | 2026-11-14 | With ruling R2: missions with their roles — S sensitivity, M scoring, L requirement; the check on the reference flown with the reserve of its own charts; the state of each option of the KNOT shown in the screening |
+| 0.4.0 | 2026-12-06 | With ruling R4: the take-off power is a demand at the shafts of the propulsors, carried to the terminals of the generators through the electric chain; each unit is counted against the demand at the boundary of its rating, which is a declared assumption. On missions S, M and L the turbogenerators go from 9, 9 and 9 to 9, 10 and 10, as conditional results, and the motors stay at 11, 12 and 12. The efficiency at take-off, the share of storage and the other loads are stated. Amended in review on 2026-12-06: the tool takes ruling R4 of `KNOT-EWTW-NRG-001` alone as the act behind the boundary, complete and with its date, and refuses another complete ruling of the same KNOT. 37 figures, 19 of them assumptions |

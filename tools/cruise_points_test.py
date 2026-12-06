@@ -1,4 +1,4 @@
-# Generated 2026-12-01 - cruise_points_test.py (0.3.1, amended in review on 2026-12-05)
+# Generated 2026-12-06 - cruise_points_test.py (0.3.2)
 """Tests of tools/cruise_points.py on the cruise-point screening of the eWTW. Run from the repository root:
 
     python3 tools/cruise_points_test.py
@@ -50,6 +50,17 @@ class CruisePoints(unittest.TestCase):
         missions = yaml.safe_load((self.crp.parent / a["missions"] / "missions.yaml").read_text(encoding="utf-8"))["analysis"]
         return {r["point"]["key"]: r for r in cp.compute(a, missions)}, missions
 
+    def take_off(self, **stated):
+        """Change what the mission screening states for the take-off, in the copy: the normal way in for this tool."""
+        msn = self.crp.parent / "MSN-EWTW-NRG-001" / "missions.yaml"
+        doc = yaml.safe_load(msn.read_text(encoding="utf-8"))
+        for key, value in stated.items():
+            doc["analysis"]["takeoff_demand"][key]["value"] = value
+        msn.write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True), encoding="utf-8")
+
+    def cells(self, lines, start):
+        return [x.strip() for x in next(l for l in lines if l.startswith(start)).strip("|").split("|")]
+
     def fails(self, fragment):
         bad, lines = cp.run(self.crp, self.reg)
         self.assertTrue(any(fragment in b for b in bad), f"expected {fragment!r} in {bad}")
@@ -59,7 +70,7 @@ class CruisePoints(unittest.TestCase):
     def test_committed_analysis_passes_and_its_readme_is_current(self):
         bad, lines = cp.run(CRP, REG, "check")
         self.assertEqual(bad, [])
-        self.assertEqual(lines[0], "CRP-EWTW-CRZ-001 0.3.1 for KNOT-EWTW-CRZ-001: 4 points on 3 missions of MSN-EWTW-NRG-001 0.3.0; "
+        self.assertEqual(lines[0], "CRP-EWTW-CRZ-001 0.3.2 for KNOT-EWTW-CRZ-001: 4 points on 3 missions of MSN-EWTW-NRG-001 0.4.0; "
                                    "30 figures, 7 of them assumptions; rule failures: none")
 
     def test_standard_atmosphere_matches_its_table(self):
@@ -109,7 +120,7 @@ class CruisePoints(unittest.TestCase):
         self.assertEqual(cp.on_each_boundary(rows["P4"]), (rows["P4"]["propulsors"], rows["P4"]["cruise"], rows["P4"]["turbines"]))
         _, lines = cp.run(self.crp, self.reg)
         row = next(l for l in lines if l.startswith("| `P4` | 0.221 |"))                                             # the take-off figure read on each boundary in turn
-        self.assertEqual([x.strip() for x in row.strip("|").split("|")][4:], ["99%", "111%", "114%"])
+        self.assertEqual([x.strip() for x in row.strip("|").split("|")][-3:], ["99%", "111%", "114%"])
 
     def test_published_point_by_hand(self):
         q = self.rows()[0]["P2"]["published"]
@@ -149,11 +160,98 @@ class CruisePoints(unittest.TestCase):
         self.assertEqual([f"{x:.0%}" for x in by_hand], ["142%", "158%", "163%"])
         self.assertEqual([x.strip() for x in row.strip("|").split("|")][2:],
                          [f"{rows['P2']['cruise'] * mass / 1000:.1f}", f"{rows['P2']['cruise'] / 0.97 * mass / 1000:.1f}",
-                          f"{rows['P2']['cruise'] / 0.97 * mass / 1000 / rows['P2']['air']:.1f}", "142%", "158%", "163%"])
+                          f"{rows['P2']['cruise'] / 0.97 * mass / 1000 / rows['P2']['air']:.1f}", f"{mass * 0.20 / 0.90 / 0.97 / 1000:.1f}", "142%", "142%", "158%", "163%"])
         row = next(l for l in lines if l.startswith("| `P1` | 56% |"))
-        self.assertEqual([x.strip() for x in row.strip("|").split("|")][5:], ["98%", "109%", "112%"])                 # at the slowest point one reading is below the take-off
+        self.assertEqual([x.strip() for x in row.strip("|").split("|")][-3:], ["98%", "109%", "112%"])                # at the slowest point one reading is below the take-off
         self.assertAlmostEqual(rows["P2"]["published"]["sea_level_shp"], 7894 / rows["P2"]["air"], places=6)   # 15,700 shp
         self.assertAlmostEqual(rows["P2"]["published"]["sea_level_shp"] / 9160, 1.72, delta=0.01)
+
+    def test_convention_is_read_from_the_mission_screening_and_the_three_readings_are_kept(self):
+        _, missions = self.rows()
+        self.assertEqual(cp.BOUNDARIES, ("the shafts of the propulsors", "the terminals of the generators", "the shafts of the gas turbines"))
+        self.assertEqual(cp.BOUNDARIES, tuple(mc.BOUNDARIES.values()), "one vocabulary for the boundaries in both screenings")
+        self.assertEqual(cp.MACHINES, {"motors": "propulsor-shafts", "generators": "generator-terminals", "gas turbines": "turbine-shafts"})
+        self.assertEqual(set(cp.MACHINES.values()), set(mc.BOUNDARIES), "each machine has its boundary, and each boundary its machine")
+        self.assertEqual(cp.convention(missions), ("the shafts of the propulsors", "KNOT-EWTW-NRG-001, ruling R4 of 2026-12-05"))
+        _, lines = cp.run(self.crp, self.reg)
+        for start, words, by_the_convention in (
+                ("| Point | Cruise, kW/kg |", "Cruise against take-off", "Cruise against the take-off demand of the generators, at their terminals: the convention"),
+                ("| Point | Air flow against sea level at rest |", "Against take-off power", "Referred to sea level against the take-off demand of the gas turbines, at their shafts: the convention")):
+            cells = self.cells(lines, start)
+            self.assertEqual(cells[-4:], [by_the_convention] + [f"{words}, with the take-off figure at {b}: kept for the record" for b in cp.BOUNDARIES])
+            self.assertEqual(sum("the convention" in c for c in cells), 1, "one column by the convention in each table, and the three readings beside it")
+        self.assertEqual(self.cells(lines, "| Point | Cruise, kW/kg |")[:5],
+                         ["Point", "Cruise, kW/kg", "Cruise, MW", "Take-off demand at the shafts of the propulsors, MW", "Take-off demand at the terminals of the generators, MW"])
+        self.assertEqual(self.cells(lines, "| Point | Air flow against sea level at rest |")[5], "Take-off demand at the shafts of the gas turbines, MW")
+        self.assertTrue(any("is a demand at the shafts of the propulsors (KNOT-EWTW-NRG-001, ruling R4 of 2026-12-05), and the megawatts of the take-off are that demand." in l for l in lines))
+        self.assertTrue(any("less the 0% that storage supplies, divided by the electric chain, plus 0 kW of other electrical loads" in l for l in lines))
+        self.assertIn("By the convention the cruise referred to sea level is below the take-off demand of the gas turbines, at their shafts, at `P1`, 97.7%, and above it at `P2`, `P3` and `P4`. "
+                      "The rule refers the cruise to sea level at rest on a standard day. A hot day, a high field and the loss of a unit are not in the comparison.", lines)
+
+    def test_each_machine_is_set_against_the_demand_on_its_own_boundary(self):
+        rows, missions = self.rows()
+        r = rows["P1"]
+        mass = r["flights"]["L"]["mass"]
+        shafts, terminals = mass * 0.20, mass * 0.20 / 0.90                                                    # kW: nothing from storage, no other load, the chain of the cruise
+        self.assertEqual(r["demand"], mc.takeoff_demand(missions, mass, 0.90, 0.97))
+        for at, by_hand in (("propulsor-shafts", shafts), ("generator-terminals", terminals), ("turbine-shafts", terminals / 0.97)):
+            self.assertAlmostEqual(r["demand"][at], by_hand, places=6)
+        self.assertEqual([f"{r['demand'][at] / 1000:.5f}" for at in mc.BOUNDARIES], ["8.81832", "9.79813", "10.10116"])       # MW, at 44,091.58 kg
+        self.assertAlmostEqual(r["against"]["motors"], r["propulsors"] * mass / shafts, places=12)
+        self.assertAlmostEqual(r["against"]["generators"], r["cruise"] * mass / terminals, places=12)
+        self.assertAlmostEqual(r["against"]["gas turbines"], r["turbines"] / r["air"] * mass / (terminals / 0.97), places=12)
+        self.assertEqual([f"{r['against'][k]:.2%}" for k in cp.MACHINES], ["54.41%", "54.41%", "97.72%"])
+        for row in rows.values():                                                                              # with the generators alone on the take-off, each machine has the first reading
+            first = cp.on_each_boundary(row)[0] / row["takeoff"]
+            self.assertAlmostEqual(row["against"]["motors"], first, places=12)
+            self.assertAlmostEqual(row["against"]["generators"], first, places=12)
+            self.assertAlmostEqual(row["against"]["gas turbines"], first / row["air"], places=12)
+        self.assertAlmostEqual(rows["P2"]["published"]["against"], 7894 * 0.745699872 / 29574 / 0.20, places=12)          # 0.9952: the published cruise is not the whole take-off demand
+        _, lines = cp.run(self.crp, self.reg)
+        self.assertEqual(self.cells(lines, "| `P1` | 0.121 |")[3:], ["8.8", "9.8", "54%", "54%", "60%", "62%"])
+        self.assertEqual(self.cells(lines, "| `P1` | 56% |")[4:], ["9.9", "10.1", "98%", "98%", "109%", "112%"])
+        self.assertTrue(any(l.endswith("By the convention, against the take-off demand of the generators at their terminals, it is 99.5%.") for l in lines))
+
+    def test_storage_and_other_loads_at_take_off_turn_the_slowest_point(self):
+        before, _ = self.rows()
+        _, lines = cp.run(self.crp, self.reg)
+        readings = {key: (self.cells(lines, f"| `{key}` | {before[key]['cruise']:.3f} |")[-3:], self.cells(lines, f"| `{key}` | {before[key]['air']:.0%} |")[-3:]) for key in before}
+        self.take_off(storage_share=0.25, other_loads_kw=300.0)                                                # a quarter of the demand from storage, 300 kW of other loads on the generators
+        bad, lines = cp.run(self.crp, self.reg)
+        self.assertEqual(bad, [], "the mission screening admits both, and so does this one")
+        rows, missions = self.rows()
+        r = rows["P1"]
+        mass = r["flights"]["L"]["mass"]
+        self.assertAlmostEqual(mass, before["P1"]["flights"]["L"]["mass"], places=9)                           # the take-off does not enter the mission
+        terminals = mass * 0.20 * (1 - 0.25) / 0.90 + 300.0                                                    # kW
+        self.assertEqual([f"{x / 1000:.5f}" for x in (mass * 0.20, terminals, terminals / 0.97)], ["8.81832", "7.64860", "7.88515"])
+        self.assertEqual([f"{r['demand'][at] / 1000:.5f}" for at in mc.BOUNDARIES], ["8.81832", "7.64860", "7.88515"])
+        self.assertAlmostEqual(r["against"]["motors"], r["propulsors"] * mass / (mass * 0.20), places=12)      # the motors give the whole demand, whatever supplies them
+        self.assertAlmostEqual(r["against"]["generators"], r["cruise"] * mass / terminals, places=12)
+        self.assertAlmostEqual(r["against"]["gas turbines"], r["turbines"] / r["air"] * mass / (terminals / 0.97), places=12)
+        self.assertEqual([f"{r['against'][k]:.2%}" for k in cp.MACHINES], ["54.41%", "69.70%", "125.19%"])
+        self.assertEqual(f"{r['turbines'] / r['air'] * mass / 1000:.5f}", "9.87131")                           # MW: the size the cruise asks is what it was
+        self.assertLess(before["P1"]["against"]["gas turbines"], 1.0)
+        self.assertGreater(r["against"]["gas turbines"], 1.0, "the cruise, and not the take-off, now asks more of the gas turbines at the slowest point")
+        self.assertEqual(self.cells(lines, "| `P1` | 0.121 |")[3:6], ["8.8", "7.6", "70%"])
+        self.assertEqual(self.cells(lines, "| `P1` | 56% |")[4:7], ["9.9", "7.9", "125%"])
+        self.assertTrue(any(l.startswith("By the convention the cruise referred to sea level is below the take-off demand of the gas turbines, at their shafts, at no point, "
+                                         "and above it at `P1`, `P2`, `P3` and `P4`.") for l in lines))
+        self.assertTrue(any("less the 25% that storage supplies, divided by the electric chain, plus 300 kW of other electrical loads" in l for l in lines))
+        for key in rows:                                                                                       # the three readings take the bare figure: nothing of the take-off moves them
+            self.assertEqual((self.cells(lines, f"| `{key}` | {rows[key]['cruise']:.3f} |")[-3:], self.cells(lines, f"| `{key}` | {rows[key]['air']:.0%} |")[-3:]), readings[key])
+            self.assertEqual(cp.on_each_boundary(rows[key]), cp.on_each_boundary(before[key]))
+        self.assertEqual(readings["P1"], (["54%", "60%", "62%"], ["98%", "109%", "112%"]))
+        self.assertAlmostEqual(rows["P2"]["published"]["against"], 7894 * 0.745699872 / 29574 / 0.90 * mass / terminals, places=9)
+
+    def test_outcome_by_the_convention_follows_the_figures(self):
+        self.edit(lambda a: self.point(a, "P1")["propulsor_efficiency"].update(value=0.80))                   # the slowest point then asks more than the take-off
+        _, lines = cp.run(self.crp, self.reg)
+        self.assertTrue(any(l.startswith("By the convention the cruise referred to sea level is below the take-off demand of the gas turbines, at their shafts, at no point, "
+                                         "and above it at `P1`, `P2`, `P3` and `P4`.") for l in lines))
+        self.assertEqual(cp.listed(["a"]), "a")
+        self.assertEqual(cp.listed(["a", "b"]), "a and b")
+        self.assertEqual(cp.listed(["a", "b", "c"]), "a, b and c")
 
     def test_gas_turbine_rule_is_a_declared_assumption(self):
         self.edit(lambda a: a["gas_turbine"].update(basis="source"))
@@ -320,6 +418,13 @@ class CruisePoints(unittest.TestCase):
         msn = self.crp.parent / "MSN-EWTW-NRG-001" / "missions.yaml"
         msn.write_text(msn.read_text(encoding="utf-8").replace("id: MSN-EWTW-NRG-001", "id: ''", 1), encoding="utf-8")
         self.fails("the mission screening MSN-EWTW-NRG-001 fails its own check")
+
+    def test_mission_screening_without_its_boundary_fails(self):
+        msn = self.crp.parent / "MSN-EWTW-NRG-001" / "missions.yaml"
+        text = msn.read_text(encoding="utf-8")
+        self.assertEqual(text.count("boundary: {value: propulsor-shafts, basis: decision"), 1)
+        msn.write_text(text.replace("boundary: {value: propulsor-shafts, basis: decision", "boundary: {value: propulsor-shafts, basis: assumption", 1), encoding="utf-8")
+        self.fails("the mission screening MSN-EWTW-NRG-001 fails its own check")                              # the boundary is a decision, with its act on record
 
 
 if __name__ == "__main__":

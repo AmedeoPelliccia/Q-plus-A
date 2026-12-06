@@ -1,11 +1,11 @@
 # FIG-EWTW-CRZ-001 — Figures of the first budget of criterion `M5` and of its research
 
-**Version:** 0.1.0 · **Date:** 2026-12-04 · **Status:** first issue, proposed
+**Version:** 0.1.1 · **Date:** 2026-12-06 · **Status:** first issue, amended, proposed
 **For:** `KNOT-EWTW-CRZ-001`, the first budget of criterion `M5` in the [review record of 2026-11-24](../KNOT-EWTW-CRZ-001_reference-and-interval_2026-11-24.md), and the research records of 2026-12-01 on [drag](../KNOT-EWTW-AER-001_propeller-aircraft-drag-and-braced-wings_2026-12-01.md), [the propeller](../KNOT-EWTW-PRP-001_propeller-at-the-cruise-point_2026-12-01.md) and [the chain](../KNOT-EWTW-PRP-001_mass-efficiency-and-heat-of-the-chain_2026-12-01.md)
-**Input:** [`budget-figures.yaml`](budget-figures.yaml). It runs the [screening of the configurations](../CFG-EWTW-AER-001/README.md), which is read and not changed
+**Input:** [`budget-figures.yaml`](budget-figures.yaml). It runs the [screening of the configurations](../CFG-EWTW-AER-001/README.md) and reads the take-off demand of the [mission screening](../MSN-EWTW-NRG-001/README.md) behind it, which are read and not changed
 **Checked by:** [`tools/budget_figures.py`](../../../../../../../../../tools/budget_figures.py)
 
-Four figures, drawn by the tool from the inputs: where the published values read stand against the stresses of the first budget (F1), the added mass of a folding tip against the station of its hinge (F5), the mass of heat rejection against the power lost (F6), and the power of the working reference at its four boundaries (F7). F2 to F4, on the propeller and the span, belong to the estimates of rule 20 and are not drawn here.
+Four figures, drawn by the tool from the inputs: where the published values read stand against the stresses of the first budget (F1), the added mass of a folding tip against the station of its hinge (F5), the mass of heat rejection against the power lost (F6), and the power of the working reference at its four boundaries (F7). Since issue 0.1.1, of 2026-12-06, the take-off demand of the mission screening is given under F7 in words, at the boundary that ruling R4 of `KNOT-EWTW-NRG-001` fixed. F2 to F4, on the propeller and the span, belong to the estimates of rule 20 and are not drawn here.
 
 This is not a screening. It sizes nothing, it recommends no option, and it states no conformity with any rule. A figure is a picture of numbers the records hold; the records say what was accepted and why.
 
@@ -33,7 +33,7 @@ python3 tools/budget_figures_test.py
 Written by the tool. Do not edit between the markers, nor the SVG files.
 
 <!-- budget-figures:begin -->
-FIG-EWTW-CRZ-001 0.1.0 for KNOT-EWTW-CRZ-001: 5 lines of the budget, 22 values, 3 heat relations; working reference at 5.808042 MW on the turbine shafts; rule failures: none
+FIG-EWTW-CRZ-001 0.1.1 for KNOT-EWTW-CRZ-001: 5 lines of the budget, 22 values, 3 heat relations; working reference at 5.808042 MW on the turbine shafts; rule failures: none
 
 ### F7 · The power of the working reference at its four boundaries
 
@@ -46,7 +46,7 @@ flowchart LR
   P -->|"propeller 0.85 · −0.761 MW"| U["Useful power<br/>4.310 MW"]
 ```
 
-The take-off power of the mission screening names no boundary, and is not drawn.
+The take-off demand of the mission screening stands at the shafts of the propulsors, here the propeller shafts (KNOT-EWTW-NRG-001, ruling R4 of 2026-12-05). At 0.20 kW for each kilogram of the take-off mass of this case, 39,138.5 kg, it is 7.828 MW there. At the generator terminals it is that demand, less the 0% that storage supplies, divided by the chain, plus 0 kW of other electrical loads: 8.697 MW. At the turbine shafts, through the generator, it is 8.966 MW. The efficiencies are those of the diagram, which is the cruise. The take-off is not drawn.
 
 ### F1 · Stress of the first budget against the published values
 
