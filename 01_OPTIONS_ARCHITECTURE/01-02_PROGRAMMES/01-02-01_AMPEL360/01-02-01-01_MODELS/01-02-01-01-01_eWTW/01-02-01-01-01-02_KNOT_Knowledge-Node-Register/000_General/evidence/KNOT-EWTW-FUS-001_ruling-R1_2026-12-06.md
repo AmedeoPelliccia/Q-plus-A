@@ -52,7 +52,7 @@ On 2026-12-06 the authority said that it was not convinced by two and three, and
 | Question | Answer | Kind |
 |---|---|---|
 | Which aircraft seat two and three | As the second reader reported, and as the reviewer read on the pages of three operators on 2026-12-06: one flies a Fokker 100 with 100 seats, two and three; one an Embraer 190 with 100 seats, two and two; one an Airbus A220-300 with 148 seats, three and two. Both seatings have one aisle; that one aisle serves up to six seats abreast is on record as a design rule of public lecture notes ([research record of 2026-11-18](KNOT-EWTW-FUS-001_wide-sections-and-hydrogen-tanks_2026-11-18.md), statement 4) | Pages of the operators Qantas, KLM and Air France, undated, read on 2026-12-06 and not deposited |
-| What two and three does to the symmetry | With equal seats and the cabin centred on the plane of symmetry, the passengers of a full row have their centre a tenth of the aisle width off that plane, on the side of the bench of three: 5.2 cm for an aisle of 0.52 m. For 100 passengers of 85 kg that is a moment of 0.4 t·m, and 1.1 cm on the centre of gravity of an aircraft of 39.1 t. A cabin filled on one side alone gives 4.0 t·m with the benches of three and 3.3 t·m with one side of two and two, on seats of 0.52 m: the same order for both | Arithmetic of the second reader, repeated by the reviewer. The seat, the aisle and the mass of a passenger are the assumptions of the exchange |
+| What two and three does to the symmetry | In the illustrative 2+3 row the seat centres are at −1.30, −0.78, +0.26, +0.78 and +1.30 m from the aircraft centreline, positive towards the three-seat side. Their mean is +0.052 m. At 85 kg per passenger, 20 full rows give +442 kg·m and a lateral shift of +1.1 cm at 39.1 t, assuming the rest of the mass is centred. Loading only the three-seat side gives +3,978 kg·m. In a 2+2 row with centres at ±0.52 and ±1.04 m, loading one side of 25 rows gives a moment of magnitude 3,315 kg·m. | Illustrative geometry from the exchange. Both rows use contiguous 0.52 m seat modules, a 0.52 m aisle and equal outboard clearances. The moments represent passenger loading only. |
 
 Neither answer decided against two and three. The authority chose two and two.
 
@@ -74,7 +74,7 @@ The three options were written on 2026-11-16, before a seating was fixed. The ru
 | Option | As written | After the ruling |
 |---|---|---|
 | A | A circular tube of the width of the regional jets of the class, with one aisle | Inside the seating. The screening sizes it at four abreast in 2.74 m of cabin |
-| B | A wide tube, circular or nearly so and shorter for the same seats, with a wide single aisle or two aisles | The screening sized it at five and at six abreast, which leave the scope, as do two aisles. With four abreast a wider tube has the same 25 rows and is not shorter. What stays of it is a tube wider than that of the class for four abreast, with a wider aisle or wider seats: a case that no record sizes |
+| B | A wide tube, circular or nearly so and shorter for the same seats, with a wide single aisle or two aisles | The screening sized it at five and at six abreast, which leave the scope, as do two aisles. With four abreast both layouts require 25 full rows. Any difference in fuselage length depends on the seat pitch and the space allocated to exits and cabin facilities. What stays of it is a tube wider than that of the class for four abreast, with a wider aisle or wider seats: a case that no record sizes |
 | C | A flattened or elliptical section that carries part of the lift, between a tube and a blended body | Not screened. The text of the ruling leaves the cross-section open |
 
 **Whether option B is restated, or an option is written for a wider tube of four abreast, is the authority's to decide.** This record marks no option `excluded`: the text of the ruling leaves the cabin width and the cross-section open, and an exclusion asks for the word of the authority.
@@ -110,7 +110,7 @@ The eWTW model, with no variant and no input baseline: the scope is in initial d
 
 - The words of the authority and the text for the register are transcribed from the exchange as the authority passed it on.
 - The figures of the sections are computed by [`tools/configuration_screen.py`](../../../../../../../../tools/configuration_screen.py) and [`tools/budget_figures.py`](../../../../../../../../tools/budget_figures.py) from the inputs of the register, at the working reference, when this record is written: the script that writes it stops if they differ from the figures above.
-- The arithmetic of the symmetry is repeated from the assumptions named. The centre of a full row is a tenth of the aisle width off the plane of symmetry whatever the width of the seats.
+- The lateral passenger moment is the sum of passenger mass times signed seat-centre offset. Dividing that moment by the loaded aircraft mass gives the illustrative change in lateral centre of gravity.
 - `tools/knot_check.py` passes on the register with the ruling: it is complete, the KNOT is open, and no option has changed state.
 - The five analyses of the register pass the check of their tools unchanged.
 
