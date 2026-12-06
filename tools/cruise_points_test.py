@@ -1,4 +1,4 @@
-# Generated 2026-11-16 - cruise_points_test.py (0.3.0)
+# Generated 2026-12-01 - cruise_points_test.py (0.3.1, amended in review on 2026-12-05)
 """Tests of tools/cruise_points.py on the cruise-point screening of the eWTW. Run from the repository root:
 
     python3 tools/cruise_points_test.py
@@ -59,8 +59,8 @@ class CruisePoints(unittest.TestCase):
     def test_committed_analysis_passes_and_its_readme_is_current(self):
         bad, lines = cp.run(CRP, REG, "check")
         self.assertEqual(bad, [])
-        self.assertEqual(lines[0], "CRP-EWTW-CRZ-001 0.3.0 for KNOT-EWTW-CRZ-001: 4 points on 3 missions of MSN-EWTW-NRG-001 0.3.0; "
-                                   "29 figures, 6 of them assumptions; rule failures: none")
+        self.assertEqual(lines[0], "CRP-EWTW-CRZ-001 0.3.1 for KNOT-EWTW-CRZ-001: 4 points on 3 missions of MSN-EWTW-NRG-001 0.3.0; "
+                                   "30 figures, 7 of them assumptions; rule failures: none")
 
     def test_standard_atmosphere_matches_its_table(self):
         for feet, kelvin, hpa in ((0, 288.15, 1013.25), (8000, 272.30, 752.6), (25000, 238.62, 376.0), (35000, 218.81, 238.4), (41000, 216.65, 178.7)):
@@ -102,8 +102,14 @@ class CruisePoints(unittest.TestCase):
         rows, _ = self.rows()
         self.assertAlmostEqual(rows["P2"]["cruise"], G * 185.2 / (15 * 0.85 * 0.90) / 1000, places=6)       # 0.158 kW/kg
         self.assertAlmostEqual(rows["P4"]["cruise"], G * rows["P4"]["tas"] / (15 * 0.76 * 0.90) / 1000, places=6)
-        self.assertGreater(rows["P4"]["cruise"], rows["P4"]["takeoff"], "at the jet point the cruise asks more than the nominal take-off power")
+        self.assertGreater(rows["P4"]["cruise"], rows["P4"]["takeoff"], "at the jet point the cruise asks more than the nominal take-off power, read at the terminals")
         self.assertLess(rows["P1"]["cruise"], rows["P1"]["takeoff"])
+        self.assertAlmostEqual(rows["P4"]["propulsors"], G * rows["P4"]["tas"] / (15 * 0.76) / 1000, places=6)      # what the propulsors receive: no electric chain
+        self.assertLess(rows["P4"]["propulsors"], rows["P4"]["takeoff"], "read at the propulsors, the take-off asks more than the cruise at the jet point too")
+        self.assertEqual(cp.on_each_boundary(rows["P4"]), (rows["P4"]["propulsors"], rows["P4"]["cruise"], rows["P4"]["turbines"]))
+        _, lines = cp.run(self.crp, self.reg)
+        row = next(l for l in lines if l.startswith("| `P4` | 0.221 |"))                                             # the take-off figure read on each boundary in turn
+        self.assertEqual([x.strip() for x in row.strip("|").split("|")][4:], ["99%", "111%", "114%"])
 
     def test_published_point_by_hand(self):
         q = self.rows()[0]["P2"]["published"]
@@ -112,6 +118,9 @@ class CruisePoints(unittest.TestCase):
         self.assertAlmostEqual(q["product"], G * 185.2 / (1000 * q["per_kg"]), places=6)                     # 9.1
         self.assertAlmostEqual(q["model"], G * 185.2 / (15 * 0.85) / 1000, places=6)                         # 0.142 kW/kg, no electric chain
         self.assertAlmostEqual(q["cruise"], q["per_kg"] / 0.90, places=6)
+        self.assertEqual([f"{x / 0.20:.0%}" for x in (q["per_kg"], q["cruise"], q["cruise"] / 0.97)], ["100%", "111%", "114%"])
+        _, lines = cp.run(self.crp, self.reg)
+        self.assertTrue(any("0.221 kW/kg at the terminals of the generators: 100%, 111% or 114% of the nominal take-off power" in l for l in lines))
 
     def test_air_flow_of_a_gas_turbine_by_hand(self):
         self.assertAlmostEqual(cp.air_flow(288.15, 101325.0, 0.0), 1.0, places=9)                             # sea level at rest
@@ -129,12 +138,20 @@ class CruisePoints(unittest.TestCase):
     def test_cruise_power_referred_to_sea_level_by_hand(self):
         rows, _ = self.rows()
         for key, low in (("P1", 1.0), ("P2", 1.5), ("P3", 1.7), ("P4", 2.8)):
-            self.assertGreater(rows[key]["cruise"] / rows[key]["air"] / rows[key]["takeoff"], low, f"{key}: the cruise referred to sea level is above the take-off power")
+            self.assertGreater(rows[key]["cruise"] / rows[key]["air"] / rows[key]["takeoff"], low, f"{key}: the cruise referred to sea level is above the take-off power, read at the terminals")
+        self.assertLess(rows["P1"]["propulsors"] / rows["P1"]["air"] / rows["P1"]["takeoff"], 1.0, "P1: read at the propulsors, the take-off asks more of the gas turbines than the cruise")
         _, lines = cp.run(self.crp, self.reg)
         row = next(l for l in lines if l.startswith("| `P2` | 50% |"))
         mass = rows["P2"]["flights"]["L"]["mass"]
+        self.assertAlmostEqual(rows["P2"]["turbines"], rows["P2"]["cruise"] / 0.97, places=9)                          # the shafts carry the generator loss
+        self.assertAlmostEqual(rows["P2"]["propulsors"], rows["P2"]["cruise"] * 0.90, places=9)                        # the propulsors receive what the chain leaves
+        by_hand = [G * 185.2 / (15 * 0.85) / 1000 * x / rows["P2"]["air"] / 0.20 for x in (1, 1 / 0.90, 1 / 0.90 / 0.97)]   # 0.142 kW/kg at the propulsors, then each boundary upstream
+        self.assertEqual([f"{x:.0%}" for x in by_hand], ["142%", "158%", "163%"])
         self.assertEqual([x.strip() for x in row.strip("|").split("|")][2:],
-                         [f"{rows['P2']['cruise'] * mass / 1000:.1f}", f"{rows['P2']['cruise'] * mass / 1000 / rows['P2']['air']:.1f}", "158%"])
+                         [f"{rows['P2']['cruise'] * mass / 1000:.1f}", f"{rows['P2']['cruise'] / 0.97 * mass / 1000:.1f}",
+                          f"{rows['P2']['cruise'] / 0.97 * mass / 1000 / rows['P2']['air']:.1f}", "142%", "158%", "163%"])
+        row = next(l for l in lines if l.startswith("| `P1` | 56% |"))
+        self.assertEqual([x.strip() for x in row.strip("|").split("|")][5:], ["98%", "109%", "112%"])                 # at the slowest point one reading is below the take-off
         self.assertAlmostEqual(rows["P2"]["published"]["sea_level_shp"], 7894 / rows["P2"]["air"], places=6)   # 15,700 shp
         self.assertAlmostEqual(rows["P2"]["published"]["sea_level_shp"] / 9160, 1.72, delta=0.01)
 
@@ -145,6 +162,18 @@ class CruisePoints(unittest.TestCase):
         self.fails("gas_turbine: the rule is `corrected-flow`, an assumption with a note")
         self.edit(lambda a: a.pop("gas_turbine"))
         self.fails("missing section gas_turbine")
+
+    def test_generator_efficiency_is_declared(self):
+        self.edit(lambda a: a["gas_turbine"].pop("generator_efficiency"))
+        self.fails("gas_turbine: generator_efficiency is a figure between 0 and 1, from the shaft to the terminals")
+        self.edit(lambda a: a["gas_turbine"].update(generator_efficiency={"value": 1.2, "basis": "assumption"}))
+        self.fails("gas_turbine: generator_efficiency is a figure between 0 and 1, from the shaft to the terminals")
+
+    def test_generator_efficiency_is_counted_among_the_figures(self):
+        a = yaml.safe_load(self.path.read_text(encoding="utf-8"))["analysis"]
+        self.assertEqual(sum(1 for x in cp.figures(a) if x is a["gas_turbine"]["generator_efficiency"]), 1)
+        self.edit(lambda a: a["gas_turbine"]["generator_efficiency"].update(basis="source", ref="Test"))             # one assumption fewer, the same count of figures
+        self.assertIn("30 figures, 6 of them assumptions", cp.run(self.crp, self.reg)[1][0])
 
     # the carbon dioxide metric against the minimum objective
     def test_carbon_dioxide_metric_by_hand(self):
