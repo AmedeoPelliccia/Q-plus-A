@@ -138,6 +138,8 @@ knot:
     evidence_refs:
     - view: EBS
       ref: 000_General/evidence/KNOT-EWTW-PRP-001_propulsion-chain_2026-11-14.md
+    - view: EBS
+      ref: 000_General/evidence/KNOT-EWTW-PRP-001_propeller-at-the-cruise-point_2026-12-01.md
   - knu_id: KNU-EWTW-PRP-001-03
     title: Efficiency and heat chain
     knu_class: ANALYSIS_PACKAGE
@@ -166,6 +168,10 @@ knot:
       ref: 000_General/evidence/KNOT-EWTW-PRP-001_propulsion-chain_2026-11-14.md
     - view: EBS
       ref: 000_General/evidence/KNOT-EWTW-CRZ-001_objective-and-premises_2026-11-18.md
+    - view: EBS
+      ref: 000_General/evidence/KNOT-EWTW-PRP-001_propeller-at-the-cruise-point_2026-12-01.md
+    - view: EBS
+      ref: 000_General/evidence/KNOT-EWTW-PRP-001_mass-efficiency-and-heat-of-the-chain_2026-12-01.md
   - knu_id: KNU-EWTW-PRP-001-04
     title: Propulsion failure cases
     knu_class: ANALYSIS_PACKAGE

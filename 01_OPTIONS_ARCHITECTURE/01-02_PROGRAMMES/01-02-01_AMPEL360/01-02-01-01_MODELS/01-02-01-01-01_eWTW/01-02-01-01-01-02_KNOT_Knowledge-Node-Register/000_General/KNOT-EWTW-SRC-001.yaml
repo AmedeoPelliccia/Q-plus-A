@@ -161,6 +161,8 @@ knot:
     evidence_refs:
     - view: EBS
       ref: 000_General/evidence/KNOT-EWTW-SRC-001_sources-and-storage_2026-11-14.md
+    - view: EBS
+      ref: 000_General/evidence/KNOT-EWTW-PRP-001_mass-efficiency-and-heat-of-the-chain_2026-12-01.md
   - knu_id: KNU-EWTW-SRC-001-03
     title: Distribution architecture
     knu_class: ANALYSIS_PACKAGE

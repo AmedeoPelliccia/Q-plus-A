@@ -116,6 +116,8 @@ knot:
       ref: 000_General/evidence/KNOT-EWTW-WNG-001_wings-and-span-limits_2026-11-17.md
     - view: EBS
       ref: 000_General/evidence/KNOT-EWTW-WNG-001_wings-in-service-and-propellers_2026-11-18.md
+    - view: EBS
+      ref: 000_General/evidence/KNOT-EWTW-AER-001_propeller-aircraft-drag-and-braced-wings_2026-12-01.md
   - knu_id: KNU-EWTW-WNG-001-02
     title: 'Wing area and span by cruise point'
     knu_class: ANALYSIS_PACKAGE

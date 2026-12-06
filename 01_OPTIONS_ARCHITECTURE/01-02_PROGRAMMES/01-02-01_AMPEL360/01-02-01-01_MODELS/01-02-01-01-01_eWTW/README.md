@@ -19,8 +19,8 @@ standard_scope: governance
 | Size class | 100 passengers, kept by ruling R2 of [`KNOT-EWTW-NRG-001`][KNOT-REG] ([SBS README][SBS] §6) |
 | Propulsion posture | Conventional fuel in a thermal machine that generates electricity, with or without a propulsion battery. Batteries alone are excluded since ruling R2 of 2026-11-14, until a demonstrated pack closes the requirement mission. No hydrogen on board — liquid hydrogen is allocated to the [BWB-Q100][BWB] (architecture authority, 2026-11-07). The chain itself is open (`KNOT-EWTW-PRP-001`) |
 | Status | **DRAFT** — concept definition; every identifier `PLANNED`; not a design baseline |
-| Version | 0.3.40 |
-| Date | 2026-12-01 |
+| Version | 0.3.42 |
+| Date | 2026-12-04 |
 | Owner | Amedeo Pelliccia — GQAOA |
 | Lifecycle stage | `LC-A` Conceptual Design, per `02_LIFECYCLE_MODEL` v0.7.1 rev. I — see [§6](#6-lifecycle-baselines-and-the-path-to-first-release) |
 | Conventions | [`AMPEL360-PBS-PN-CM-001`][CM-001] Issue 2 · [`AMPEL360-SBS-ID-CM-002`][CM-002] |
@@ -401,7 +401,7 @@ python3 complete_PBS-053-200.py --root .                        # plan only, no 
 
 Every identifier, taxonomy address and link on this page was resolved against `main` at `e212e121` for revision 0.3.0.
 
-The KNOT register and the architecture relations are verified with their own commands, given in the [register][KNOT-REG] and in the [relations node][REL]: `tools/knot_check.py` and `tools/relations_project.py`, each with its tests. The [essential load analysis][ELA] of `KNOT-EWTW-ESS-001` is checked by `tools/essential_loads.py`, and the [candidate missions][MSN] of `KNOT-EWTW-NRG-001` by `tools/mission_closure.py`. The [screening of the configurations][CFG] of `KNOT-EWTW-AER-001` is checked by `tools/configuration_screen.py`, and the [turbogenerator figures][TGF] of `KNOT-EWTW-GEN-001` by `tools/turbogenerator_figures.py`.
+The KNOT register and the architecture relations are verified with their own commands, given in the [register][KNOT-REG] and in the [relations node][REL]: `tools/knot_check.py` and `tools/relations_project.py`, each with its tests. The [essential load analysis][ELA] of `KNOT-EWTW-ESS-001` is checked by `tools/essential_loads.py`, and the [candidate missions][MSN] of `KNOT-EWTW-NRG-001` by `tools/mission_closure.py`. The [screening of the configurations][CFG] of `KNOT-EWTW-AER-001` is checked by `tools/configuration_screen.py`, and the [turbogenerator figures][TGF] of `KNOT-EWTW-GEN-001` by `tools/turbogenerator_figures.py`. The [figures of the first budget][FIG] of `KNOT-EWTW-CRZ-001` are drawn and checked by `tools/budget_figures.py`.
 
 ---
 
@@ -454,6 +454,8 @@ The KNOT register and the architecture relations are verified with their own com
 | 0.3.38 | 2026-11-28 | Research on actuation and utility power returned and reviewed (KNOT register 0.11.31): on the transports read electric actuation stands beside hydraulics; the only primary surfaces in service on electromechanical actuators are two spoiler pairs of the 787; two transports brake electrically and none of the class retracts its gear electrically. The author admitted a worksheet of class D for sensitivities, with `L10` and `E04` unchanged, and the cross-check of one report into the evidence. `KNOT-EWTW-ACT-001` has twelve mandatory criteria and one tradable proposed; its first KNU is pending review and the other two are in progress. The technology of each function stays open; no KNOT changes state |
 | 0.3.39 | 2026-11-30 | The ruling on documents with a notice applied to what the model already held (KNOT register 0.11.32): three values of the configuration analysis taken from revision 24 of the Embraer 190 manual stand open; revision 20 and the manual of the E2 are marked notice to be verified. No number changes. Amended in review on 2026-11-30: the configuration analysis, 0.2.1, takes the length of the Embraer 190, the span and area of the E2 and the cabin width from admissible public sources; the seat pitch, the Mach and the reserve of the charts and the usable fuel of the E190-E2 stay open (KNOT register 0.11.32) |
 | 0.3.40 | 2026-12-01 | Boundary of the cruise power corrected (KNOT register 0.11.33): what the screening called the power of the gas turbines was the power at the terminals of the generators. At the working reference, 31,000 ft and 360 kt, 5.634 MW at the terminals and 5.808 MW at the shafts, 3.1 % more. Referred to sea level, the 5.808 MW ask 13.19 to 13.22 MW of maximum rated power by the two published tables at 30,000 ft and 350 kt, their nearest point; 13.56 to 13.60 MW when that is carried to 31,000 ft and 360 kt by the shape of the rule, a hypothesis; and 14.61 MW by the rule alone at 31,000 ft and 360 kt. Fuel, margin and metric do not change; the boundary of the take-off power stays open. Amended in review on 2026-12-05: each power referred to sea level names its flight condition, and the cruise is said to size the gas turbines by reading of the take-off figure, on each of the three at the working reference and on two of the three at the slowest candidate point |
+| 0.3.41 | 2026-12-01 | Research on drag, the propeller and the electrical chain returned and reviewed (KNOT register 0.11.34): no comparator read at Mach 0.6 or above reaches the propeller efficiency of the screening; a second published model of the ATR 72 disagrees with the drag comparator by more than its stress; the one turboprop of the class converted to a full turboelectric chain is heavier than the stress of the mass line, on a narrower boundary; the heat of the chain has no line. No scenario changes and no KNOT changes state |
+| 0.3.42 | 2026-12-04 | Figures of the first budget (KNOT register 0.11.35): the stresses of five lines beside the published values read, the fold method with the range of its data, the mass of heat rejection and the power at four boundaries, drawn and checked by `tools/budget_figures.py` |
 
 [SBS]: 01-02-01-01-01-01_SBS_System-Breakdown-Structure/
 [CM-001]: 01-02-01-01-01-01_SBS_System-Breakdown-Structure/01-02-01-01-01-01-01_PBS_Product-Breakdown-Structure/AMPEL360-PBS-PN-CM-001_Assembly-Station-and-Part-Number-Breakdown.md
@@ -491,6 +493,7 @@ The KNOT register and the architecture relations are verified with their own com
 [ELA]: 01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/ELA-EWTW-ESS-001/README.md
 [CFG]: 01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/CFG-EWTW-AER-001/README.md
 [TGF]: 01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/TGF-EWTW-GEN-001/README.md
+[FIG]: 01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/FIG-EWTW-CRZ-001/README.md
 [LCM]: ../../../../../02_LIFECYCLE_MODEL/README.md
 [CGR]: ../../../../../02_LIFECYCLE_MODEL/C-GROWTH-METHOD-SPEC.md
 [VAL]: ../../../../../tools/sbs_validate.py

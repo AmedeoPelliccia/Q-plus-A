@@ -106,6 +106,8 @@ knot:
       ref: 000_General/evidence/KNOT-EWTW-CRZ-001_objective-and-premises_2026-11-18.md
     - view: EBS
       ref: 000_General/evidence/KNOT-EWTW-AER-001_easa-co2-database_2026-11-18.md
+    - view: EBS
+      ref: 000_General/evidence/KNOT-EWTW-AER-001_propeller-aircraft-drag-and-braced-wings_2026-12-01.md
   - knu_id: KNU-EWTW-AER-001-02
     title: 'Polar of the eWTW in the screening'
     knu_class: ANALYSIS_PACKAGE
