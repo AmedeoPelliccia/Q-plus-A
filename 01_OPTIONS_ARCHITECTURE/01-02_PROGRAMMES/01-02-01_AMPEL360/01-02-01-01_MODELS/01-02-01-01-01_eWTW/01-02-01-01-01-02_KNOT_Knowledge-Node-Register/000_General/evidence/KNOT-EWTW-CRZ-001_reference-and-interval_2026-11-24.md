@@ -56,12 +56,14 @@ Each line changes one thing on the aircraft of the proposal, with the baskets of
 
 ## Two measures proposed for the section, not approved
 
-The first note proposes a measure for each purpose of the wide tube. They belong to `KNOT-EWTW-FUS-001` and wait for its criteria.
+The first note proposed two measures for `KNOT-EWTW-FUS-001` on 2026-11-24. Only the seat-width measure still awaits a decision.
+
+*Note of 2026-12-06, on [ruling R1](KNOT-EWTW-FUS-001_ruling-R1_2026-12-06.md) of `KNOT-EWTW-FUS-001`.* The second purpose is withdrawn, and with it the measure proposed for it: liquid hydrogen stays with the BWB-Q100. The seating is four abreast, two and two, so no passenger sits between two others. The measure proposed for comfort stays a proposal. It was taken from the seat of the cabin of five abreast; whether a cabin of four abreast gives it depends on the cabin width, which is open.
 
 | Purpose | Proposed | Remark of the reviewer |
 |---|---|---|
 | Comfort | At least 470 mm between lowered armrests in each of the 100 seats | It is the seat of an aircraft in service with this cabin width, so the section of five abreast meets it by construction. Width alone does not see that two and three puts 20 passengers of 100 in a middle seat |
-| Ground for hydrogen tanks | Room for a cylinder of 2.90 m by 5.00 m, with the 100 seats kept | Such an envelope holds 1.3 to 1.8 t of liquid hydrogen, by wall thickness and heads. The fuel of the requirement mission is worth 1.9 t at equal energy with the baskets and 2.6 t at nominal values. With 21.2 m of cabin in 32.4 m of fuselage no volume of full section is 5 m long: it is the stretch of a derivative. On this aircraft the diameter is what can be verified |
+| Ground for hydrogen tanks | **Withdrawn by fuselage ruling R1 on 2026-12-06.** The original proposal was room for a cylinder of 2.90 m by 5.00 m, with the 100 seats kept | Such an envelope holds 1.3 to 1.8 t of liquid hydrogen, by wall thickness and heads. The fuel of the requirement mission is worth 1.9 t at equal energy with the baskets and 2.6 t at nominal values. With 21.2 m of cabin in 32.4 m of fuselage no volume of full section is 5 m long: it is the stretch of a derivative. On this aircraft the diameter is what can be verified |
 
 ## The interval of criterion M5: a method, proposed
 

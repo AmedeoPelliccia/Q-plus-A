@@ -188,6 +188,10 @@ knot:
     ref:
       view: EBS
       ref: 000_General/evidence/KNOT-EWTW-CRZ-001_ruling-R2_2026-11-24.md
+  - text: 'the seating of the working reference of ruling R2, five abreast, is superseded by ruling R1 of KNOT-EWTW-FUS-001, of 2026-12-06, which fixes four abreast, two and two; no cabin width is taken in its place, and the figures computed on the reference are those of five abreast until they are computed again; its cruise point and its wing stand'
+    ref:
+      view: EBS
+      ref: 000_General/evidence/KNOT-EWTW-FUS-001_ruling-R1_2026-12-06.md
   couplings:
   - knot: KNOT-EWTW-WNG-001
     note: 'the wing loading follows the cruise point, and the lift-to-drag ratio at a cruise point follows the wing; the two are sized together'
