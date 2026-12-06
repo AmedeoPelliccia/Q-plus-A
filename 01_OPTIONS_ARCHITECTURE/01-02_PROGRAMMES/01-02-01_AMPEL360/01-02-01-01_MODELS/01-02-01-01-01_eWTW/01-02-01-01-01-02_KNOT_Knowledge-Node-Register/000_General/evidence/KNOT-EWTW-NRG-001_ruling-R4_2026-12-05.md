@@ -119,7 +119,7 @@ On A5: the column of that cell is headed *Meanwhile*. The note of the reviewer c
 - It scores and excludes no option, and it changes the state of no KNOT and of no KNU. `KNOT-EWTW-NRG-001` stays deferred to `KNOT-EWTW-STO-001` by ruling R3.
 - It fixes no number of propulsors, of motors or of turbogenerators, and no rating. Those are the questions of `KNOT-EWTW-PRP-001` and of `KNOT-EWTW-GEN-001`.
 - It does not change the coefficient, and it does not make it more than an assumption.
-- It does not settle whether a battery takes the take-off peak. By the convention, at first order, the take-off is the larger demand of the gas turbines at the slowest candidate cruise point and the cruise at the three others.
+- It does not settle whether a battery takes the take-off peak. By the convention, at first order, the take-off is the larger demand of the gas turbines at the slowest candidate cruise point and the cruise at the three others; for the generators and the motors the take-off is the larger demand at every point.
 - It approves no criterion and sets no readiness level.
 
 ## Checked before recording
