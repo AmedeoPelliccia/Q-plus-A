@@ -7,7 +7,7 @@ knot:
   raised_at: null
   question: 'Which cross-section and which length does the fuselage have, and what cabin area do they give for 100 passengers?'
   context: >-
-    The eWTW is named for a wide tube and a wing. On 2026-11-16 the authority stated what the wide tube is for: more comfort, and the ground for an architecture better suited to tanks of liquid hydrogen. The aircraft stays far from a blended wing body, and this model carries no hydrogen (ruling R1 of KNOT-EWTW-NRG-001). Neither purpose has a value on record: no measure of comfort, and no tank to make room for. No record defines the wide tube: there is no cross-section, no cabin layout and no length. The only envelope on record is that of the aft fuselage, which its own model request calls a concept assumption. Three analyses wait for these dimensions. The drag of the aircraft depends on the wetted area of the fuselage. The carbon dioxide metric of ICAO divides the fuel for each kilometre of cruise by the area of the cabin to the power 0.24, and the screening assumes that area between 60 and 95 m². The energy-carrier bay has no volume on record. A wider tube has more wetted area and more frontal area for the same seats, unless it is shorter or carries lift; whether it gains is to be shown by a drag polar and not assumed. The north star is fuel, which a wider tube costs on a model that carries no hydrogen, while the carbon dioxide metric gives some credit for cabin area. This KNOT records the dimensions each option gives. It does not choose between the tube, the lifting body and the blended body before those dimensions and the polar exist.
+    The eWTW is named for a wide tube and a wing. On 2026-11-16 the authority stated what the wide tube is for: more comfort, and the ground for an architecture better suited to tanks of liquid hydrogen. On 2026-12-06 it withdrew the second purpose and fixed the seating (ruling R1): liquid hydrogen stays with the BWB-Q100, and the cabin seats its 100 passengers four abreast, two and two, with one aisle. The aircraft stays far from a blended wing body, and this model carries no hydrogen (ruling R1 of KNOT-EWTW-NRG-001). Comfort has a measure proposed and none approved. No record defines the wide tube: there is no cross-section, no cabin width and no length. The only envelope on record is that of the aft fuselage, which its own model request calls a concept assumption. Three analyses wait for these dimensions. The drag of the aircraft depends on the wetted area of the fuselage. The carbon dioxide metric of ICAO divides the fuel for each kilometre of cruise by the area of the cabin to the power 0.24, and the screening assumes that area between 60 and 95 m². The energy-carrier bay has no volume on record. A wider tube has more wetted area and more frontal area for the same seats, unless it is shorter or carries lift; whether it gains is to be shown by a drag polar and not assumed. The north star is fuel, which a wider tube costs on a model that carries no hydrogen, while the carbon dioxide metric gives some credit for cabin area. This KNOT records the dimensions each option gives. It does not choose between the tube, the lifting body and the blended body before those dimensions and the polar exist.
   effectivity:
   - model: eWTW
     variants: []
@@ -50,7 +50,7 @@ knot:
     ref:
       view: EBS
       ref: 000_General/evidence/CFG-EWTW-AER-001/README.md
-  - text: 'the widths read at a manufacturer are 2.74 m for four seats abreast, 3.28 m for five and 3.63 m for six; two aisles start at seven abreast and are not found to pay below about 180 seats, so the wide tube at 100 seats is of five or six abreast with one aisle'
+  - text: 'the widths read at a manufacturer are 2.74 m for four seats abreast, 3.28 m for five and 3.63 m for six; two aisles start at seven abreast and are not found to pay below about 180 seats, so the wide tube at 100 seats is of five or six abreast with one aisle. Note of 2026-12-06, on ruling R1: the cabin is four abreast, two and two, so neither is taken; a cabin wider than 2.74 m for four abreast is a case that no record sizes'
     ref:
       view: EBS
       ref: 000_General/evidence/KNOT-EWTW-FUS-001_wide-sections-and-hydrogen-tanks_2026-11-18.md
@@ -78,7 +78,7 @@ knot:
     ref:
       view: model
       ref: README identity table, row Class
-  - text: 'the wide tube is meant for more comfort and as the ground for an architecture better suited to tanks of liquid hydrogen; no record gives a measure of comfort or a tank to make room for'
+  - text: 'the wide tube is meant for more comfort and as the ground for an architecture better suited to tanks of liquid hydrogen; no record gives a measure of comfort or a tank to make room for. Note of 2026-12-06, on ruling R1: the second purpose is withdrawn, and liquid hydrogen stays with the BWB-Q100; comfort stays, with a measure proposed on 2026-11-24, 470 mm between lowered armrests, and none approved'
     ref:
       view: EBS
       ref: 000_General/evidence/KNOT-EWTW-NRG-001_ruling-R1-completion_2026-11-14.md
@@ -90,16 +90,51 @@ knot:
     ref:
       view: EBS
       ref: 000_General/evidence/MSN-EWTW-NRG-001/README.md
-  - text: 'working reference of ruling R2 of KNOT-EWTW-CRZ-001, of 2026-11-24, taken as an assumption: five abreast, two and three, in a cabin 3.28 m wide; the section is not chosen, and the measures proposed for its two purposes are not approved'
+  - text: 'working reference of ruling R2 of KNOT-EWTW-CRZ-001, of 2026-11-24, taken as an assumption: five abreast, two and three, in a cabin 3.28 m wide; the section is not chosen, and the measures proposed for its two purposes are not approved. Note of 2026-12-06, on ruling R1: the seating of this reference, two and three, is superseded by four abreast, two and two; no cabin width is taken in its place, and the figures computed on the reference are those of five abreast until they are computed again'
     ref:
       view: EBS
       ref: 000_General/evidence/KNOT-EWTW-CRZ-001_ruling-R2_2026-11-24.md
+  - text: 'by ruling R1 of 2026-12-06 the cabin seats 100 passengers four abreast, two and two, with one aisle: 25 rows; of the sections screened only that of four abreast, in the cabin of the reference type, 2.74 m wide, has this seating; the three options were written before it, and with four abreast a wider tube is not shorter for the same seats'
+    ref:
+      view: EBS
+      ref: 000_General/evidence/KNOT-EWTW-FUS-001_ruling-R1_2026-12-06.md
   couplings:
   - knot: KNOT-EWTW-WNG-001
     note: 'a section that carries lift changes the wing the aircraft needs; the two are sized together'
   - knot: KNOT-EWTW-DAT-001
     note: 'the frame and the envelope of record of the fuselage stations take their values from the section chosen here'
-  rulings: []
+  rulings:
+  - id: R1
+    date: '2026-12-06'
+    authority: AM.PEL — architecture authority
+    statement: 'Two decisions. One: the 100-passenger eWTW cabin shall use a single-aisle, four-abreast seating arrangement, with two seats on each side of the aisle. Cabin width and fuselage cross-section remain open for selection. Two: liquid hydrogen stays with the BWB-Q100, as ruling R1 of KNOT-EWTW-NRG-001 allocated it, and the ground for an architecture better suited to tanks of liquid hydrogen is no longer a purpose of the wide tube of the eWTW'
+    effect: 'the seating is fixed at four abreast, two and two, with one aisle; five and six abreast and two aisles leave the scope; no option is scored or excluded, and the cabin width and the cross-section stay open; of the two purposes stated on 2026-11-16 comfort stays, and the measure proposed for the ground for hydrogen tanks is withdrawn; the seating of the working reference of ruling R2 of KNOT-EWTW-CRZ-001 is superseded, and the figures computed on it stay those of five abreast until they are computed again'
+    rationale: 'Neither decision is the result of a scoring: the KNOT has no approved criterion, so no option is retained or rejected (rule 5 of CM-004). The seating is a decision of the authority on the product. The authority was not convinced by two and three, the seating of the working reference, asked which aircraft in service are so arranged and what the arrangement does to the symmetry of the aircraft, and chose two and two. With two and three, 20 passengers of 100 sit between two others; with two and two each passenger has a window or the aisle. The screening does not separate the two: with the same wing and the baskets of 2037, four abreast stands 27.1 % below the new-type level with 3,564 kg of fuel on the scoring mission and five abreast 27.2 % with 3,521 kg, inside the error of a fuselage formula that has no term for the pressure load of a wider shell. The second decision confirms the allocation of ruling R1 of KNOT-EWTW-NRG-001 and takes from the section the purpose that looked beyond it. No record sizes a tank for this airframe; the measure proposed on 2026-11-24, room for a cylinder of 2.90 m by 5.00 m, was not approved, and its diameter is more than the cabin width of four abreast on record, 2.74 m. The cabin width and the cross-section stay open because comfort, the purpose that stays, has a measure proposed and none approved. The texts of the second decision, of the effect and of this rationale were drafted by the reviewer from the words of the authority and from the reading of a second reader'
+    rationale_recorded: '2026-12-06'
+    evidence:
+    - view: EBS
+      ref: 000_General/evidence/KNOT-EWTW-FUS-001_ruling-R1_2026-12-06.md
+    - view: EBS
+      ref: 000_General/evidence/KNOT-EWTW-CRZ-001_reference-and-interval_2026-11-24.md
+    - view: EBS
+      ref: 000_General/evidence/CFG-EWTW-AER-001/README.md
+    - view: EBS
+      ref: 000_General/evidence/KNOT-EWTW-FUS-001_wide-sections-and-hydrogen-tanks_2026-11-18.md
+    - view: EBS
+      ref: 000_General/evidence/KNOT-EWTW-NRG-001_ruling-R1-completion_2026-11-14.md
+    waiver: null
+    state: COMPLETE
+    effectivity:
+    - model: eWTW
+      variants: []
+      from_baseline: null
+    effects:
+    - view: ReqBS
+      action: create
+      ref: null
+      description: 'Cabin of the eWTW: 100 passengers seated four abreast, two and two, with one aisle'
+    embodied_in: []
+    record: '000_General/evidence/KNOT-EWTW-FUS-001_ruling-R1_2026-12-06.md — PR #92, ratified by its merge'
   reopen_if: []
   knus:
   - knu_id: KNU-EWTW-FUS-001-01
@@ -156,7 +191,7 @@ knot:
   - knu_id: KNU-EWTW-FUS-001-03
     title: 'Decision criteria and maturity thresholds'
     knu_class: REQUIREMENT_SET
-    description: 'Criteria in order, with the north-star criterion of rule 19, and the maturity the decision requires. The two purposes the authority states for the wide tube, comfort and the ground for tanks of liquid hydrogen, are candidates for mandatory criteria; each needs a measure and a value'
+    description: 'Criteria in order, with the north-star criterion of rule 19, and the maturity the decision requires. Comfort, the purpose of the wide tube that stays after ruling R1, is a candidate for a mandatory criterion and needs a measure and a value; the ground for tanks of liquid hydrogen, the other purpose stated on 2026-11-16, was withdrawn by that ruling'
     research_brief: null
     serves: []
     outputs:

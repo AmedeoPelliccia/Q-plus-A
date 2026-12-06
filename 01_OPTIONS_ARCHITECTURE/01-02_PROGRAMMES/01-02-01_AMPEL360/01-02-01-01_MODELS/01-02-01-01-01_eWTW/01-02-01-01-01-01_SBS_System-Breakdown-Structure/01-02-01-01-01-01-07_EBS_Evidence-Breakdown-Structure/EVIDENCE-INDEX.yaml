@@ -326,6 +326,7 @@ rows:
     citedBy:
       - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRZ-001.yaml
       - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/KNOT-EWTW-CRZ-001_ruling-R2_2026-11-24.md
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/053_Fuselage/KNOT-EWTW-FUS-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-FUS-001
@@ -698,6 +699,7 @@ rows:
       by the merge of the pull request that carries it.
     citedBy:
       - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-NRG-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/053_Fuselage/KNOT-EWTW-FUS-001.yaml
 
   - class: ratified-act-or-convention
     subject: KNOT-EWTW-NRG-001
@@ -728,6 +730,22 @@ rows:
       - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/MSN-EWTW-NRG-001/README.md
       - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/CRP-EWTW-CRZ-001/README.md
       - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/TGF-EWTW-GEN-001/README.md
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/README.md
+
+  - class: ratified-act-or-convention
+    subject: KNOT-EWTW-FUS-001
+    path: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/KNOT-EWTW-FUS-001_ruling-R1_2026-12-06.md
+    status: on-disk
+    note: >
+      Decision record of ruling R1 of the fuselage, of 2026-12-06, by the architecture authority:
+      the cabin seats 100 passengers four abreast, two and two, with one aisle, and the cabin
+      width and the cross-section stay open; liquid hydrogen stays with the BWB-Q100, and the
+      ground for tanks of liquid hydrogen is no longer a purpose of the wide tube. No option
+      scored or excluded. Ratified by the merge of the pull request that carries it.
+    citedBy:
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/053_Fuselage/KNOT-EWTW-FUS-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRZ-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/KNOT-EWTW-CRZ-001_reference-and-interval_2026-11-24.md
       - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/README.md
 
   - class: analysis-or-test-record

@@ -58,6 +58,8 @@ Each line changes one thing on the aircraft of the proposal, with the baskets of
 
 The first note proposes a measure for each purpose of the wide tube. They belong to `KNOT-EWTW-FUS-001` and wait for its criteria.
 
+*Note of 2026-12-06, on [ruling R1](KNOT-EWTW-FUS-001_ruling-R1_2026-12-06.md) of `KNOT-EWTW-FUS-001`.* The second purpose is withdrawn, and with it the measure proposed for it: liquid hydrogen stays with the BWB-Q100. The seating is four abreast, two and two, so no passenger sits between two others. The measure proposed for comfort stays a proposal. It was taken from the seat of the cabin of five abreast; whether a cabin of four abreast gives it depends on the cabin width, which is open.
+
 | Purpose | Proposed | Remark of the reviewer |
 |---|---|---|
 | Comfort | At least 470 mm between lowered armrests in each of the 100 seats | It is the seat of an aircraft in service with this cabin width, so the section of five abreast meets it by construction. Width alone does not see that two and three puts 20 passengers of 100 in a middle seat |
