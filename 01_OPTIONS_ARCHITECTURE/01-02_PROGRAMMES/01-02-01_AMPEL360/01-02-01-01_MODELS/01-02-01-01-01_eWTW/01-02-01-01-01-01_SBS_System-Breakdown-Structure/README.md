@@ -34,6 +34,7 @@ The SBS is the controlled decomposition layer used to organize the aircraft prod
 - interface and installation breakdown;
 - requirements breakdown;
 - technical performance measurement.
+- technical publications breakdown
 
 This structure is intended to support deterministic architecture development, certification-oriented traceability, technical-publication readiness, and future S1000D / CSDB mapping.
 
