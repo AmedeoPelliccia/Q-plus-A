@@ -1,0 +1,140 @@
+# KNOT record — AMPEL360-KNOT-CM-004 Issue 1 (proposed)
+knot:
+  knot_id: KNOT-EWTW-WVP-001
+  title: Vertical position of the wing
+  kind: decision-anchor
+  taxonomy: ['053', '057']
+  raised_at: null
+  question: 'Where does the wing meet the fuselage: low, with its box under the cabin floor, or high, with its box above the cabin?'
+  context: >-
+    No record says where the wing of the eWTW meets its fuselage. KNOT-EWTW-WNG-001 asks the span, the aspect ratio and the area of the wing, and the working reference of ruling R2 of KNOT-EWTW-CRZ-001 gives a span of about 40 m in flight; neither says whether the wing box crosses the fuselage under the cabin floor or above the cabin. Meanwhile the model has declared an unpressurised pack bay in a wing-to-fuselage fairing that it calls a belly fairing, and a wheelwell of the main landing gear in the centre fuselage; the fuselage subjects of its taxonomy were redistributed from the chapter 53 breakdown of one family of aircraft; and its mission screening keeps the airframe of a reference type. The height of the wing sets what other open decisions wait for: the length of a main gear leg that the wing carries, and with it the comparison between a gear on the wing and a gear on the fuselage; the clearance from the ground of propulsors and of turbogenerators carried on the wing; where the wing-to-fuselage fairing sits, with what the model places in it; how the wing box and the cabin share the cross-section; and where fuel carried in the wing box lies with respect to the cabin and to the ground.
+  effectivity:
+  - model: eWTW
+    variants: []
+    from_baseline: null
+  obligation_source: '02_LIFECYCLE_MODEL §3 — major configuration decisions are LC-B deliverables; AMPEL360-KNOT-CM-004 rule 19; decision of the architecture authority of 2026-12-11 to open a KNOT for the height of the wing, on the research of KNOT-EWTW-MLG-001'
+  lifecycle_phase: LC-A
+  due: before REV-B_RELEASED of any scope it affects
+  owner: STK_SE
+  status: DRAFT
+  resolution: OPEN
+  created_date: '2026-12-11'
+  depends_on: []
+  closed_with: []
+  unblocks: []
+  affects:
+  - view: model
+    ref: README §3 row 1
+  - view: PBS
+    ref: eWTW-PBS-057-000
+  - view: PBS
+    ref: eWTW-PBS-053-200-020
+    relation: gates
+    note: Where the wing-to-fuselage fairing sits on the fuselage, with the unpressurised pack bay that the model places in it
+  options:
+  - id: A
+    text: 'a low wing, whose box crosses the fuselage under the cabin floor'
+    state: open
+    pbs_footprint: []
+  - id: B
+    text: 'a high wing, whose box crosses the fuselage above the cabin'
+    state: open
+    pbs_footprint: []
+  criteria: []
+  maturity_required: []
+  assumptions:
+  - text: 'no record states the height of the wing; its planform is open, and the working reference of ruling R2 of KNOT-EWTW-CRZ-001, taken as an assumption, gives about 40 m of span in flight and leaves the brace, the folding tips, the aspect ratio and the area open'
+    ref:
+      view: EBS
+      ref: 000_General/evidence/KNOT-EWTW-CRZ-001_ruling-R2_2026-11-24.md
+  - text: 'the model declares an unpressurised pack bay in a wing-to-fuselage fairing that it calls a belly fairing, and a wheelwell of the main landing gear in the centre fuselage'
+    ref:
+      view: model
+      ref: README §2 and §3 row 11
+  - text: 'the subjects of chapter 053 of the taxonomy, the wing-to-fuselage fairing and the wheelwell of the main landing gear among them, were redistributed from the chapter 53 breakdown of the Embraer 170, 175, 190, 195 and Lineage 1000, as the README of the chapter says; no record says that the eWTW keeps the arrangement of that family'
+    ref:
+      view: taxonomy
+      ref: '053'
+  - text: 'no record defines the wing of the eWTW, and the mission screening keeps the airframe of the Embraer 190 as it is; no record says that the eWTW keeps the height of the wing of that type'
+    ref:
+      view: EBS
+      ref: 000_General/evidence/KNOT-EWTW-FUL-001_fuel-location_2026-11-15.md
+  - text: 'the cabin is four abreast with one aisle, by ruling R1 of KNOT-EWTW-FUS-001; the cabin width and the cross-section are open'
+    ref:
+      view: EBS
+      ref: 000_General/evidence/KNOT-EWTW-FUS-001_ruling-R1_2026-12-06.md
+  - text: 'whether the propulsors are distributed along the span, and whether the turbogenerators are carried on the wing or in the rear fuselage, are open'
+    ref:
+      view: model
+      ref: README §5
+  - text: 'where the fuel is carried is open: in the wing box, in the energy-carrier bay of the fuselage, or in both'
+    ref:
+      view: model
+      ref: README §5
+  couplings:
+  - knot: KNOT-EWTW-MLG-001
+    note: the height of the wing sets the length of a leg that the wing carries, and with it the comparison between a gear on the wing and a gear on the fuselage; the two choices are drawn in the same schemes, KNU-EWTW-MLG-001-04, and neither is scored without the other
+  - knot: KNOT-EWTW-WNG-001
+    note: the planform and the height are two questions about one wing; a brace, which option C of that KNOT keeps open, joins the wing to the fuselage at a second place and bears on both
+  - knot: KNOT-EWTW-FUS-001
+    note: the wing box crosses the fuselage under the cabin floor or above the cabin, so the cross-section and the height of the wing share the same room
+  - knot: KNOT-EWTW-PRP-001
+    note: propulsors carried along the span or at the tips ask a clearance from the ground, which the height of the wing gives or takes
+  - knot: KNOT-EWTW-GEN-001
+    note: turbogenerators carried on the wing, in nacelles or pods, ask the same clearance, and their place with respect to the cabin follows the height of the wing
+  - knot: KNOT-EWTW-FUL-001
+    note: fuel carried in the wing box lies under the cabin floor with a low wing and above the cabin with a high one; its place with respect to the cabin and to the ground in an emergency landing follows the height of the wing
+  - knot: KNOT-EWTW-LUG-001
+    note: the wing-attach lugs and the frames that carry them sit low or high on the centre fuselage with the wing
+  - knot: KNOT-EWTW-KEL-001
+    note: the keel beam runs through the lower centre fuselage, which the wing box shares with it only if the wing is low
+  - knot: KNOT-EWTW-ECS-001
+    note: the model places an unpressurised pack bay in the wing-to-fuselage fairing; where that fairing sits follows the height of the wing
+  - knot: KNOT-EWTW-AER-001
+    note: the junction of the wing with the fuselage and its fairing enter the wetted area and the drag of the polar
+  - knot: KNOT-EWTW-MAS-001
+    note: the joint of the wing with the fuselage, its fairing and the main gear that follows the height of the wing enter the empty mass
+  rulings: []
+  reopen_if: []
+  knus:
+  - knu_id: KNU-EWTW-WVP-001-01
+    title: High and low wings in the class and in published trades
+    knu_class: ANALYSIS_PACKAGE
+    description: Which aircraft of the class carry the wing low and which high, what published trades between the two have found, and which requirements bear differently on each
+    research_brief:
+      questions:
+      - 'Which aircraft of 70 to 130 seats carry the wing low and which high, and which reasons do their manufacturers, design studies and investigation reports give: cabin and hold volume, clearance of propellers and engines from the ground, loading and servicing at the stand, field performance, noise?'
+      - 'What do published trade studies of regional aircraft, hybrid-electric and distributed-propulsion concepts included, find when they compare a high wing with a low wing: structure mass of the wing and of the fuselage, drag of the junction and of its fairings, length and mounting of the main gear, and the fuel or energy of the mission? Which results were measured, and which calculated?'
+      - 'How does the height of the wing change the joint of the wing with the fuselage and the centre fuselage: where the wing box crosses, what it takes from the cabin or from the hold, and where the main gear and its bay can go?'
+      - 'Which requirements of the certification specification bear differently on a high and on a low wing — fuel in the wing with respect to the cabin and to the ground in an emergency landing, ditching and flotation, emergency exits and evacuation over or under the wing, clearances of propellers and engines? What does each text ask, paragraph by paragraph?'
+      - 'What does the height of the wing change for propulsors distributed along the span or at the tips, and for turbogenerators carried on the wing: clearances, access for maintenance, noise in the cabin and on the ground, and the path of the fragments of a rotor with respect to the cabin?'
+    serves:
+    - KNOT-EWTW-MLG-001
+    outputs:
+    - view: EBS
+      ref: null
+    exit: 'High and low wings of the class and the published trades between them, each statement with its source and with whether it was measured or calculated'
+    owner: STK_SE
+    lifecycle_phase: LC-A
+    progress: NOT_STARTED
+    created_date: '2026-12-11'
+    start_date: null
+    end_date: null
+    evidence_refs: []
+  - knu_id: KNU-EWTW-WVP-001-02
+    title: Decision criteria and maturity thresholds
+    knu_class: REQUIREMENT_SET
+    description: 'Criteria in order, with the north-star criterion of rule 19, and the maturity the decision requires'
+    research_brief: null
+    serves: []
+    outputs:
+    - view: ReqBS
+      ref: null
+    exit: 'Criteria and maturity records approved by the authority and written into this record'
+    owner: STK_SE
+    lifecycle_phase: LC-A
+    progress: NOT_STARTED
+    created_date: '2026-12-11'
+    start_date: null
+    end_date: null
+    evidence_refs: []

@@ -73,7 +73,7 @@ knot:
     state: PROPOSED
   maturity_required: []
   assumptions:
-  - text: 'no record states the vertical position of the wing on the fuselage, and its planform is open; the model declares an unpressurised pack bay in a wing-to-fuselage fairing that it calls a belly fairing'
+  - text: 'the vertical position of the wing on the fuselage is open (KNOT-EWTW-WVP-001), and so is its planform (KNOT-EWTW-WNG-001); the model declares an unpressurised pack bay in a wing-to-fuselage fairing that it calls a belly fairing'
     ref:
       view: model
       ref: README §2
@@ -87,7 +87,7 @@ knot:
       ref: README §5
   couplings:
   - knot: KNOT-EWTW-WNG-001
-    note: under option A the wing carries the trunnions; its planform is open there, and no record states its vertical position, which sets the length of a leg that the wing carries
+    note: under option A the wing carries the trunnions; its planform is open there, and its vertical position is the question of KNOT-EWTW-WVP-001
   - knot: KNOT-EWTW-FUS-001
     note: the cross-section sets the room for a gear bay under the floor and, under option B, the fuselage structure that carries the trunnions
   - knot: KNOT-EWTW-FUL-001
@@ -102,6 +102,8 @@ knot:
     note: propulsors carried along the wing ask a clearance from the ground, which bears on the height of the wing and so on the leg of option A
   - knot: KNOT-EWTW-MAS-001
     note: the mass of the leg and of its support structure enters the empty mass, and through it the fuel of criterion T1
+  - knot: KNOT-EWTW-WVP-001
+    note: the height of the wing sets the length of a leg that the wing carries, and with it the comparison between a gear on the wing and a gear on the fuselage; the two choices are drawn in the same schemes, KNU-EWTW-MLG-001-04, and neither is scored without the other
   rulings: []
   reopen_if: []
   knus:
@@ -163,6 +165,63 @@ knot:
       ref: null
     exit: Criteria in order of precedence and thresholds approved by the authority and written into this record
     owner: STK_SE
+    lifecycle_phase: LC-A
+    progress: NOT_STARTED
+    created_date: '2026-12-11'
+    start_date: null
+    end_date: null
+    evidence_refs: []
+  - knu_id: KNU-EWTW-MLG-001-04
+    title: Paired installation schemes
+    knu_class: ANALYSIS_PACKAGE
+    description: 'For each combination of a low and of a high wing (KNOT-EWTW-WVP-001) with the two options of this record, one dimensioned scheme on a common datum, a common range of mass and of centre of gravity, and common envelopes of the propulsors, of the fuel and of the systems nearby: the trunnions, the braces and the structure that receives them, the load paths, the retraction path with its stowed and swept volumes, the doors and fairings, the energy stores within reach and their protection, and the access to inspect and to remove the leg. A script writes the schemes from one table of inputs, and an input that no record holds enters as a named scenario. Each scheme states what it takes option A or B to include where a nacelle, or a beam shared by wing and fuselage, carries the gear'
+    research_brief: null
+    serves:
+    - KNOT-EWTW-WVP-001
+    outputs:
+    - view: EBS
+      ref: null
+    exit: 'Four schemes with their table of inputs and of dimensions, each input traced to a record or named as a scenario, and, for each mandatory criterion approved for this record, what each scheme shows and what it leaves to be shown'
+    owner: STK_SE
+    lifecycle_phase: LC-A
+    progress: NOT_STARTED
+    created_date: '2026-12-11'
+    start_date: null
+    end_date: null
+    evidence_refs: []
+  - knu_id: KNU-EWTW-MLG-001-05
+    title: Mass, drag and fuel of each scheme
+    knu_class: ANALYSIS_PACKAGE
+    description: 'On one accounting boundary for the four schemes of KNU-EWTW-MLG-001-04: the mass of the gear, of its attachments, of the reinforcement that follows the load path, of the bay, of the doors and of the fairings, with what the wing and the fuselage gain or lose; the drag of what each scheme adds outside the loft; and, through the empty mass and the polar of the register, the fuel loaded on the scoring mission. Each figure carries its method, its interval and what it rests on, and is Class D until an observation validates it'
+    research_brief: null
+    serves:
+    - KNOT-EWTW-WVP-001
+    - KNOT-EWTW-MAS-001
+    - KNOT-EWTW-AER-001
+    outputs:
+    - view: TPMS
+      ref: null
+    - view: EBS
+      ref: null
+    exit: 'One table by scheme of mass, drag and fuel on the scoring mission, with intervals, computed with the tools of KNU-EWTW-MAS-001-02 and KNU-EWTW-AER-001-02 or reconciled with them, and the statement of whether the fuel separates the options by more than the margin that the authority has approved'
+    owner: STK_SE
+    lifecycle_phase: LC-A
+    progress: NOT_STARTED
+    created_date: '2026-12-11'
+    start_date: null
+    end_date: null
+    evidence_refs: []
+  - knu_id: KNU-EWTW-MLG-001-06
+    title: Taxonomy home of a trunnion support carried by the fuselage
+    knu_class: CONTROLLED_ARTEFACT
+    description: 'S-ATLAS holds a node for landing gear support fittings on the wing, 057-330, and one for landing gear fittings in the forward fuselage; none names the support of a main gear carried by the centre fuselage. Extension of S-ATLAS, or binding to an existing node, so that both options of this record have a home whichever is retained. Author act: the taxonomy is a protected area'
+    research_brief: null
+    serves: []
+    outputs:
+    - view: taxonomy
+      ref: null
+    exit: A home in S-ATLAS for the support of a main gear carried by the centre fuselage, recorded before a station of option B is realized
+    owner: STK_CM
     lifecycle_phase: LC-A
     progress: NOT_STARTED
     created_date: '2026-12-11'
