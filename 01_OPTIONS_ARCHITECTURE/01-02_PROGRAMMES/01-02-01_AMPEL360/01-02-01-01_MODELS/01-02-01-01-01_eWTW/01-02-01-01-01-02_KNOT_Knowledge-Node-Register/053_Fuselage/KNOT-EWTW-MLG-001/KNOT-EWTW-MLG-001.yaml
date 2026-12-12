@@ -52,9 +52,54 @@ knot:
   couplings: []
   rulings: []
   reopen_if: []
+  action_plan:
+  - id: A1
+    purpose: decision-input
+    owner: STK_SE
+    after: []
+    when: During preparation, before scoring either layout.
+    action: Submit the mandatory criteria, the comparison measure and its margin, and the required maturity to the architecture authority. Use the criteria KNU when it is on record.
+    deliverable: Criteria and maturity thresholds in the record, with their approval or the points still awaiting a ruling.
+  - id: A2
+    purpose: decision-input
+    knu: KNU-EWTW-MLG-001-01
+    after: []
+    when: Once the formal research round is commissioned. Evidence collection can run alongside A1.
+    action: Use the existing assessment to identify what is known about the two load paths, gear bay and interfaces. Seek further sources only for the open questions.
+    deliverable: A source-linked evidence package with the assumptions and gaps for each layout. Obtain the authority's disposition of the assessed findings (D7) before issuing the research record (Q6).
+  - id: A3
+    purpose: parallel-work
+    knu: KNU-EWTW-MLG-001-02
+    after: []
+    when: While the support location is open, before applying the 053-200 completion engine.
+    action: Remove the assumption of a wing-mounted trunnion from the engine note and check its output for any premature allocation.
+    deliverable: A reviewed engine note and a check of the generated PBS on a copy, with any existing allocation identified separately.
+  - id: A4
+    purpose: decision-input
+    knu: KNU-EWTW-MLG-001-01
+    after: [A1, A2]
+    when: Once the criteria and thresholds are approved and the comparison has admissible evidence.
+    action: Compare wing and fuselage support on the same boundary. Identify the wing-position or bay data that could change the result.
+    deliverable: A ruling proposal with its evidence and maturity limits, or the specific unanswered question and the KNU or KNOT that can resolve it.
+  - id: A5
+    purpose: authority-decision
+    owner: Architecture authority
+    after: [A4]
+    when: At review of the comparison and its limits.
+    action: Rule on the support location or identify the further evidence needed and who will supply it.
+    deliverable: A ruling in this record or a documented open decision with the next research brief.
+  - id: A6
+    purpose: implementation
+    owner: SBS view owners
+    after: [A5]
+    when: Only when a complete ruling explicitly authorises the particular allocation or interface change.
+    action: Apply the authorised allocation in PBS and the gear-to-support interface in IBS. Trace applicable requirements in ReqBS and supporting evidence in EBS.
+    deliverable: References to the changed SBS objects and their ruling. Record embodiment when the first ratified baseline incorporates the change.
   knus:
   - knu_id: KNU-EWTW-MLG-001-01
     title: Trunnion location
+    condition: >-
+      Request the architecture authority's go-ahead for the formal MLG research round on the existing assessment.
     knu_class: ANALYSIS_PACKAGE
     description: Load paths, gear-bay volume and interactions with the wing box and the keel for each option
     research_brief:
