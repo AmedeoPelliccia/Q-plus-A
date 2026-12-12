@@ -1,4 +1,4 @@
-# Generated 2026-11-14 - conops_check.py (0.1.0)
+# Generated 2026-12-12 - conops_check.py (0.1.1)
 """Check a concept of operations and print its tables: phases, functions, supplies, cases and open inputs.
 
     python3 tools/conops_check.py <conops folder> <KNOT register> <S-ATLAS folder> [--check | --write]
@@ -153,7 +153,7 @@ def run(folder, register, tax_root, mode=None, sbs=None):
         bad.append("conops.yaml: the top-level key is `conops`")
     if not bad:
         c, knots = doc["conops"], {}
-        for path in sorted(register.rglob("KNOT-*.yaml")):
+        for path in rp.record_files(register):
             record, failure = rp.read_yaml(path)
             if failure or not (isinstance(record, dict) and isinstance(record.get("knot"), dict)):
                 bad.append(failure or f"{path.name}: the top-level key is `knot`")

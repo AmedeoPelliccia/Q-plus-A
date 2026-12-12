@@ -1,4 +1,4 @@
-# Generated 2026-11-14 - essential_loads_test.py (0.1.0)
+# Generated 2026-12-12 - essential_loads_test.py (0.1.1)
 """Tests of tools/essential_loads.py on the essential load analysis of the eWTW. Run from the repository root:
 
     python3 tools/essential_loads_test.py
@@ -42,7 +42,7 @@ class EssentialLoads(unittest.TestCase):
         self.edit(self.ela / "essential-loads.yaml", "analysis", change)
 
     def knot(self, change):
-        self.edit(next(self.reg.rglob("KNOT-EWTW-ESS-001.yaml")), "knot", change)
+        self.edit(next(p for p in el.rp.record_files(self.reg) if p.stem == "KNOT-EWTW-ESS-001"), "knot", change)
 
     def run_tool(self, mode=None):
         return el.run(self.ela, self.reg, TAX, mode=mode)

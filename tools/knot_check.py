@@ -1,10 +1,11 @@
-# Generated 2026-11-16 - knot_check.py (0.1.6)
+# Generated 2026-12-12 - knot_check.py (0.1.7)
 """Check a KNOT register against AMPEL360-KNOT-CM-004 and print its generated views.
 
 Usage: python3 tools/knot_check.py <register> <s-atlas> [<pbs>]
 
 The PBS defaults to the model's SBS folder beside the register. Exit 0 when no rule fails,
-1 otherwise; the views are printed only when no rule fails.
+1 otherwise; the views are printed only when no rule fails. A file named as a record under an
+evidence folder is an attachment and is not read.
 """
 import pathlib
 import re
@@ -68,20 +69,29 @@ def cell(value):
     return value.replace("|", r"\|").replace("\n", " ")
 
 
+def record_files(register):
+    """The record files of a register, in order. A file named as a record under an `evidence` folder is an attachment
+    of a dossier or of the evidence store, not a record (rule 20). tools/relations_project.py keeps the same rule."""
+    register = pathlib.Path(register)
+    return sorted(p for p in register.rglob("KNOT-*.yaml") if "evidence" not in p.relative_to(register).parts[:-1])
+
+
 def check(register, tax_root, pbs=None):
     """Return (failures, provisional rulings, generated table and summary lines)."""
     register, tax_root = pathlib.Path(register), pathlib.Path(tax_root)
     pbs = pathlib.Path(pbs) if pbs else (register.parent / "01-02-01-01-01-01_SBS_System-Breakdown-Structure"
                                           / "01-02-01-01-01-01-01_PBS_Product-Breakdown-Structure")
     pbs_ids = {d.name.split("_", 1)[0] for d in pbs.rglob("eWTW-PBS-*_*") if d.is_dir()}
-    paths = sorted(register.rglob("KNOT-*.yaml"))
-    folder = {p.stem: p.parent.name.split("_")[0] for p in paths}
+    paths = record_files(register)
+    folder = {p.stem: p.relative_to(register).parts[0].split("_")[0] for p in paths}          # rule 11: the scope is the first folder
     K = {p.stem: yaml.safe_load(p.read_text(encoding="utf-8"))["knot"] for p in paths}
     TAX = {d.name.split("_")[0]: d.name.split("_", 1)[1].replace("-", " ") for d in tax_root.rglob("*_*") if d.is_dir()}
     bad, seen, by, prov, gates = [], set(), {}, [], []
     creates, uses = {}, []                                                       # rule 18
     stems = [p.stem for p in paths]
     bad += [f"{stem} recorded in more than one file" for stem in sorted(set(stems)) if stems.count(stem) > 1]
+    bad += [f"{p.stem} not in its dossier, expected <scope>/{p.stem}/{p.name}"                # rule 20
+            for p in paths if p.relative_to(register).parts[1:] != (p.stem, p.name)]
 
     for kid, k in K.items():
         anchor = k.get("kind") == "decision-anchor"

@@ -1,4 +1,4 @@
-# Generated 2026-11-18 - configuration_screen.py (0.2.0)
+# Generated 2026-12-12 - configuration_screen.py (0.2.1)
 """Screening of configurations: fuselage sections, wings and cruise points, with a polar of first order and an empty mass by option.
 
     python3 tools/configuration_screen.py <analysis folder> <KNOT register> [--check | --write]
@@ -335,7 +335,7 @@ def at_floor(rows, tech):
 def knus(register):
     """The identifiers of every KNU of the register."""
     out = set()
-    for path in sorted(register.rglob("KNOT-*.yaml")):
+    for path in rp.record_files(register):
         doc = rp.read_yaml(path)[0]
         if isinstance(doc, dict) and isinstance(doc.get("knot"), dict):
             out |= {u.get("knu_id") for u in doc["knot"].get("knus") or [] if isinstance(u, dict)}
@@ -367,7 +367,7 @@ def validate(a, register, missions, points):
                                                                     and mc.number(a["objective"]["below"].get("value")) and 0 < a["objective"]["below"]["value"] < 1))
     bad += ["floor_speed_kt is a figure"] * (not (isinstance(a["floor_speed_kt"], dict) and mc.number(a["floor_speed_kt"].get("value"))))
     for label, items, knot in (("sections", a["sections"], a["section_knot"]), ("wings", a["wings"], a["wing_knot"])):
-        found = sorted(register.rglob(f"{knot}.yaml")) if rp.has_text(knot) else []
+        found = [p for p in rp.record_files(register) if p.stem == knot] if rp.has_text(knot) else []
         record = rp.read_yaml(found[0])[0] if len(found) == 1 else None
         if not (isinstance(record, dict) and isinstance(record.get("knot"), dict)):
             bad.append(f"{knot}: expected in one file of the register")
@@ -387,7 +387,7 @@ def validate(a, register, missions, points):
                                                                                      and all(rp.has_text(x.get(k)) for x in a["not_screened"] for k in ("knot", "option", "reason"))))
     known = knus(register)
     bad += [f"serves: {k} is not a KNU of the register" for k in (a["serves"] if isinstance(a["serves"], list) else [a["serves"]]) if k not in known]
-    bad += [f"{a['knot']}: expected in one file of the register"] * (not (rp.has_text(a["knot"]) and len(sorted(register.rglob(f"{a['knot']}.yaml"))) == 1))
+    bad += [f"{a['knot']}: expected in one file of the register"] * (not (rp.has_text(a["knot"]) and len([p for p in rp.record_files(register) if p.stem == a["knot"]]) == 1))
     bad += ["the mission screening has a requirement mission and a scoring mission"] * (not {"requirement", "scoring"} <= {x.get("role") for x in missions["missions"]})
     bad += ["the cruise-point screening holds the carbon dioxide metric"] * (not isinstance(points.get("co2_metric"), dict))
     if not (rp.is_list_of(a["sensitivities"], dict) and all(rp.has_text(c.get("name")) and rp.is_list_of(c.get("set"), dict) and c["set"]
