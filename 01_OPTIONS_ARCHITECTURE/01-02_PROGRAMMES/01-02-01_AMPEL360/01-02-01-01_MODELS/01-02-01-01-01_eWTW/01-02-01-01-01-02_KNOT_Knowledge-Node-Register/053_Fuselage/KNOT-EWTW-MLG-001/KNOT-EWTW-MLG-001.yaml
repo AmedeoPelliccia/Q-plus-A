@@ -83,7 +83,10 @@ knot:
     outputs:
     - view: model
       ref: complete_PBS-053-200.py
-    exit: Engine note consistent with the ruling before it is applied
+    exit: >-
+      Before applying the 053-200 depth pass, retain both options in the generator or align it with the recorded ruling.
+      Check the 532003 boundary note, including its legacy “ATA 032” and “ATA 057” labels, and the wheelwell station
+      output on a copy. Account for ICD-EWTW-532003-057 in both the seed and any previously generated interfaces.
     owner: STK_SE
     lifecycle_phase: LC-A
     progress: NOT_STARTED
