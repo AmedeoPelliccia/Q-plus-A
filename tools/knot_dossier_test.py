@@ -1,4 +1,4 @@
-# Generated 2026-12-12 - knot_dossier_test.py (0.1.0)
+# Generated 2026-12-12 - knot_dossier_test.py (0.2.0)
 """Tests of tools/knot_dossier.py on the dossiers of the eWTW KNOT register. Run from the repository root:
 
     python3 tools/knot_dossier_test.py
@@ -69,7 +69,8 @@ class KnotDossier(unittest.TestCase):
         records = kd.rp.record_files(self.reg)
         bad, lines = kd.run(self.reg, "check")
         self.assertEqual(bad, [])
-        self.assertEqual(lines, [f"{len(records)} dossiers, {2 * len(records)} generated pages; rule failures: none"])
+        actions = sum((p.parent / "ACTIONS.md").is_file() for p in records)
+        self.assertEqual(lines, [f"{len(records)} dossiers, {2 * len(records) + actions} generated pages; rule failures: none"])
         for record in records:
             for name in ("README.md", "SBS-EFFECTS.md"):
                 self.assertTrue((record.parent / name).is_file(), f"{record.stem}/{name}")
@@ -176,11 +177,14 @@ class KnotDossier(unittest.TestCase):
     def test_every_link_of_the_generated_pages_resolves(self):
         count = 0
         for record in kd.rp.record_files(self.reg):
-            for name in ("README.md", "SBS-EFFECTS.md"):
-                for target in LINK.findall((record.parent / name).read_text(encoding="utf-8")):
+            pages = [record.parent / "README.md", record.parent / "SBS-EFFECTS.md"]
+            if (record.parent / "ACTIONS.md").is_file():
+                pages.append(record.parent / "ACTIONS.md")
+            for page in pages:
+                for target in LINK.findall(page.read_text(encoding="utf-8")):
                     if target.startswith(("http://", "https://", "#")):
                         continue                                                # a link that a record carries in its own text
-                    self.assertTrue((record.parent / target).exists(), f"{record.stem}/{name} -> {target}")
+                    self.assertTrue((record.parent / target.split("#", 1)[0]).exists(), f"{page} -> {target}")
                     count += 1
         self.assertGreater(count, 100)
 
@@ -348,6 +352,96 @@ class KnotDossier(unittest.TestCase):
     def test_a_record_that_lacks_a_field_is_named(self):
         self.edit("LUG", lambda k: k.pop("couplings"))
         self.fails("KNOT-EWTW-LUG-001: the record lacks what a page needs (KeyError: 'couplings'); run tools/knot_check.py")
+
+    def test_eligible_units_get_individual_launch_actions_even_in_an_active_knot(self):
+        def scenario(k):
+            source = k["knus"][0]
+            k["depends_on"] = ["KNOT-EWTW-FUS-001"]
+            cases = [
+                {},
+                {"start_date": "2026-12-01"},
+                {"end_date": "2026-12-01"},
+                {"evidence_refs": [{"view": "EBS", "ref": "existing evidence"}]},
+                {"progress": "IN_PROGRESS"},
+                {"research_brief": None},
+                {"research_brief": {"questions": []}},
+                {"progress": "DONE"},
+                {},
+            ]
+            k["knus"] = [dict(source, knu_id=f"KNU-EWTW-TSI-001-{i:02}", **changes)
+                         for i, changes in enumerate(cases, 1)]
+
+        self.edit("TSI", scenario)
+        record = self.record("TSI")
+        before = record.read_bytes()
+        self.assertEqual(kd.run(self.reg, "write")[0], [])
+        page = self.page("TSI", "ACTIONS.md").read_text(encoding="utf-8")
+        self.assertIn("## Launch research", page)
+        self.assertEqual(set(kd.UNIT.findall(page)), {"KNU-EWTW-TSI-001-01", "KNU-EWTW-TSI-001-09"})
+        unit = yaml.safe_load(before)["knot"]["knus"][0]
+        for field in (unit["research_brief"]["questions"][0], unit["exit"], unit["owner"], "KNOT-EWTW-FUS-001"):
+            self.assertIn(field, page)
+        self.assertIn("](ACTIONS.md)", self.page("TSI").read_text(encoding="utf-8"))
+        self.assertEqual(record.read_bytes(), before, "publishing an action must not start a KNU")
+
+    def test_mlg_authority_condition_precedes_the_detailed_plan(self):
+        record = yaml.safe_load(self.record("MLG").read_bytes())["knot"]
+        unit = next(u for u in record["knus"] if u["knu_id"] == "KNU-EWTW-MLG-001-01")
+        condition = unit["condition"]
+        self.assertTrue(condition.strip())
+        page = self.page("MLG", "ACTIONS.md").read_text(encoding="utf-8")
+        launch = page.index("## Launch research")
+        plan = page.index("## Steps towards the decision and its implementation")
+        self.assertIn(condition, page[launch:plan])
+        for step in record["action_plan"]:
+            self.assertIn(kd.cell(step["action"]), page[plan:])
+            self.assertIn(kd.cell(step["when"]), page[plan:])
+            self.assertIn(kd.cell(step["deliverable"]), page[plan:])
+        self.assertIn("SBS-EFFECTS.md", page)
+        self.assertIn("implementation", page[plan:])
+
+    def test_existing_conditional_research_still_names_the_trigger(self):
+        page = self.page("STO", "ACTIONS.md").read_text(encoding="utf-8")
+        self.assertIn("KNU-EWTW-STO-001-03", page)
+        self.assertIn("only if propulsive or buffer batteries are retained", page)
+        self.assertNotIn("KNU-EWTW-STO-001-01", page, "another KNU is already in progress")
+
+    def test_ending_eligibility_removes_only_the_generated_launch_page(self):
+        page = self.page("TSI", "ACTIONS.md")
+        self.assertTrue(page.is_file())
+        self.edit("TSI", lambda k: k.update(resolution="DEFERRED"))
+        bad, _ = kd.run(self.reg, "check")
+        self.assertTrue(any("ACTIONS.md" in b for b in bad))
+        self.assertTrue(page.is_file())
+        self.assertEqual(kd.run(self.reg, "write")[0], [])
+        self.assertFalse(page.exists())
+        self.assertNotIn("](ACTIONS.md)", self.page("TSI").read_text(encoding="utf-8"))
+        self.assertEqual(kd.run(self.reg, "check")[0], [])
+
+    def test_handwritten_action_pages_are_preserved_with_and_without_launch_work(self):
+        page = self.page("TSI", "ACTIONS.md")
+        page.write_text("# Authored working notes\n", encoding="utf-8")
+        for resolution in ("OPEN", "RULED"):
+            self.edit("TSI", lambda k: k.update(resolution=resolution))
+            self.fails("ACTIONS.md", "write")
+            self.assertEqual(page.read_text(encoding="utf-8"), "# Authored working notes\n")
+
+    def test_invalid_plan_does_not_write_other_dossiers(self):
+        self.edit("AER", lambda k: k.update(title="Other dossier changed"))
+        original = self.page("AER").read_bytes()
+        step = dict(id="A1", purpose="decision-input", after=[], when="Before comparison", action="Study the support",
+                    knu="KNU-EWTW-TSI-001-01", deliverable="A support study")
+        for label, rows in (
+            ("foreign unit", [dict(step, knu="KNU-EWTW-WNG-001-01")]),
+            ("forward dependency", [dict(step, after=["A2"]), dict(step, id="A2")]),
+            ("two sources of status", [dict(step, status="DONE")]),
+            ("duplicate step", [step, step]),
+            ("two owners", [dict(step, owner="STK_SE")]),
+        ):
+            with self.subTest(case=label):
+                self.edit("TSI", lambda k: k.update(action_plan=rows))
+                self.fails("action_plan", "write")
+                self.assertEqual(self.page("AER").read_bytes(), original)
 
     def test_usage(self):
         said = io.StringIO()
