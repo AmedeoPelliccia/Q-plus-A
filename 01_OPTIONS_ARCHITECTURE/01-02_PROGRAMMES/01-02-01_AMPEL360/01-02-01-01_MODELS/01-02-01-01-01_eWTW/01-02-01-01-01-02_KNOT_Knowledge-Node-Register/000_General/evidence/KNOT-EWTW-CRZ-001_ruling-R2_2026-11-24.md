@@ -46,7 +46,7 @@ On 2026-11-24 the authority took three decisions. It approved the ten criteria o
 | `T5` | Tradable, fifth | Ideal work to compress outside air to the cabin pressure. Lower is better | Approved |
 
 - **How the tradable criteria decide.** One separates two options only when they differ by more than 5 % of the best value; otherwise the next one decides. There are no weights.
-- **The two modified texts are drafted by the reviewer** from the words of the authority. The full texts are in the [record of the KNOT](../KNOT-EWTW-CRZ-001.yaml).
+- **The two modified texts are drafted by the reviewer** from the words of the authority. The full texts are in the [record of the KNOT](../KNOT-EWTW-CRZ-001/KNOT-EWTW-CRZ-001.yaml).
 - **`M5` keeps two things the modification does not name.** The aircraft is to better the margin where it can: the decision of 2026-11-18. The margin of the EU taxonomy, 11 % below the level, stays as a floor of the programme: the decision of 2026-11-16.
 - **`M2` follows the rule it comes from.** CS 25.841(a) ties the 15,000 ft to the certification requested, not to the cruise point. A second reader pointed it out.
 

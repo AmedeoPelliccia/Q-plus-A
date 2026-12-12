@@ -45,7 +45,7 @@ Those on disk are held in the eWTW model, where they were first applied.
 | 0.1.0 | 2026-11-12 | First content: folders as found on disk; the cross-model decision and its record; the five conventions |
 | 0.1.1 | 2026-11-14 | Ruling R2 of `KNOT-EWTW-NRG-001` added to the decisions: 100 seats for the eWTW, and batteries alone excluded until reopened |
 
-[NRG]: 01-02-01-01_MODELS/01-02-01-01-01_eWTW/01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-NRG-001.yaml
+[NRG]: 01-02-01-01_MODELS/01-02-01-01-01_eWTW/01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-NRG-001/KNOT-EWTW-NRG-001.yaml
 [PROG-REL]: 01-02-01-01_MODELS/01-02-01-01-01_eWTW/01-02-01-01-01-03_REL_Architecture-Relations/programme-relations.yaml
 [CM-001]: 01-02-01-01_MODELS/01-02-01-01-01_eWTW/01-02-01-01-01-01_SBS_System-Breakdown-Structure/01-02-01-01-01-01-01_PBS_Product-Breakdown-Structure/AMPEL360-PBS-PN-CM-001_Assembly-Station-and-Part-Number-Breakdown.md
 [CM-002]: 01-02-01-01_MODELS/01-02-01-01-01_eWTW/01-02-01-01-01-01_SBS_System-Breakdown-Structure/AMPEL360-SBS-ID-CM-002_Cross-Structure-Identification.md

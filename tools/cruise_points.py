@@ -1,4 +1,4 @@
-# Generated 2026-12-06 - cruise_points.py (0.3.2)
+# Generated 2026-12-12 - cruise_points.py (0.3.3)
 """Screening of candidate cruise points: speed, time, the missions of option B, cruise power, gas turbines, carbon dioxide metric, cabin and insulation.
 
     python3 tools/cruise_points.py <analysis folder> <KNOT register> [--check | --write]
@@ -349,7 +349,7 @@ def run(folder, register, mode=None):
         bad.append("cruise-points.yaml: the top-level key is `analysis`")
     if not bad:
         a = doc["analysis"]
-        found = sorted(register.rglob(f"{a.get('knot')}.yaml")) if rp.has_text(a.get("knot")) else []
+        found = [p for p in rp.record_files(register) if p.stem == a.get("knot")] if rp.has_text(a.get("knot")) else []
         record, failure = rp.read_yaml(found[0]) if len(found) == 1 else (None, f"{a.get('knot')}: expected in one file of the register, found in {len(found)}")
         if failure or not (isinstance(record, dict) and isinstance(record.get("knot"), dict)):
             bad.append(failure or f"{found[0].name}: the top-level key is `knot`")

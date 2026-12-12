@@ -1,4 +1,4 @@
-# Generated 2026-12-06 - mission_closure.py (0.4.0)
+# Generated 2026-12-12 - mission_closure.py (0.4.1)
 """First-order closure of candidate missions: which energy carrier flies each mission in an airframe of the class.
 
     python3 tools/mission_closure.py <analysis folder> <KNOT register> [--check | --write]
@@ -421,7 +421,7 @@ def run(folder, register, mode=None):
         bad.append("missions.yaml: the top-level key is `analysis`")
     if not bad:
         a = doc["analysis"]
-        found = sorted(pathlib.Path(register).rglob(f"{a.get('knot')}.yaml")) if rp.has_text(a.get("knot")) else []
+        found = [p for p in rp.record_files(register) if p.stem == a.get("knot")] if rp.has_text(a.get("knot")) else []
         record, failure = rp.read_yaml(found[0]) if len(found) == 1 else (None, f"{a.get('knot')}: expected in one file of the register, found in {len(found)}")
         if failure or not (isinstance(record, dict) and isinstance(record.get("knot"), dict)):
             bad.append(failure or f"{found[0].name}: the top-level key is `knot`")

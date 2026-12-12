@@ -1,4 +1,4 @@
-# Generated 2026-12-06 - mission_closure_test.py (0.4.0)
+# Generated 2026-12-12 - mission_closure_test.py (0.4.1)
 """Tests of tools/mission_closure.py on the candidate missions of the eWTW. Run from the repository root:
 
     python3 tools/mission_closure_test.py
@@ -48,7 +48,7 @@ class MissionClosure(unittest.TestCase):
         shutil.copy(MSN / "missions.yaml", self.msn / "missions.yaml")
 
     def knot(self, change):
-        self.edit(next(self.reg.rglob("KNOT-EWTW-NRG-001.yaml")), "knot", change)
+        self.edit(next(p for p in mc.rp.record_files(self.reg) if p.stem == "KNOT-EWTW-NRG-001"), "knot", change)
 
     def read(self):
         return yaml.safe_load((self.msn / "missions.yaml").read_text(encoding="utf-8"))["analysis"]
@@ -286,7 +286,7 @@ class MissionClosure(unittest.TestCase):
 
     def test_act_behind_the_boundary_is_ruling_r4_and_no_other(self):
         other = "takeoff_demand.boundary: the act that decided it is ruling R4 of KNOT-EWTW-NRG-001; the ref names ruling R3 of KNOT-EWTW-NRG-001"
-        complete = {r["id"]: (r["state"], r["date"]) for r in yaml.safe_load(next(self.reg.rglob("KNOT-EWTW-NRG-001.yaml")).read_text(encoding="utf-8"))["knot"]["rulings"]}
+        complete = {r["id"]: (r["state"], r["date"]) for r in yaml.safe_load(next(p for p in mc.rp.record_files(self.reg) if p.stem == "KNOT-EWTW-NRG-001").read_text(encoding="utf-8"))["knot"]["rulings"]}
         self.assertEqual(complete["R3"][0], "COMPLETE", "the case needs another complete ruling of the same KNOT")
         self.assertEqual(complete["R4"], ("COMPLETE", "2026-12-05"))
         self.analysis(lambda a: a["takeoff_demand"]["boundary"].update(ref=f"KNOT-EWTW-NRG-001, ruling R3 of {complete['R3'][1]}"))

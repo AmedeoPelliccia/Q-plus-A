@@ -1,4 +1,4 @@
-# Generated 2026-11-16 - knot_check_test.py (0.1.6)
+# Generated 2026-12-12 - knot_check_test.py (0.1.7)
 """Tests of tools/knot_check.py on the eWTW KNOT register. Run from the repository root:
 
     python3 tools/knot_check_test.py
@@ -35,7 +35,7 @@ class KnotCheck(unittest.TestCase):
         shutil.rmtree(self.tmp)
 
     def path(self, topic):
-        return next(self.reg.rglob(f"KNOT-EWTW-{topic}-001.yaml"))
+        return next(p for p in knot_check.record_files(self.reg) if p.stem == f"KNOT-EWTW-{topic}-001")
 
     def edit(self, topic, change):
         p = self.path(topic)
@@ -63,9 +63,39 @@ class KnotCheck(unittest.TestCase):
         self.fails("KNOT-EWTW-LUG-001 missing ['criteria']")
 
     def test_wrong_folder(self):
+        dossier = self.path("TSI").parent
+        dossier.rename(self.reg / "000_General" / dossier.name)
+        bad, _, _ = knot_check.check(self.reg, TAX, PBS)
+        self.assertEqual(bad, ["KNOT-EWTW-TSI-001 filed under 000, expected 053"], "the dossier moved whole: its scope is the one failure")
+
+    def test_record_outside_its_dossier(self):
         p = self.path("TSI")
-        p.rename(self.reg / "000_General" / p.name)
-        self.fails("KNOT-EWTW-TSI-001 filed under 000, expected 053")
+        p.rename(p.parent.parent / p.name)
+        bad, _, _ = knot_check.check(self.reg, TAX, PBS)
+        self.assertEqual(bad, ["KNOT-EWTW-TSI-001 not in its dossier, expected <scope>/KNOT-EWTW-TSI-001/KNOT-EWTW-TSI-001.yaml"],
+                         "the scope is still read from the first folder, so the place in the dossier is the one failure")
+
+    def test_dossier_named_otherwise(self):
+        dossier = self.path("TSI").parent
+        dossier.rename(dossier.parent / "TSI")
+        self.fails("KNOT-EWTW-TSI-001 not in its dossier, expected <scope>/KNOT-EWTW-TSI-001/KNOT-EWTW-TSI-001.yaml")
+
+    def test_copy_of_a_record_under_evidence_is_an_attachment(self):
+        before = knot_check.check(self.reg, TAX, PBS)
+        record = self.path("TSI")
+        for place in (record.parent / "evidence" / "RIN-EWTW-TSI-099", self.reg / "000_General" / "evidence" / "RIN-EWTW-TSI-099"):
+            place.mkdir(parents=True)
+            (place / record.name).write_text("an older copy, deposited under its own name", encoding="utf-8")
+        self.assertEqual(self.path("TSI"), record)
+        self.assertEqual(knot_check.check(self.reg, TAX, PBS), before, "an attachment is not read, whatever it holds")
+
+    def test_copy_of_a_record_outside_evidence_fails(self):
+        record = self.path("TSI")
+        (record.parent / "notes").mkdir()
+        shutil.copy(record, record.parent / "notes")
+        bad, _, _ = knot_check.check(self.reg, TAX, PBS)
+        self.assertEqual(bad, ["KNOT-EWTW-TSI-001 recorded in more than one file",
+                               "KNOT-EWTW-TSI-001 not in its dossier, expected <scope>/KNOT-EWTW-TSI-001/KNOT-EWTW-TSI-001.yaml"])
 
     def test_knot_recorded_in_two_files(self):
         shutil.copy(self.path("NRG"), self.reg / "053_Fuselage")

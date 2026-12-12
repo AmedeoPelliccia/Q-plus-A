@@ -1,4 +1,4 @@
-# Generated 2026-11-14 - relations_project_test.py (0.4.1)
+# Generated 2026-12-12 - relations_project_test.py (0.4.2)
 """Tests of tools/relations_project.py on the eWTW pilot. Run from the repository root:
 
     python3 tools/relations_project_test.py
@@ -8,6 +8,7 @@ and expects the matching result.
 """
 import datetime
 import pathlib
+import re
 import shutil
 import sys
 import tempfile
@@ -16,6 +17,7 @@ import unittest
 import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import knot_check  # noqa: E402
 import relations_project as rp  # noqa: E402
 
 MODEL = pathlib.Path("01_OPTIONS_ARCHITECTURE/01-02_PROGRAMMES/01-02-01_AMPEL360/01-02-01-01_MODELS/01-02-01-01-01_eWTW")
@@ -47,7 +49,7 @@ class RelationsProject(unittest.TestCase):
         self.edit(self.rel / "programme-relations.yaml", change)
 
     def knot_file(self, topic):
-        return next(self.reg.rglob(f"KNOT-EWTW-{topic}-001.yaml"))
+        return next(p for p in rp.record_files(self.reg) if p.stem == f"KNOT-EWTW-{topic}-001")
 
     def knot(self, topic, change):
         self.edit(self.knot_file(topic), lambda d: change(d["knot"]))
@@ -309,6 +311,29 @@ class RelationsProject(unittest.TestCase):
     def test_knot_recorded_in_two_files(self):
         shutil.copy(self.knot_file("NRG"), self.reg / "053_Fuselage")
         self.fails("KNOT-EWTW-NRG-001: recorded in more than one file")
+
+    def test_copy_of_a_record_under_evidence_is_an_attachment(self):
+        before = self.run_tool()
+        record = self.knot_file("NRG")
+        for place in (record.parent / "evidence" / "RIN-EWTW-NRG-099", self.reg / "000_General" / "evidence" / "RIN-EWTW-NRG-099"):
+            place.mkdir(parents=True)
+            (place / record.name).write_text("knot: [1", encoding="utf-8")
+        self.assertEqual(self.knot_file("NRG"), record)
+        self.assertEqual(self.run_tool(), before, "an attachment is not read, whatever it holds")
+
+    def test_one_rule_says_what_a_record_file_is(self):
+        search = re.compile(r'rglob\(f?"[^"]*(?:KNOT-|\{)[^"]*\.yaml"')          # a search for a record, by its name or by a name read
+        tools = pathlib.Path(__file__).resolve().parent
+        self.assertEqual(sorted(p.name for p in tools.glob("*.py") if search.search(p.read_text(encoding="utf-8"))),
+                         ["knot_check.py", "relations_project.py"], "every other tool, and every test, asks one of the two")
+        record = self.knot_file("NRG")
+        (record.parent / "evidence").mkdir(exist_ok=True)
+        shutil.copy(record, record.parent / "evidence")
+        shutil.copy(record, self.reg / "053_Fuselage")
+        found = rp.record_files(self.reg)
+        self.assertEqual(knot_check.record_files(self.reg), found, "the checker of the register keeps the same rule")
+        self.assertEqual([p.parent.name for p in found if p.name == record.name], [record.parent.name, "053_Fuselage"],
+                         "the copy under evidence is left out, the copy elsewhere is not")
 
     def test_file_name_differs_from_the_knot_id(self):
         self.knot_file("NRG").rename(self.reg / "000_General" / "KNOT-EWTW-NRX-001.yaml")
