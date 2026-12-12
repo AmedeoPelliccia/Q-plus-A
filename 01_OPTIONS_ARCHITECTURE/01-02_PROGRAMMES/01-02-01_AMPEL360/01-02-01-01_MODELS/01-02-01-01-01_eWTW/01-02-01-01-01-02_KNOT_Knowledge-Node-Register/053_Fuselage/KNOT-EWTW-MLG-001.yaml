@@ -29,6 +29,16 @@ knot:
     note: Main landing gear trunnion mounting
   - view: finding
     ref: F04
+  - view: model
+    ref: README §3 row 11
+  - view: PBS
+    ref: eWTW-PBS-032-000
+    relation: gates
+    note: The station of the main gear leg and its interface to the structure that carries the trunnions
+  - view: PBS
+    ref: eWTW-PBS-057-000
+    relation: gates
+    note: Main landing gear trunnion attachment, where the wing carries it
   options:
   - id: A
     text: trunnions on the wing
@@ -46,10 +56,52 @@ knot:
       taxonomy: '053'
       element: Main landing gear trunnion attachment
       key: mlg-trunnion-attachment
-  criteria: []
+  criteria:
+  - id: M1
+    class: mandatory
+    text: 'An overload failure of the main gear in take-off or landing is not likely to spill enough fuel to be a fire hazard. Applies to both options'
+    source: 'EASA CS 25.721(a), CS-25 Amendment 28 of 15 December 2023 (ED Decision 2023/021/R), read paragraph by paragraph on 2026-12-09 for the chapter 032 research of S-ATLAS (SATLAS-RES-032-001 v0.3.0, its reference B97 at node 032-000). That record registers paragraph (a) only and read the acceptable means in the table of contents only: KNU-EWTW-MLG-001-03 reads the other paragraphs and the acceptable means at the source. CS-25 is read as the basis and no record declares it. Proposed on 2026-12-11, ahead of the research: no research record of this register supports it yet'
+    weight: null
+    threshold: null
+    state: PROPOSED
+  - id: T1
+    class: tradable
+    text: 'The fuel loaded on the scoring mission of 1,100 km, through the structure mass and the drag that each option adds, counted on one accounting boundary for both options. Proposed first among the traded criteria; the margin that makes a difference significant is to be approved before any comparison'
+    source: 'Rule 19 of AMPEL360-KNOT-CM-004; the same measure is the north star of KNOT-EWTW-CRZ-001 by decision of the authority of 2026-11-16 (its criterion T2). Proposed on 2026-12-11, ahead of the research of KNU-EWTW-MLG-001-03. No precedence, no margin and no north-star mark are entered: no margin is approved, so the KNOT has no north star and is not scored (rules 5 and 19)'
+    weight: null
+    threshold: null
+    state: PROPOSED
   maturity_required: []
-  assumptions: []
-  couplings: []
+  assumptions:
+  - text: 'no record states the vertical position of the wing on the fuselage, and its planform is open; the model declares an unpressurised pack bay in a wing-to-fuselage fairing that it calls a belly fairing'
+    ref:
+      view: model
+      ref: README §2
+  - text: 'where the fuel is carried is open — in the wing box, in the energy-carrier bay of the fuselage, or in both — and a propulsion battery is carried only if one is retained'
+    ref:
+      view: model
+      ref: README §5
+  - text: 'CS-25 at Amendment 28 is read as the certification basis, and no record declares the basis'
+    ref:
+      view: model
+      ref: README §5
+  couplings:
+  - knot: KNOT-EWTW-WNG-001
+    note: under option A the wing carries the trunnions; its planform is open there, and no record states its vertical position, which sets the length of a leg that the wing carries
+  - knot: KNOT-EWTW-FUS-001
+    note: the cross-section sets the room for a gear bay under the floor and, under option B, the fuselage structure that carries the trunnions
+  - knot: KNOT-EWTW-FUL-001
+    note: where the fuel is carried sets what an overload failure of the gear can reach (criterion M1); the energy-carrier bay has its integration loads in the centre fuselage, 053-200, where the gear bay is
+  - knot: KNOT-EWTW-KEL-001
+    note: the keel beam runs through the gear-bay cut-out; the location of the trunnions bears on the size of the cut-out and on the loads that the keel and the frames beside it carry
+  - knot: KNOT-EWTW-LUG-001
+    note: under option A the ground loads of the main gear enter the wing, and the wing attachment carries part of them to the fuselage
+  - knot: KNOT-EWTW-ACT-001
+    note: the configuration of the main landing gear sets what its retraction, its brakes and its steering ask; this record holds the location of the trunnions only
+  - knot: KNOT-EWTW-PRP-001
+    note: propulsors carried along the wing ask a clearance from the ground, which bears on the height of the wing and so on the leg of option A
+  - knot: KNOT-EWTW-MAS-001
+    note: the mass of the leg and of its support structure enters the empty mass, and through it the fuel of criterion T1
   rulings: []
   reopen_if: []
   knus:
@@ -62,6 +114,10 @@ knot:
       - How do transport aircraft with wing-mounted and with fuselage-mounted main gear carry the loads, and what does each cost in structure mass and bay volume?
       - What drives the choice for high-wing and low-wing regional aircraft of about 100 passengers?
       - How does each option interact with the wing box and the keel beam?
+      - What drag do the fairings, pods or sponsons that house the main gear add in each arrangement, by measurement or by published data, for aircraft of 70 to 130 seats?
+      - Which wheel track, which stability on the ground and which clearances of the tail, of the nacelles and of propellers do aircraft of each arrangement reach?
+      - How are the leg and its support structure reached, inspected and replaced in each arrangement, and how many parts and interfaces does the support structure have, counted on a common basis?
+      - Which aircraft of 70 to 130 seats carry the main gear on the wing, on the fuselage or on an engine nacelle, since when, and with what experience in service?
     serves: []
     outputs:
     - view: EBS
@@ -88,6 +144,28 @@ knot:
     lifecycle_phase: LC-A
     progress: NOT_STARTED
     created_date: '2026-11-08'
+    start_date: null
+    end_date: null
+    evidence_refs: []
+  - knu_id: KNU-EWTW-MLG-001-03
+    title: Decision criteria and maturity thresholds
+    knu_class: REQUIREMENT_SET
+    description: Criteria for the location of the main gear trunnions, drawn from ReqBS and TPMS, with the fuel loaded on the scoring mission first
+    research_brief:
+      questions:
+      - Which criteria do published designs use to place the main gear of a transport aircraft — structure mass, drag of the fairing or pod, bay volume, wheel track and stability on the ground, maintenance access?
+      - 'Which criteria follow from certification and cannot be traded? What does CS 25.721 ask, in each of its paragraphs and with its acceptable means of compliance, where fuel or another energy store is near the gear, its bay or its support structure? What does CS 25.734 ask of what sits in or beside the bay? Which rules bound the stability on the ground and the clearances of each arrangement?'
+    serves: []
+    outputs:
+    - view: ReqBS
+      ref: null
+    - view: TPMS
+      ref: null
+    exit: Criteria in order of precedence and thresholds approved by the authority and written into this record
+    owner: STK_SE
+    lifecycle_phase: LC-A
+    progress: NOT_STARTED
+    created_date: '2026-12-11'
     start_date: null
     end_date: null
     evidence_refs: []
