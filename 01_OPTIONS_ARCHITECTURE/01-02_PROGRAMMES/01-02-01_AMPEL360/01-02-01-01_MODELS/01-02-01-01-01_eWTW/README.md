@@ -19,8 +19,8 @@ standard_scope: governance
 | Size class | 100 passengers, kept by ruling R2 of [`KNOT-EWTW-NRG-001`][KNOT-REG] ([SBS README][SBS] §6) |
 | Propulsion posture | Conventional fuel in a thermal machine that generates electricity, with or without a propulsion battery. Batteries alone are excluded since ruling R2 of 2026-11-14, until a demonstrated pack closes the requirement mission. No hydrogen on board — liquid hydrogen is allocated to the [BWB-Q100][BWB] (architecture authority, 2026-11-07). The chain itself is open (`KNOT-EWTW-PRP-001`) |
 | Status | **DRAFT** — concept definition; every identifier `PLANNED`; not a design baseline |
-| Version | 0.3.44 |
-| Date | 2026-12-06 |
+| Version | 0.3.45 |
+| Date | 2026-12-12 |
 | Owner | Amedeo Pelliccia — GQAOA |
 | Lifecycle stage | `LC-A` Conceptual Design, per `02_LIFECYCLE_MODEL` v0.7.1 rev. I — see [§6](#6-lifecycle-baselines-and-the-path-to-first-release) |
 | Conventions | [`AMPEL360-PBS-PN-CM-001`][CM-001] Issue 2 · [`AMPEL360-SBS-ID-CM-002`][CM-002] |
@@ -74,13 +74,13 @@ Derived from `main` at `279bb700`, 2026-10-12, and unchanged at `e212e121`, 2026
 - the fuselage PBS `053` — ten sections `053-000 … 053-900`, identifiers `PLANNED`;
 - the energy-carrier structural provisions `053-900` — bay structure (`053-900-010`), crash protection and containment interface (`053-900-020`), mount and attach fittings (`053-900-030`) and the electric-energy maintenance compartment (`053-900-040`), with load overlays in `053-200` (bay integration) and `053-700` (bay support and crash);
 - no auxiliary fuel tank: its footprint is preserved inert (`053-900-050`);
-- the pack-bay and belly-fairing architecture — an unpressurised pack bay in the wing-to-fuselage fairing (`053-200-020`, pack-mount rails `EWTW-532002-050`);
+- the pack-bay and belly-fairing architecture — an unpressurised pack bay in the wing-to-fuselage fairing (`053-200-020`, pack-mount rails `EWTW-532002-050`). Where the fairing sits on the fuselage, and the bay with it, is open since 2026-12-11 (`KNOT-EWTW-WVP-001`): the name *belly fairing* does not decide it;
 - an **electric, bleedless ECS based on E-packs** — taxonomy homes S-ATLAS [`021-100`][S-021-100] *Air Compression (Electric)* for its compressors and [`021-510`][S-021-510] *Environmental Cooling Unit — Electric* for its cooling; the PBS holds chapter `036` as *Pneumatic — Vacated*;
 - tailcone provisions for the Auxiliary Power Module — mounts (`053-400-020`), firewall and thermal provisions (`053-400-030`): a location and a fire boundary, not a technology.
 
 **The one system-level change already identifiable** is the transfer of the ECS power source from the engine's pneumatic domain to the electrical domain. It couples E-pack sizing to generation, distribution, protection and heat rejection — before any propulsion decision is taken.
 
-**Open decisions**, which together gate the preliminary-design baseline: the energy carrier · the propulsion chain · the electrical sources · the role of energy storage · the architecture of essential power · the cruise point · the certification basis · the generation architecture · the location of the fuel · the fuselage section and cabin · the wing planform · the drag polar · the empty mass · auxiliary power and the stand · ice protection · the cooling cycle of the packs · actuation and utility power — the seventeen configuration decisions registered as KNOTs in [§5](#5-open-knots). The structure of the energy-carrier bay does not determine its content: batteries and conventional fuel tanks would each require a different realisation; cryogenic tanks are out of scope. The pages that called it a battery bay are amended or withdrawn ([F01](#9-findings)).
+**Open decisions**, which together gate the preliminary-design baseline: the energy carrier · the propulsion chain · the electrical sources · the role of energy storage · the architecture of essential power · the cruise point · the certification basis · the generation architecture · the location of the fuel · the fuselage section and cabin · the wing planform · the drag polar · the empty mass · auxiliary power and the stand · ice protection · the cooling cycle of the packs · actuation and utility power · the vertical position of the wing — the eighteen configuration decisions registered as KNOTs in [§5](#5-open-knots). The structure of the energy-carrier bay does not determine its content: batteries and conventional fuel tanks would each require a different realisation; cryogenic tanks are out of scope. The pages that called it a battery bay are amended or withdrawn ([F01](#9-findings)).
 
 ---
 
@@ -92,7 +92,7 @@ The S-ATLAS column gives taxonomy homes. PBS codes are PBS-local (CM-001 §3.1) 
 
 | # | System | S-ATLAS | FBS | To be represented for eWTW | St. |
 |---|---|---|---|---|:-:|
-| 1 | Airframe | `051–059` | `50` · `10` | Fuselage, wings, empennage, propulsor attachments, doors, floors, compartments, fairings, equipment supports. Energy-carrier provisions, E-pack installation, penetrations, access and mass distribution | D·I |
+| 1 | Airframe | `051–059` | `50` · `10` | Fuselage, wings, empennage, propulsor attachments, doors, floors, compartments, fairings, equipment supports. Energy-carrier provisions, E-pack installation, penetrations, access and mass distribution. The vertical position of the wing is open (`KNOT-EWTW-WVP-001`) | D·I·O |
 | 2 | Energy-carrier storage and delivery | `028` · `064` | `30` | Carrier containment, supports, charging or refuelling interfaces, gauging, isolation, links to consumers. **Conventional fuel is carried in every option since ruling R2**, and a propulsion battery in option C only. A bay is declared (`053-900`) and was defined for batteries; where the fuel is carried is not decided | D·O |
 | 3 | Propulsion | `061–069` · `071–074` · `076–077` | `20` | Propulsive units, installation, power transmission, control and monitoring. **Electric propulsors in every option since ruling R2**: inverters, motors, optional gearboxes, propellers or fans. They are fed by a thermal machine on conventional fuel that generates electricity, in PBS group `060`, opened with chapter `068`. Distributed or concentrated propulsion is open | D·O |
 | 4 | Electrical generation and storage | `024` · `068` · `074` | `30` · `40` | Main sources, conversion, storage, start, energy management. **A turbogenerator (`068`) is a source in every option since ruling R2**; batteries alone left the option set with it, and fuel cells (`075`) with hydrogen. The E-pack creates a significant demand; it does not determine the role of batteries, which is open | D·I·O |
@@ -100,7 +100,7 @@ The S-ATLAS column gives taxonomy homes. PBS codes are PBS-local (CM-001 §3.1) 
 | 6 | Thermal management | `021` · `078` | `70-40` · `20-40` · `30-30` | Equipment cooling, heat exchangers, ventilation, liquid loops, air inlets and outlets — integrated with the E-pack installation; a thermal-machine loop in every option since ruling R2, and a propulsion-battery loop in option C only | I·O |
 | 7 | Flight controls | `027` · `022` | `60` | Computers, sensors, primary and secondary surfaces, actuators. No model-specific change declared; differential thrust only if distributed propulsion is chosen | O |
 | 8 | Actuation and utility power | `029` | `60-50` · `110-20` | Pumps, accumulators, actuators, hydraulic lines, possible EHA and EMA. The electric ECS does not decide the fate of hydraulics — technology allocated function by function (`KNOT-EWTW-ACT-001`) | O |
-| 9 | ECS, pressurisation, pneumatics | `021` · `036` | `70-10` · `70-20` | E-packs (`021-510`), electric compressors (`021-100`), air treatment, distribution, recirculation, thermal regulation, cabin pressure. **Bleedless ECS declared**; pack bay in the belly fairing; any other pneumatic consumer is treated separately. The cooling cycle of the packs is open (`KNOT-EWTW-ECS-001`) | D·O |
+| 9 | ECS, pressurisation, pneumatics | `021` · `036` | `70-10` · `70-20` | E-packs (`021-510`), electric compressors (`021-100`), air treatment, distribution, recirculation, thermal regulation, cabin pressure. **Bleedless ECS declared**; pack bay in the wing-to-fuselage fairing, whose place on the fuselage is open (`KNOT-EWTW-WVP-001`); any other pneumatic consumer is treated separately. The cooling cycle of the packs is open (`KNOT-EWTW-ECS-001`) | D·O |
 | 10 | Ice and rain protection | `030` | `70-30` | Surfaces and inlets, probes and windshield heating, rain removal. Technology open (`KNOT-EWTW-ICE-001`): **a bleedless ECS is not an aircraft without bleed** | O |
 | 11 | Landing gear, braking, steering | `032` | `110` · `50-40` | Legs, retraction, wheels, brakes, anti-skid, steering, doors, structural interfaces. Bay and fitting structure defines an integration scope, not the gear design: NLG bay `053-100-020` with NLG fittings `053-800-030`, MLG wheelwell `053-200-030`. The MLG configuration is open (`KNOT-EWTW-MLG-001`) | I·O |
 | 12 | Avionics and flight management | `022` · `023` · `031` · `034` · `042` · `046` | `80` · `90` | Navigation, communication, surveillance, guidance, instruments, alerting, systems management; E-pack control and indication now, energy management once the sources are chosen | I·O |
@@ -148,6 +148,8 @@ These are LC-B deliverables — *major configuration decisions* in the [lifecycl
 
 **Seating fixed on 2026-12-06** by ruling R1 of `KNOT-EWTW-FUS-001`: the cabin seats its 100 passengers four abreast, two and two, with one aisle; the cabin width and the cross-section stay open. Liquid hydrogen stays with the [BWB-Q100][BWB], and the wide tube is no longer meant as the ground for tanks of liquid hydrogen: of the two purposes stated on 2026-11-16, comfort stays. The ruling scores and excludes no option. The figures of the working reference were computed at five abreast and stay so until they are computed again.
 
+**Wing height opened on 2026-12-11** by decision of the architecture authority, on the research of `KNOT-EWTW-MLG-001`, which is not in the register yet: no record said where the wing meets the fuselage, and `KNOT-EWTW-WVP-001` asks whether it is low, with its box under the cabin floor, or high, with its box above the cabin. Its record names chapters `053` and `057` and gates the station of the wing-to-fuselage fairing (`053-200-020`): where the fairing sits, with the pack bay in it. The decision is coupled to the main landing gear, and neither depends on the other: one unit of `KNOT-EWTW-MLG-001` draws the four pairings of wing position and gear support, a second compares them, and both choices stay open. No criterion is entered, and no option is scored.
+
 | KNOT | Question | Unblocks (§3 rows) | Meanwhile | Proposed owner |
 |---|---|---|---|---|
 | `KNOT-EWTW-NRG-001` | Energy carrier: batteries, conventional fuel for a thermal machine — or both? Cryogenic hydrogen is out of scope | 2 · 4 · 6 · 14, and the content of `053-900` | Assumed: the carrier is not aft of the rear pressure bulkhead ([`BL-053-300-010-A2`][BL-A2]). `KNOT-MRTT-CMA-001` targets commonality with the eWTW family under an LH₂ baseline — a premise the eWTW no longer offers; to be revisited in the [MRTT-Q300][MRTT] model | `STK_SE` |
@@ -167,10 +169,11 @@ These are LC-B deliverables — *major configuration decisions* in the [lifecycl
 | `KNOT-EWTW-ICE-001` | Ice protection: how are the wing, the tail, the propellers and the inlets protected with no bleed air — heat, expulsion, boots, or a combination? | 10 | The essential-loads analysis leaves it unsupplied after the loss of the normal sources; no load analysis carries it | `STK_SE` |
 | `KNOT-EWTW-ECS-001` | Cooling cycle of the packs: an air cycle fed by the electric compressors, a vapour cycle, or both? | 6 · 9 | Electric packs declared with no cycle; the concept of operations carries no figure of power | `STK_SE` |
 | `KNOT-EWTW-ACT-001` | Actuation and utility power: central hydraulics with electric pumps, local electro-hydraulic units, or electromechanical actuators — function by function? | 7 · 8 · 11 | Load L10 of the essential-loads analysis stands for the power of the surfaces whatever the technology | `STK_SE` |
+| `KNOT-EWTW-WVP-001` | Vertical position of the wing: low, with its box under the cabin floor, or high, with its box above the cabin? | 1, with the wing (`057`) and the station of the wing-to-fuselage fairing (`053-200-020`) | No record states the height of the wing. The model declares a pack bay in a wing-to-fuselage fairing that it calls a belly fairing, and the mission screening keeps the airframe of the reference type | `STK_SE` |
 
 The architecture-relations projection is a pilot, not an inventory of every eWTW decision. It covers only roles explicitly configured in `programme-relations.yaml`: electric power for propulsion (`KNOT-EWTW-SRC-001`) and essential electrical power (`KNOT-EWTW-ESS-001`). The AUX, ICE, ECS and ACT decisions above are not projected.
 
-The decisions constrain one another. The carrier is the root; sources and propulsion chain are best closed together. Since 2026-11-14 the carrier and the sources are deferred to the role of storage, and the cruise point and the certification basis come before the decisions they feed. The four system decisions opened on 2026-11-24 hang from them:
+The decisions constrain one another. The carrier is the root; sources and propulsion chain are best closed together. Since 2026-11-14 the carrier and the sources are deferred to the role of storage, and the cruise point and the certification basis come before the decisions they feed. The four system decisions opened on 2026-11-24 hang from them. The vertical position of the wing, opened on 2026-12-11, depends on none of them in its record: of its eleven couplings the diagram draws two, to the wing planform and to the fuselage section. Its coupling to the main landing gear is not drawn, because `KNOT-EWTW-MLG-001` is in the table under the diagram; the two are assessed together:
 
 ```mermaid
 flowchart LR
@@ -192,6 +195,7 @@ flowchart LR
   ICE["KNOT-EWTW-ICE-001<br/>ice protection"]
   ECS["KNOT-EWTW-ECS-001<br/>cooling cycle of the packs"]
   ACT["KNOT-EWTW-ACT-001<br/>actuation and utility power"]
+  WVP["KNOT-EWTW-WVP-001<br/>vertical position of the wing"]
   NRG --> SRC
   NRG --> PRP
   SRC ---|"closed together"| PRP
@@ -235,6 +239,8 @@ flowchart LR
   CRZ --> ECS
   ECS ---|"coupled"| AUX
   ACT ---|"coupled"| ESS
+  WVP ---|"coupled"| WNG
+  WVP ---|"coupled"| FUS
 ```
 
 ### Ownership and taxonomy rulings
@@ -243,7 +249,7 @@ Recorded as pending in the PBS; each decides where a scope lives.
 
 | KNOT | Question | Recorded at | Proposed owner |
 |---|---|---|---|
-| `KNOT-EWTW-MLG-001` | MLG configuration: trunnions on wing or on fuselage structure? The committed `053-200` completion engine states wing-mounted trunnions as fact — amend its note or rule before it is applied | `053-200-030` | `STK_SE` |
+| `KNOT-EWTW-MLG-001` | MLG configuration: trunnions on wing or on fuselage structure? The committed `053-200` completion engine states wing-mounted trunnions as fact — amend its note or rule before it is applied. Coupled since 2026-12-11 to `KNOT-EWTW-WVP-001`: the two choices are drawn in the same schemes, and neither is scored without the other | `053-200-030` | `STK_SE` |
 | `KNOT-EWTW-LUG-001` | Wing-attach lugs: fuselage side or `057`? | `053-200-010` | `STK_SE` |
 | `KNOT-EWTW-KEL-001` | Keel-beam taxonomy home: extend S-ATLAS `053-600`, or bind to an existing node? The station has no `realizes:`, and the `053-200` engine declares `ICD-EWTW-532003-536009` toward it | `053-600-090` | `STK_CM` |
 | `KNOT-EWTW-DFN-001` | Dorsal-fin root fairing: `053` or `055`? | `053-400-040` | `STK_SE` |
@@ -324,6 +330,7 @@ On 2026-11-24 the authority took the first part of step 4 and prepared step 5, b
 On 2026-12-06 the authority fixed the seating, outside the order of the steps, by [ruling R1](01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/KNOT-EWTW-FUS-001_ruling-R1_2026-12-06.md) of the fuselage: four abreast, two and two, with one aisle. It is a decision on the product and not a scoring; the cabin width and the cross-section stay for step 5. The same act withdrew the second purpose of the wide tube, the ground for tanks of liquid hydrogen, so step 4 asks one criterion of the section, comfort, and its row in the table is restated. The working reference keeps its cruise point and its wing. Its seating, five abreast, is superseded, and no cabin width is taken in its place yet.
 
 - **Not on this path.** The other KNOTs do not gate the concept baseline. The generation architecture, the role of storage, essential power, the place of the fuel, the propulsion chain beyond the kind of propulsor, the certification basis, and the four system decisions opened on 2026-11-24 — auxiliary power, ice protection, the cooling cycle and actuation — are due at the preliminary-design baseline; each stays open under a recorded assumption that names it. The KNOTs of the rear fuselage stations belong to their own scope.
+- **The height of the wing.** `KNOT-EWTW-WVP-001`, opened on 2026-12-11, is due before `REV-B_RELEASED` of any scope it affects, and no record assumes a height meanwhile; `KNOT-EWTW-MLG-001`, to which it is coupled, is due before the `053-200` depth pass is applied. This path was proposed before the KNOT was opened: it does not say whether the reference configuration of step 5 takes a height of the wing, by ruling or as a recorded assumption.
 - **What can hold it.** No critical element of the cruise point has a readiness level on record, and the release asks for one. The polar is of first order: where it cannot separate two options, step 5 gives a reference and not a ruling. No baseline record exists for the aircraft scope, and the measure and the value of comfort, the purpose of the wide tube that stays, are the authority's to state, with the cabin width of four abreast. The screening does not meet the objective of 26 % with the options as written. Since ruling R2 the objective gates the preliminary-design baseline through the justified upper limit of the margin; the method that builds that limit is proposed and not ratified.
 
 ---
@@ -464,6 +471,7 @@ The KNOT register and the architecture relations are verified with their own com
 | 0.3.42 | 2026-12-04 | Figures of the first budget (KNOT register 0.11.35): the stresses of five lines beside the published values read, the fold method with the range of its data, the mass of heat rejection and the power at four boundaries, drawn and checked by `tools/budget_figures.py` |
 | 0.3.43 | 2026-12-06 | Ruling R4 of `KNOT-EWTW-NRG-001` recorded (KNOT register 0.11.36): the take-off power of the screenings is a demand at the shafts of the propulsors, 0.20 kW/kg as an assumption. The mission screening counts each unit at the boundary of its rating, and the turbogenerator figures give the demand by technology set and the size the cruise asks over it, by point and by method. The row of `KNOT-EWTW-GEN-001` tells the result tabulated at 30,000 ft and 350 kt from the one carried to the working reference. Fuel, margin and metric do not change, and no KNOT changes state |
 | 0.3.44 | 2026-12-06 | Ruling R1 of `KNOT-EWTW-FUS-001` recorded (KNOT register 0.11.37): four abreast, two and two, with one aisle; the cabin width and the cross-section stay open. Liquid hydrogen stays with the BWB-Q100, and the wide tube is no longer meant as the ground for tanks of liquid hydrogen. Step 4 of the path asks one criterion of the section, comfort. The seating of the working reference is superseded and no cabin width is taken in its place; its figures are those of five abreast until they are computed again. No option is scored or excluded |
+| 0.3.45 | 2026-12-12 | `KNOT-EWTW-WVP-001` opened (KNOT register 0.11.38): the vertical position of the wing, low or high, by decision of the authority of 2026-12-11, coupled to `KNOT-EWTW-MLG-001`. Eighteen configuration decisions. §2 and row 9 of §3 say that where the wing-to-fuselage fairing sits is open, and row 1 of §3 takes the open decision; §5 takes a dated paragraph, a row, a node of the diagram with two of its couplings, and the coupling in the row of `KNOT-EWTW-MLG-001`; the path to the concept baseline takes a bullet on the height of the wing. No option is scored or excluded, and no existing KNOT changes state |
 
 [SBS]: 01-02-01-01-01-01_SBS_System-Breakdown-Structure/
 [CM-001]: 01-02-01-01-01-01_SBS_System-Breakdown-Structure/01-02-01-01-01-01-01_PBS_Product-Breakdown-Structure/AMPEL360-PBS-PN-CM-001_Assembly-Station-and-Part-Number-Breakdown.md
