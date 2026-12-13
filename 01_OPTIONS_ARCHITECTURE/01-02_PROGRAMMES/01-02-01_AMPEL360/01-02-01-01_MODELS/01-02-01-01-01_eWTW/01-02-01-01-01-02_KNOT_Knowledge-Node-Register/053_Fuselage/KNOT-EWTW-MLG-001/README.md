@@ -114,7 +114,7 @@ None recorded.
 
 ### `KNU-EWTW-MLG-001-02` — 053-200 engine note
 
-- **What it does.** The committed 053-200 completion engine states wing-mounted trunnions as fact: amend its note, or rule first
+- **What it does.** Check the 053-200 boundary note and generated interfaces on a copy. Version 1.3.1 assigned the trunnion support to the wing. Verify that the engine preserves both options until a ruling and flags any prior ICD-EWTW-532003-057 allocation for review.
 - **Exit.** Before applying the 053-200 depth pass, retain both options in the generator or align it with the recorded ruling. Check the 532003 boundary note, including its legacy “ATA 032” and “ATA 057” labels, and the wheelwell station output on a copy. Account for ICD-EWTW-532003-057 in both the seed and any previously generated interfaces.
 - **Outputs.** `model` complete_PBS-053-200.py
 - **Evidence.** None on record.
