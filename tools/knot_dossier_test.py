@@ -1,4 +1,4 @@
-# Generated 2026-12-12 - knot_dossier_test.py (0.1.0)
+# Generated 2026-12-12 - knot_dossier_test.py (0.2.2)
 """Tests of tools/knot_dossier.py on the dossiers of the eWTW KNOT register. Run from the repository root:
 
     python3 tools/knot_dossier_test.py
@@ -256,6 +256,72 @@ class KnotDossier(unittest.TestCase):
         for topic in ("CRZ", "TSI", "LCM"):
             heads = [line for line in self.page(topic).read_text(encoding="utf-8").split("\n") if line.startswith("## ")]
             self.assertEqual(heads[:3], ["## Question", "## Where the decision stands, as the record shows it", "## In this dossier"], topic)
+
+    def agenda(self, record):
+        text = record.with_name("README.md").read_text(encoding="utf-8")
+        standing = text.split("## Where the decision stands, as the record shows it", 1)[1].split("## In this dossier", 1)[0]
+        return standing.partition("### Units awaiting a start")[2]
+
+    def test_all_not_started_units_are_listed_once_from_the_record(self):
+        for record in kd.rp.record_files(self.reg):
+            knot = yaml.safe_load(record.read_text(encoding="utf-8"))["knot"]
+            expected = [u["knu_id"] for u in knot["knus"] if u["progress"] == "NOT_STARTED"]
+            agenda = self.agenda(record)
+            self.assertEqual(re.findall(r"^\| `(KNU-[^`]+)` \|", agenda, re.M), expected, knot["knot_id"])
+            if expected:
+                for field in ("`IN_PROGRESS`", "`start_date`", "`evidence_refs`", "`end_date`"):
+                    self.assertIn(field, agenda)
+
+    def test_agenda_preserves_conditions_and_flags_a_deferred_decision(self):
+        unit = {"knu_id": "KNU-EWTW-TST-001-01", "title": "Check the interface", "owner": "STK_SE",
+                "progress": "NOT_STARTED", "research_brief": {"questions": ["Which loads govern?"]}}
+        knot = {"status": "DRAFT", "resolution": "OPEN", "knus": [unit]}
+
+        def render():
+            return "\n".join(kd.units_to_start(knot))
+
+        self.assertIn("Launch research for uncovered questions — Which loads govern?", render())
+        self.assertIn("It does not confirm readiness or authorise a start", render())
+        self.assertIn("Review existing results before commissioning more research", render())
+        unit["condition"] = "only when the allocation is approved"
+        self.assertIn("When the recorded condition is met, launch research for uncovered questions", render())
+        self.assertIn(unit["condition"], render())
+        knot["resolution"] = "DEFERRED"
+        self.assertIn("Confirm the scope of this research under the `DEFERRED` record", render())
+        self.assertNotIn("launch research", render().lower())
+        knot["resolution"] = "OPEN"
+        unit["research_brief"] = None
+        self.assertIn("Start work once the recorded condition is met", render())
+        self.assertIn(unit["condition"], render())
+        del unit["condition"]
+        self.assertIn("Start work when inputs are ready — Check the interface", render())
+
+    def test_start_changes_the_front_page_and_preserves_a_separate_working_file(self):
+        def prepare(knot):
+            units = {u["knu_id"]: u for u in knot["knus"]}
+            for unit_id in ("KNU-EWTW-DAT-001-01", "KNU-EWTW-DAT-001-02"):
+                units[unit_id].update(progress="NOT_STARTED", start_date=None, end_date=None, evidence_refs=[])
+
+        self.edit("DAT", prepare)
+        record = self.record("DAT")
+        self.assertEqual(kd.run(self.reg, "write")[0], [])
+        self.assertIn("KNU-EWTW-DAT-001-01", self.agenda(record))
+        note = self.page("DAT", "ACTIONS.md")
+        note.write_text("Working copy\n", encoding="utf-8")
+
+        def start(knot):
+            unit = next(u for u in knot["knus"] if u["knu_id"] == "KNU-EWTW-DAT-001-01")
+            unit.update(progress="IN_PROGRESS", start_date="2026-12-12", end_date="2026-12-19")
+
+        self.edit("DAT", start)
+        before = self.record("DAT").read_bytes()
+        self.assertEqual(kd.run(self.reg, "write")[0], [])
+        self.assertNotIn("KNU-EWTW-DAT-001-01", self.agenda(record))
+        self.assertIn("KNU-EWTW-DAT-001-02", self.agenda(record))
+        self.assertIn("target end 2026-12-19", self.page("DAT").read_text(encoding="utf-8"))
+        self.assertEqual(self.record("DAT").read_bytes(), before)
+        self.assertEqual(note.read_text(encoding="utf-8"), "Working copy\n")
+        self.assertEqual(kd.run(self.reg, "write")[1][1:], [])
 
     # a record and its attachments
     def test_a_copy_of_a_record_under_evidence_is_an_attachment(self):
