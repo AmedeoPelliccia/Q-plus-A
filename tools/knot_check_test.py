@@ -54,7 +54,13 @@ class KnotCheck(unittest.TestCase):
         bad, prov, lines = knot_check.check(self.reg, TAX, PBS)
         self.assertEqual(bad, [])
         self.assertEqual(prov, [], "ruling R1 of the energy carrier was completed on 2026-11-14")
-        self.assertTrue(lines[0].startswith("27 KNOTs, 86 KNUs"))
+        # Count canonical dossiers independently of the checker's recursive reader.
+        records = [p for p in self.reg.glob("*/KNOT-*/KNOT-*.yaml")
+                   if p.parent.name == p.stem and p.parent.parent.name != "evidence"]
+        self.assertTrue(records)
+        units = sum(len(yaml.safe_load(p.read_text(encoding="utf-8"))["knot"]["knus"])
+                    for p in records)
+        self.assertTrue(lines[0].startswith(f"{len(records)} KNOTs, {units} KNUs,"), lines[0])
         self.assertIn("Control: `CAD`", lines)
         self.assertIn("Obligation: `CRT`", lines)
 
