@@ -465,3 +465,20 @@ knot:
     evidence_refs:
     - view: EBS
       ref: 000_General/evidence/KNOT-EWTW-ACT-001_actuation-and-utility-power_2026-11-28.md
+  - knu_id: KNU-EWTW-ACT-001-04
+    title: Taxonomy homes of the actuation technologies
+    knu_class: CONTROLLED_ARTEFACT
+    description: 'For each function of this record and each technology of its options, the S-ATLAS node that is its home. For the extension and retraction of the gear, for its brakes and for its steering, the titles of the nodes name a technology; for the flight controls they name the function, powered actuation, and for the doors the more electric actuation is a topic of the closure group of the chapter. The home of a function under each technology that this record keeps open is settled by a title that names the function, by extension, or by binding to an existing node. Author act: the taxonomy is a protected area'
+    research_brief: null
+    serves: []
+    outputs:
+    - view: taxonomy
+      ref: null
+    exit: Each function and each technology of the option set has a home that resolves in S-ATLAS, recorded before a ruling allocates a technology to a function
+    owner: STK_CM
+    lifecycle_phase: LC-A
+    progress: NOT_STARTED
+    created_date: '2026-12-11'
+    start_date: null
+    end_date: null
+    evidence_refs: []
