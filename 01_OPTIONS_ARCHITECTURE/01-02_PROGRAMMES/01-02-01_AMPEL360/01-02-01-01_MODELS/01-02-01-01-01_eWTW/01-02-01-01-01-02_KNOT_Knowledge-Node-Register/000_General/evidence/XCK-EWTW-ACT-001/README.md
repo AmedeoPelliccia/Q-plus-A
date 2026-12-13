@@ -7,7 +7,7 @@ standard_scope: governance
 
 | | |
 |---|---|
-| KNOT | [`KNOT-EWTW-ACT-001`](../../KNOT-EWTW-ACT-001.yaml) Actuation and utility power |
+| KNOT | [`KNOT-EWTW-ACT-001`](../../KNOT-EWTW-ACT-001/KNOT-EWTW-ACT-001.yaml) Actuation and utility power |
 | Serves | The review of `KNU-EWTW-ACT-001-01` to `-03`: a second reading of report A against its sources. Not a research record and not a figure of record |
 | Version | 0.1.0 · 2026-11-28 |
 | Produced by | The producer of report D, which wrote the cross-check and its addendum on 2026-11-28; the author relayed both. Report D's worksheet is beside this folder, in [`PHS-EWTW-ACT-001`](../PHS-EWTW-ACT-001/README.md). D and this cross-check are **one lineage of research**: where they agree, that is one reading, not two. Deposited by Claude, on the ruling of the author of 2026-11-28 |

@@ -125,7 +125,7 @@ rows:
       50 bodies under their part numbers. Its report is the one of record once the author
       commits it into the node, which lies in the PBS (model README, finding F23).
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CAD-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CAD-001/KNOT-EWTW-CAD-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-PRP-001
@@ -139,7 +139,7 @@ rows:
       four are as reported, seven report that a search found nothing. It keeps the
       objection of the report to opening the PBS group of the thermal machine.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-PRP-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-PRP-001/KNOT-EWTW-PRP-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-SRC-001
@@ -153,8 +153,8 @@ rows:
       by the reviewer at the source, seven are as reported, ten report that a search
       found nothing. It serves two KNOTs.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-SRC-001.yaml
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-STO-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-SRC-001/KNOT-EWTW-SRC-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-STO-001/KNOT-EWTW-STO-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-CRZ-001
@@ -167,7 +167,7 @@ rows:
       statements were read by the reviewer at the source, six are as reported, five report
       that a search found nothing.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRZ-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRZ-001/KNOT-EWTW-CRZ-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-CRZ-001
@@ -182,8 +182,8 @@ rows:
       beside it; it reads the mission screening and does not change it. Written and
       checked by tools/cruise_points.py. A first-order screening; it states no conformity.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRZ-001.yaml
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-GEN-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRZ-001/KNOT-EWTW-CRZ-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-GEN-001/KNOT-EWTW-GEN-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-GEN-001
@@ -197,7 +197,7 @@ rows:
       reported, six report that a search found nothing. It gives no fall of power with
       altitude.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-GEN-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-GEN-001/KNOT-EWTW-GEN-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-GEN-001
@@ -211,7 +211,7 @@ rows:
       holds two published tables of power against altitude and speed, to 30,000 ft. The
       classes of evidence are proposed, and the reviewer is the producer of one report.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-GEN-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-GEN-001/KNOT-EWTW-GEN-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-GEN-001
@@ -225,7 +225,7 @@ rows:
       and checked by tools/turbogenerator_figures.py. It sizes nothing and states no
       conformity.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-GEN-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-GEN-001/KNOT-EWTW-GEN-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-CRT-001
@@ -240,8 +240,8 @@ rows:
       the reviewer at the source, one is as reported, four report that a search found
       nothing. It declares no basis.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRT-001.yaml
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-GEN-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRT-001/KNOT-EWTW-CRT-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-GEN-001/KNOT-EWTW-GEN-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-FUL-001
@@ -255,7 +255,7 @@ rows:
       are as reported, five report that a search found nothing. It reads station
       053-900-050 of the product tree and finds no volume on record for the bay.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-FUL-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-FUL-001/KNOT-EWTW-FUL-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-CRZ-001
@@ -269,7 +269,7 @@ rows:
       order, what it costs, what would open it again, and what it implies on the points
       of the screening. A proposal: it rules nothing and scores no option.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRZ-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRZ-001/KNOT-EWTW-CRZ-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-CRZ-001
@@ -284,7 +284,7 @@ rows:
       the reviewer at the source, five are as reported, six report that a search found
       nothing.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRZ-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRZ-001/KNOT-EWTW-CRZ-001.yaml
 
   - class: ratified-act-or-convention
     subject: KNOT-EWTW-CRZ-001
@@ -297,7 +297,7 @@ rows:
       criterion approved and no option scored. Ratified by the merge of the pull request
       that carries it.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRZ-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRZ-001/KNOT-EWTW-CRZ-001.yaml
 
   - class: ratified-act-or-convention
     subject: KNOT-EWTW-CRZ-001
@@ -310,9 +310,9 @@ rows:
       at least 26 % confirmed. No option scored. Ratified by the merge of the pull request
       that carries it.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRZ-001.yaml
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/053_Fuselage/KNOT-EWTW-FUS-001.yaml
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/057_Wings/KNOT-EWTW-WNG-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRZ-001/KNOT-EWTW-CRZ-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/053_Fuselage/KNOT-EWTW-FUS-001/KNOT-EWTW-FUS-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/057_Wings/KNOT-EWTW-WNG-001/KNOT-EWTW-WNG-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-CRZ-001
@@ -324,9 +324,9 @@ rows:
       span, altitude, section and brace, and a method proposed for the upper limit of
       criterion M5, with a first budget. First order; the method is not ratified.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRZ-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRZ-001/KNOT-EWTW-CRZ-001.yaml
       - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/KNOT-EWTW-CRZ-001_ruling-R2_2026-11-24.md
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/053_Fuselage/KNOT-EWTW-FUS-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/053_Fuselage/KNOT-EWTW-FUS-001/KNOT-EWTW-FUS-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-FUS-001
@@ -339,7 +339,7 @@ rows:
       that a search found nothing. It reads a study of NASA that sizes a blended body and a
       tube-and-wing of 98 seats.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/053_Fuselage/KNOT-EWTW-FUS-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/053_Fuselage/KNOT-EWTW-FUS-001/KNOT-EWTW-FUS-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-WNG-001
@@ -351,7 +351,7 @@ rows:
       of its statements were read by the reviewer at the source, five are as reported, four
       report that a search found nothing.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/057_Wings/KNOT-EWTW-WNG-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/057_Wings/KNOT-EWTW-WNG-001/KNOT-EWTW-WNG-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-AER-001
@@ -363,7 +363,7 @@ rows:
       read by the reviewer at the source, four are as reported, four report that a search
       found nothing. The database of EASA and the forecasts of ICAO were not opened.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-AER-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-AER-001/KNOT-EWTW-AER-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-FUS-001
@@ -376,7 +376,7 @@ rows:
       Produced and reviewed by the same hand on 2026-11-18, at the request of the authority;
       no second reader has checked it.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/053_Fuselage/KNOT-EWTW-FUS-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/053_Fuselage/KNOT-EWTW-FUS-001/KNOT-EWTW-FUS-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-WNG-001
@@ -389,7 +389,7 @@ rows:
       Produced and reviewed by the same hand on 2026-11-18, at the request of the authority;
       no second reader has checked it.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/057_Wings/KNOT-EWTW-WNG-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/057_Wings/KNOT-EWTW-WNG-001/KNOT-EWTW-WNG-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-AER-001
@@ -401,7 +401,7 @@ rows:
       Produced and reviewed by the same hand on 2026-11-18, at the request of the authority;
       no second reader has checked it.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-AER-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-AER-001/KNOT-EWTW-AER-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-AER-001
@@ -413,8 +413,8 @@ rows:
       findings of absence. Produced and reviewed by the same hand on 2026-11-18, by the route
       the authority indicated; no second reader has checked it.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-AER-001.yaml
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRZ-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-AER-001/KNOT-EWTW-AER-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRZ-001/KNOT-EWTW-CRZ-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-AER-001
@@ -431,13 +431,13 @@ rows:
       and checked by the same hand on 2026-11-18; no second reader has checked it. A
       first-order screening; it states no conformity.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/053_Fuselage/KNOT-EWTW-FUS-001.yaml
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/057_Wings/KNOT-EWTW-WNG-001.yaml
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-AER-001.yaml
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-MAS-001.yaml
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRZ-001.yaml
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-PRP-001.yaml
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-FUL-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/053_Fuselage/KNOT-EWTW-FUS-001/KNOT-EWTW-FUS-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/057_Wings/KNOT-EWTW-WNG-001/KNOT-EWTW-WNG-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-AER-001/KNOT-EWTW-AER-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-MAS-001/KNOT-EWTW-MAS-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRZ-001/KNOT-EWTW-CRZ-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-PRP-001/KNOT-EWTW-PRP-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-FUL-001/KNOT-EWTW-FUL-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-CRZ-001
@@ -451,9 +451,9 @@ rows:
       and the span efficiency, with four findings of absence. Produced and reviewed by the
       same hand; no second reader has checked it. The criterion it restates stays proposed.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRZ-001.yaml
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-AER-001.yaml
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-PRP-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRZ-001/KNOT-EWTW-CRZ-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-AER-001/KNOT-EWTW-AER-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-PRP-001/KNOT-EWTW-PRP-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-AER-001
@@ -466,9 +466,9 @@ rows:
       is not in the repository. Produced and reviewed by the same hand; no second reader has
       checked it.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-AER-001.yaml
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRZ-001.yaml
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-GEN-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-AER-001/KNOT-EWTW-AER-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRZ-001/KNOT-EWTW-CRZ-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-GEN-001/KNOT-EWTW-GEN-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-MAS-001
@@ -481,7 +481,7 @@ rows:
       Produced and reviewed by the same hand on 2026-11-18, at the request of the authority;
       no second reader has checked it.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-MAS-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-MAS-001/KNOT-EWTW-MAS-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-SRC-001
@@ -493,7 +493,7 @@ rows:
       the tables are written and checked by tools/conops_check.py. It carries no figure of
       power and states no conformity.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-SRC-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-SRC-001/KNOT-EWTW-SRC-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-AUX-001
@@ -508,7 +508,7 @@ rows:
       rules, one from a text the register has as reported, and two from precedents. The
       reviewer is the producer of one report.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-AUX-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-AUX-001/KNOT-EWTW-AUX-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-AUX-001
@@ -523,7 +523,7 @@ rows:
       no criterion and no load of the eWTW. The reviewer is the producer of the record it
       corrects.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-AUX-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-AUX-001/KNOT-EWTW-AUX-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-ICE-001
@@ -540,7 +540,7 @@ rows:
       2026-11-30, and dated notes carry the effect. The reviewer is the producer of one
       report, and the second reader is the producer of another.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ICE-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ICE-001/KNOT-EWTW-ICE-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-ICE-001
@@ -568,7 +568,7 @@ rows:
       among the three cycles stays open. The reviewer is the producer of one report and of
       the assessment, and the second reader is the producer of two others.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ECS-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ECS-001/KNOT-EWTW-ECS-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-ECS-001
@@ -581,7 +581,7 @@ rows:
       the author on 2026-11-28 for sensitivities, not for sizing, until cabin loads and pack
       maps are accepted. Not a figure of record; it states no conformity.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ECS-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ECS-001/KNOT-EWTW-ECS-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-ACT-001
@@ -598,7 +598,7 @@ rows:
       function stays open. The reviewer is the producer of one report and of the assessment,
       and the second reader is the producer of report D and of the cross-check, one lineage.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ACT-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ACT-001/KNOT-EWTW-ACT-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-ACT-001
@@ -612,7 +612,7 @@ rows:
       Admitted by the author on 2026-11-28 for sensitivities, not for sizing; L10 and E04 keep
       their values. Not a figure of record; it states no conformity.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ACT-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ACT-001/KNOT-EWTW-ACT-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-ACT-001
@@ -627,7 +627,7 @@ rows:
       sources by another producer. This one checks report A 0.1.0, not 0.2.1, and shares
       its lineage with the worksheet of report D (decision of the authority, 2026-11-30).
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ACT-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ACT-001/KNOT-EWTW-ACT-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-ACT-001
@@ -698,8 +698,8 @@ rows:
       this airframe. Drafted by the reviewer from statements in the repository; ratified
       by the merge of the pull request that carries it.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-NRG-001.yaml
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/053_Fuselage/KNOT-EWTW-FUS-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-NRG-001/KNOT-EWTW-NRG-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/053_Fuselage/KNOT-EWTW-FUS-001/KNOT-EWTW-FUS-001.yaml
 
   - class: ratified-act-or-convention
     subject: KNOT-EWTW-NRG-001
@@ -711,8 +711,8 @@ rows:
       main source in every option; the choice of a propulsion battery is deferred to the
       role of storage. Ratified by the merge of the pull request that carries it.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-NRG-001.yaml
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-SRC-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-NRG-001/KNOT-EWTW-NRG-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-SRC-001/KNOT-EWTW-SRC-001.yaml
 
   - class: ratified-act-or-convention
     subject: KNOT-EWTW-NRG-001
@@ -726,7 +726,7 @@ rows:
       option scored and no quantity fixed. Ratified by the merge of the pull request that
       carries it.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-NRG-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-NRG-001/KNOT-EWTW-NRG-001.yaml
       - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/MSN-EWTW-NRG-001/README.md
       - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/CRP-EWTW-CRZ-001/README.md
       - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/TGF-EWTW-GEN-001/README.md
@@ -743,8 +743,8 @@ rows:
       ground for tanks of liquid hydrogen is no longer a purpose of the wide tube. No option
       scored or excluded. Ratified by the merge of the pull request that carries it.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/053_Fuselage/KNOT-EWTW-FUS-001.yaml
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRZ-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/053_Fuselage/KNOT-EWTW-FUS-001/KNOT-EWTW-FUS-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRZ-001/KNOT-EWTW-CRZ-001.yaml
       - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/evidence/KNOT-EWTW-CRZ-001_reference-and-interval_2026-11-24.md
       - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/README.md
 
@@ -757,7 +757,7 @@ rows:
       research report by Grok 4.7 of 2026-11-13. It lives with the KNOT register, the node
       that produced it. One of its eleven statements was read again by the reviewer.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ESS-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ESS-001/KNOT-EWTW-ESS-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-ESS-001
@@ -769,7 +769,7 @@ rows:
       of its eleven statements were read by the reviewer at the source; three report that
       a search found nothing.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ESS-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ESS-001/KNOT-EWTW-ESS-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-ESS-001
@@ -781,7 +781,7 @@ rows:
       it; the budget is written and checked by tools/essential_loads.py. Every load figure
       is an assumption. It states no conformity.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ESS-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ESS-001/KNOT-EWTW-ESS-001.yaml
       - 01-02-01-01-01-01-10_TPMS_Technical-Performance-Measurement-Structure/eWTW-TPMS-000_Aircraft-Measures/TPM-CANDIDATES_EWTW-000.yaml
       - 01-02-01-01-01-01-05_RBS_Risk-Breakdown-Structure/eWTW-RBS-000_Aircraft-Risks/RISK-CANDIDATES_EWTW-020.yaml
 
@@ -794,7 +794,7 @@ rows:
       sources each can exist with and what each shares with the propulsion chain. The
       reviewer's analysis, not drawn from a source. No option is scored.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ESS-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-ESS-001/KNOT-EWTW-ESS-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-NRG-001
@@ -807,7 +807,7 @@ rows:
       were read by the reviewer at the source, seven are as reported, four report that a
       search found nothing.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-NRG-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-NRG-001/KNOT-EWTW-NRG-001.yaml
       - 01-02-01-01-01-01-05_RBS_Risk-Breakdown-Structure/eWTW-RBS-000_Aircraft-Risks/RISK-CANDIDATES_EWTW-000.yaml
 
   - class: analysis-or-test-record
@@ -822,7 +822,7 @@ rows:
       checked by tools/mission_closure.py. A proposal to the authority; it states no
       conformity.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-NRG-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-NRG-001/KNOT-EWTW-NRG-001.yaml
       - 01-02-01-01-01-01-10_TPMS_Technical-Performance-Measurement-Structure/eWTW-TPMS-000_Aircraft-Measures/TPM-CANDIDATES_EWTW-000.yaml
       - 01-02-01-01-01-01-05_RBS_Risk-Breakdown-Structure/eWTW-RBS-000_Aircraft-Risks/RISK-CANDIDATES_EWTW-000.yaml
 
@@ -836,7 +836,7 @@ rows:
       to an in-service type. Eight findings accepted with their effect on 0.2.0; six items
       not accepted or not read.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-NRG-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-NRG-001/KNOT-EWTW-NRG-001.yaml
 
   - class: ratified-act-or-convention
     subject: KNOT-EWTW-NRG-001
@@ -848,7 +848,7 @@ rows:
       excluded with a reopen condition. Ratified by the merge of the pull request that
       carries it.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-NRG-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-NRG-001/KNOT-EWTW-NRG-001.yaml
       - 01-02-01-01-01-01-09_ReqBS_Requirements-Breakdown-Structure/eWTW-ReqBS-000_Aircraft-Requirements/REQUIREMENT-CANDIDATES_EWTW-000.yaml
       - 01-02-01-01-01-01-05_RBS_Risk-Breakdown-Structure/eWTW-RBS-000_Aircraft-Risks/RISK-CANDIDATES_EWTW-000.yaml
 
@@ -863,8 +863,8 @@ rows:
       findings of absence; five items not accepted. It serves KNU-EWTW-AER-001-01 and
       KNU-EWTW-WNG-001-01. The reviewer did not produce the report.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-AER-001.yaml
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/057_Wings/KNOT-EWTW-WNG-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-AER-001/KNOT-EWTW-AER-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/057_Wings/KNOT-EWTW-WNG-001/KNOT-EWTW-WNG-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-PRP-001
@@ -877,7 +877,7 @@ rows:
       absence; four items not accepted. It serves KNU-EWTW-PRP-001-02 and -03. The reviewer did
       not produce the report.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-PRP-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-PRP-001/KNOT-EWTW-PRP-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-PRP-001
@@ -891,9 +891,9 @@ rows:
       KNU-EWTW-PRP-001-03, KNU-EWTW-SRC-001-02 and KNU-EWTW-MAS-001-02. The reviewer did not
       produce the report.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-PRP-001.yaml
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-SRC-001.yaml
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-MAS-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-PRP-001/KNOT-EWTW-PRP-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-SRC-001/KNOT-EWTW-SRC-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-MAS-001/KNOT-EWTW-MAS-001.yaml
 
   - class: analysis-or-test-record
     subject: KNOT-EWTW-AER-001
@@ -931,4 +931,4 @@ rows:
       drawn and checked by tools/budget_figures.py. It sizes nothing and states no
       conformity.
     citedBy:
-      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRZ-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRZ-001/KNOT-EWTW-CRZ-001.yaml

@@ -7,7 +7,7 @@ standard_scope: governance
 
 | | |
 |---|---|
-| KNOT | [`KNOT-EWTW-ESS-001`](../../KNOT-EWTW-ESS-001.yaml) Essential power |
+| KNOT | [`KNOT-EWTW-ESS-001`](../../KNOT-EWTW-ESS-001/KNOT-EWTW-ESS-001.yaml) Essential power |
 | Serves | `KNU-EWTW-ESS-001-01` Essential loads and duration |
 | Version | 0.1.0 · 2026-11-14 |
 | Prepared by | Claude, for review by `STK_SAF` |

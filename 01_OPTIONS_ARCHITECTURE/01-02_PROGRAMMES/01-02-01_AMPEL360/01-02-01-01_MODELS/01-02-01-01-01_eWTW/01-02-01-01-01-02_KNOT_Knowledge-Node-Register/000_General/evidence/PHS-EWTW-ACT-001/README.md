@@ -7,7 +7,7 @@ standard_scope: governance
 
 | | |
 |---|---|
-| KNOT | [`KNOT-EWTW-ACT-001`](../../KNOT-EWTW-ACT-001.yaml) Actuation and utility power |
+| KNOT | [`KNOT-EWTW-ACT-001`](../../KNOT-EWTW-ACT-001/KNOT-EWTW-ACT-001.yaml) Actuation and utility power |
 | Serves | `KNU-EWTW-ACT-001-02` Actuation loads by function and phase, as a candidate. Not a table that the essential-loads analysis or the load analysis of `KNU-EWTW-SRC-001-01` reads |
 | Version | 0.1.0 · 2026-11-28 |
 | Produced by | The producer of report D of 2026-11-28, which the author relayed without words. The same producer wrote the cross-check of report A and its addendum, deposited beside this folder in [`XCK-EWTW-ACT-001`](../XCK-EWTW-ACT-001/README.md): one lineage of research. Deposited by Claude, on the ruling of the author of 2026-11-28 |

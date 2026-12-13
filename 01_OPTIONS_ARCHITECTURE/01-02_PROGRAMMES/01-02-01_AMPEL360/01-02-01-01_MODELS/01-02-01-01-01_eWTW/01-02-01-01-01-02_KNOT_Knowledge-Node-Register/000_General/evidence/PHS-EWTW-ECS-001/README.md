@@ -7,7 +7,7 @@ standard_scope: governance
 
 | | |
 |---|---|
-| KNOT | [`KNOT-EWTW-ECS-001`](../../KNOT-EWTW-ECS-001.yaml) Cooling cycle of the packs |
+| KNOT | [`KNOT-EWTW-ECS-001`](../../KNOT-EWTW-ECS-001/KNOT-EWTW-ECS-001.yaml) Cooling cycle of the packs |
 | Serves | `KNU-EWTW-ECS-001-02` Pack power by phase for each cycle, as a candidate. Not a table that the load analysis of `KNU-EWTW-SRC-001-01` reads |
 | Version | 0.1.0 · 2026-11-28 |
 | Produced by | The producer of report B of 2026-11-27, which the author relayed without words and whose producer is not stated. Deposited by Claude, on the ruling of the author of 2026-11-28 |
