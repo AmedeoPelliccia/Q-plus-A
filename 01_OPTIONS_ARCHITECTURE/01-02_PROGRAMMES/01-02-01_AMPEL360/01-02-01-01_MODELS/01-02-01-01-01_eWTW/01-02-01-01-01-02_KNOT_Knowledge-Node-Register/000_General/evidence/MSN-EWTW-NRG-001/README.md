@@ -7,7 +7,7 @@ standard_scope: governance
 
 | | |
 |---|---|
-| KNOT | [`KNOT-EWTW-NRG-001`](../../KNOT-EWTW-NRG-001.yaml) Energy carrier |
+| KNOT | [`KNOT-EWTW-NRG-001`](../../KNOT-EWTW-NRG-001/KNOT-EWTW-NRG-001.yaml) Energy carrier |
 | Serves | `KNU-EWTW-NRG-001-02` Design mission and reserve policy; a first input to `KNU-EWTW-NRG-001-03` |
 | Version | 0.4.0 · 2026-12-06 |
 | Prepared by | Claude, for review by `STK_SE` |

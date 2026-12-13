@@ -1,4 +1,4 @@
-# Generated 2026-11-14 - relations_project.py (0.4.0)
+# Generated 2026-12-12 - relations_project.py (0.4.1)
 """Check a model's architecture relations and project them onto its KNOT register.
 
 Usage: python3 tools/relations_project.py <relations> <register> <s-atlas> [--check | --write]
@@ -60,13 +60,21 @@ def read_yaml(path):
         return None, f"{path.name}: cannot be read as YAML ({type(error).__name__})"
 
 
+def record_files(register):
+    """The record files of a register, in order. A file named as a record under an `evidence` folder is an attachment
+    of a dossier or of the evidence store, not a record (AMPEL360-KNOT-CM-004, rule 20). The tools that look for a
+    record in the register ask here; tools/knot_check.py keeps the same rule."""
+    register = pathlib.Path(register)
+    return sorted(p for p in register.rglob("KNOT-*.yaml") if "evidence" not in p.relative_to(register).parts[:-1])
+
+
 def load(relations, register):
     """Read the two relation files and the register. Return (taxonomy, programme, KNOTs, failures)."""
     relations, register, knots = pathlib.Path(relations), pathlib.Path(register), {}
     tax, failure_t = read_yaml(relations / "taxonomy-relations.yaml")
     prog, failure_p = read_yaml(relations / "programme-relations.yaml")
     bad = [f for f in (failure_t, failure_p) if f]
-    paths = sorted(register.rglob("KNOT-*.yaml"))
+    paths = record_files(register)
     if not paths:
         bad.append("no KNOT record found under the register path")
     for path in paths:
