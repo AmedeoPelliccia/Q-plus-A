@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # =============================================================================
-# complete_PBS-053-200.py  (1.3.1) - controlled migration pass
+# complete_PBS-053-200.py  (1.3.2) - controlled migration pass
 # Depth Pass 1 - section eWTW-PBS-053-200 (Center Fuselage): adds missing PN nodes per
 # the ratified spec below, and corrects existing files in place:
 #   - part.yaml      : enrich to Issue-2 schema (role/qty/uom/make_buy) - never
@@ -10,7 +10,7 @@
 #   - README.md      : derived BOM block between markers (created if absent)
 #   - part-register.yaml (station) and pbs-item-register.yaml (section):
 #                      rebuilt from disk (derived registers)
-# Modes: --plan (default, no writes) / --apply.  Idempotent: second --apply is
+# Modes: no writes by default. Pass --apply to write.  Idempotent: second --apply is
 # a no-op (volatile provenance dates excluded from comparison).
 # Invariants: existing pn/csn/parentAssembly byte-identical; node count only grows.
 # =============================================================================
@@ -23,8 +23,8 @@ except ImportError:
     print("pyyaml required: pip install pyyaml --break-system-packages"); sys.exit(2)
 
 TODAY = datetime.date.today().isoformat()
-PROV  = f"# Amended {TODAY} - complete_PBS-053-200.py (1.3.1)"
-GEN   = f"# Generated {TODAY} - complete_PBS-053-200.py (1.3.1)"
+PROV  = f"# Amended {TODAY} - complete_PBS-053-200.py (1.3.2)"
+GEN   = f"# Generated {TODAY} - complete_PBS-053-200.py (1.3.2)"
 
 # ---------------------------------------------------------------- target spec
 # (station csn, station folder, [(item, parent_item|None, nomenclature, role, qty, uom, mb)])
@@ -129,9 +129,9 @@ SPEC = {
 REALIZES = {"532001":"053-200-100","532002":"053-200-200","532003":"053-200-300",
             "532004":"053-200-400","532005":"053-200-500","532006":"053-200-600"}
 BOUNDARY = {
- "532001": "Zone-general structure of the center fuselage: the center-to-aft production join (four splice-ring segments, indexing, controlled shimming) and zone NDT provisions. Wing-to-body attach majors are not fuselage items on this class: the joint is expressed at the wing chapter interface, never as duplicate PNs.",
- "532002": "Wing-to-fuselage fairing structure: panels (LH/RH), substructure frames, pack-mount rails and peripheral aerodynamic seal (owned here as structure). Energy-carrier pack content and HV remain 053-900 / ATA 024; fairing venting and drainage owned here.",
- "532003": "MLG wheelwell structure and sealing lands. The gear system, retraction, doors mechanisms and functional door seals remain ATA 032; MLG trunnion support is wing structure (ATA 057); the keel interface is expressed toward eWTW-PBS-053-600-090 (taxonomy home 053-600-900 pending ratification).",
+ "532001": "Zone-general structure of the center fuselage: the center-to-aft production join (four splice-ring segments, indexing, controlled shimming) and zone NDT provisions. Ownership of the wing-attach lugs and the interface split remain open under KNOT-EWTW-LUG-001.",
+ "532002": "Wing-to-fuselage fairing structure: panels (LH/RH), substructure frames, pack-mount rails and peripheral aerodynamic seal (owned here as structure). Energy-carrier pack content and HV remain 053-900 / ATA 024; fairing venting and drainage owned here. The position of the fairing and pack bay remains open under KNOT-EWTW-WVP-001.",
+ "532003": "MLG wheelwell structure and sealing lands. The gear system, retraction, door mechanisms and functional door seals remain in S-ATLAS 032. KNOT-EWTW-MLG-001 leaves the trunnion support open between the wing (057) and the fuselage (053). No support owner is assigned here. The keel interface is expressed toward eWTW-PBS-053-600-090 (taxonomy home 053-600-900 pending ratification).",
  "532004": "Antenna structural provisions: crown doublers, mount bosses, backing plates, bonding provisions. Antennas, radios and their functions remain ATA 023/034.",
  "532005": "Middle avionics compartment structure: floor grid, rack rails, partitions, duct and tray structural brackets, structure-side grounding. Equipment remains ATA 024/025/040; cooling remains ATA 021.",
  "532006": "Center external access and service-door surrounds: zone-unique belly and fairing panels are local PNs; standard panels and hardware are catalog identities from 053-000-030, carried as references with quantities (CM-001 C1.2).",
@@ -144,9 +144,6 @@ SEEDS = {
   {"icd":"ICD-EWTW-532003-032","space":"taxonomy","counterpart":"032",
    "item":"MLG system, retraction, doors mechanisms and functional door seals",
    "carriedBy":["EWTW-532003-051","EWTW-532003-052"]},
-  {"icd":"ICD-EWTW-532003-057","space":"taxonomy","counterpart":"057",
-   "item":"MLG trunnion support at wing rear spar - wheelwell receives, wing owns",
-   "carriedBy":["EWTW-532003-011","EWTW-532003-012"]},
   {"icd":"ICD-EWTW-532003-536009","space":"pbs-local","counterpart":"eWTW-PBS-053-600-090",
    "counterpartCsn":"536009",
    "item":"keel-beam interface (taxonomy home 053-600-900 pending ratification)",
@@ -201,8 +198,28 @@ def main():
     # ================= PASS A - global preflight (read-only) =================
     fatal, yaml_fatal, unmanaged_all = [], [], []
     for f in sec.rglob("*.yaml"):
-        try: yaml.safe_load(f.read_text())
-        except Exception as e: yaml_fatal.append(f"YAML-INVALID {f}: {e}")
+        try:
+            doc = yaml.safe_load(f.read_text())
+        except Exception as e:
+            yaml_fatal.append(f"YAML-INVALID {f}: {e}")
+            continue
+        if f.name != "station.yaml":
+            continue
+        # Older passes assigned the 532003 support to the wing. A previous
+        # allocation needs author review before any write, even on a rerun.
+        station = doc.get("station", doc) if isinstance(doc, dict) else None
+        if not isinstance(station, dict):
+            fatal.append(f"STATION-INVALID {f}")
+            continue
+        interfaces = station.get("interfaces", [])
+        if not isinstance(interfaces, list):
+            fatal.append(f"INTERFACES-NOT-LIST {f}")
+            continue
+        for entry in interfaces:
+            if not isinstance(entry, dict):
+                fatal.append(f"INTERFACE-INVALID {f}")
+            elif str(entry.get("icd", "")).strip() == "ICD-EWTW-532003-057":
+                fatal.append(f"MLG-REVIEW {f}: ICD-EWTW-532003-057 requires author review under KNOT-EWTW-MLG-001")
     for csn, (sta_folder, rows) in SPEC.items():
         sta = sec / sta_folder
         if not sta.is_dir():
@@ -218,7 +235,7 @@ def main():
             else:
                 try: sd = (yaml.safe_load(sy.read_text()) or {}).get("station", {})
                 except Exception as e: sd = {}; fatal.append(f"LOCKED-STATION-YAML-INVALID {sta_folder}: {e}")
-                if sd:
+                if isinstance(sd, dict) and sd:
                     lc = sta_folder.split("_")[0].replace("eWTW-PBS-","")
                     for k, exp in (("realizes", REALIZES[csn]), ("csn", csn),
                                    ("localCode", lc), ("id", sta_folder.split("_")[0])):
@@ -265,7 +282,7 @@ def main():
         else:
             try: sd = (yaml.safe_load(sy.read_text()) or {}).get("station", {})
             except Exception as e: sd = {}; fatal.append(f"STATION-YAML-INVALID {sta_folder}: {e}")
-            if sd:
+            if isinstance(sd, dict) and sd:
                 lc = sta_folder.split("_")[0].replace("eWTW-PBS-", "")
                 for k, expv in (("id", sta_folder.split("_")[0]), ("localCode", lc), ("csn", csn)):
                     if str(sd.get(k, "")) != str(expv):
