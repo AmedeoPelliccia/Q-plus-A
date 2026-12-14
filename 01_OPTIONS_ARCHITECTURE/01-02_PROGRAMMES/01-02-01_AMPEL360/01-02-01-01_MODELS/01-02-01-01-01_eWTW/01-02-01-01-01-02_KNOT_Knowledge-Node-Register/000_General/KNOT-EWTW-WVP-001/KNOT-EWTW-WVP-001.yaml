@@ -116,11 +116,13 @@ knot:
     exit: 'High and low wings of the class and the published trades between them, each statement with its source and with whether it was measured or calculated'
     owner: STK_SE
     lifecycle_phase: LC-A
-    progress: NOT_STARTED
+    progress: IN_PROGRESS
     created_date: '2026-12-11'
-    start_date: null
+    start_date: '2026-12-13'
     end_date: null
-    evidence_refs: []
+    evidence_refs:
+    - view: EBS
+      ref: 000_General/KNOT-EWTW-WVP-001/RESEARCH.md
   - knu_id: KNU-EWTW-WVP-001-02
     title: Decision criteria and maturity thresholds
     knu_class: REQUIREMENT_SET
