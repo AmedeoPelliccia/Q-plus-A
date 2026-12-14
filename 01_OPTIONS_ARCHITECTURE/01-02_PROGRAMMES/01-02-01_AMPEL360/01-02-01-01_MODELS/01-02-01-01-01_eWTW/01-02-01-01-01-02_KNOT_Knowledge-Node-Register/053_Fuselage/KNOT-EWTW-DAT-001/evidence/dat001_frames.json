@@ -1,0 +1,410 @@
+{
+  "document": {
+    "id": "KNOT-EWTW-DAT-001_frames",
+    "version": "0.3.0",
+    "date": "2026-12-14",
+    "status": "Evidence of KNOT-EWTW-DAT-001: the frames and the reference values that RESEARCH.md of the dossier uses, and that dat001_step_sides.py and dat001_glb_units.py read. A candidate for discussion, not a record of the register: nothing in it is ratified.",
+    "serves": "KNU-EWTW-DAT-001-01",
+    "read_at": {
+      "repository": "AmedeoPelliccia/Q-plus-A",
+      "commit": "bfd66b9246ccdbb098d6ecb7455c108fbd0700f5"
+    }
+  },
+  "directions": "An axis is declared by the physical direction of the aircraft it points to: forward, aft, starboard, port, up or down. Starboard is the right of a person on board who faces forward; LH is port and RH is starboard.",
+  "models": {
+    "EWTW-533001-000": {
+      "title": "STRUCTURE, REAR FUSELAGE ZONE",
+      "envelope": {
+        "source": "3D model request EWTW-533001-000 revision B, section 1, ghost context envelope; generator v0.2.2-concept, parameters ghost_x_fwd, ghost_r_fwd, ghost_x_aft, ghost_r_aft",
+        "status": "concept envelope assumption (request, section 7); declared as preview context only (request, section 1), and used by the generator to place and to shape bodies of record (see used_by)",
+        "kind": "right-circular conical frustum, coaxial with X, no upsweep",
+        "x_fwd": -4500.0,
+        "diameter_fwd": 3000.0,
+        "x_aft": 0.0,
+        "diameter_aft": 2200.0,
+        "wall": 5.0,
+        "preview_node": "GHOST-CONTEXT-ENVELOPE",
+        "used_by": {
+          "source": "request revision B, section 4 (rows -030 and -041: inner shell) and D-6 (exact conical development of the shell); generator v0.2.2-concept, lines 284 to 289 and 308 to 310 (slope, apex and radius at x from the four envelope values), 449, 461 to 463 and 508 to 510 (the wall of the envelope offsets the bodies)",
+          "bodies": [
+            "EWTW-533001-031",
+            "EWTW-533001-041",
+            "EWTW-533001-042"
+          ]
+        },
+        "coupled": {
+          "source": "request revision B, D-1: the outside diameter of the ring coincides with the outer mould line at JP; generator v0.2.2-concept, lines 54 and 57: two parameters, and none of its assertions compares them (lines 299 to 306)",
+          "ring_od": 2200.0,
+          "envelope_diameter_at_jp": 2200.0,
+          "asserted_by_the_generator": false
+        }
+      },
+      "angle": {
+        "source": "generator v0.2.2-concept: phi is measured from Z+ toward Y+, and a point of the shell is (x, r sin phi, r cos phi)",
+        "zero": "Z+",
+        "positive_toward": "Y+"
+      }
+    }
+  },
+  "frames": {
+    "STN-533001-declared": {
+      "title": "Frame of EWTW-533001-000 as its model request declares it",
+      "model": "EWTW-533001-000",
+      "source": "3D model request EWTW-533001-000 revision B, section 1; repeated by the generator v0.2.2-concept in its header and by its verification report in its third line",
+      "status": "on record",
+      "units": "mm",
+      "axes": {
+        "X": "aft",
+        "Y": "port",
+        "Z": "up"
+      },
+      "origin": "on the production join plane JP, on the aircraft centreline"
+    },
+    "STN-533001-as-built": {
+      "title": "Frame in which the STEP file of record holds EWTW-533001-000, read as the right-handed space that its kernel and its exchange format define",
+      "model": "EWTW-533001-000",
+      "source": "STEP file of record, sha256 073a759f4df3c59ccfa8c266764c6d8abe8667172326b0c0fc24e1b911d0aeae: the shell narrows toward +X and the lower cutout is at -Z, as the request declares for aft and up; in a right-handed space the third axis is then starboard",
+      "status": "a reading of this research, plane 3",
+      "units": "mm",
+      "axes": {
+        "X": "aft",
+        "Y": "starboard",
+        "Z": "up"
+      },
+      "origin": "on the production join plane JP, on the axis of the envelope"
+    },
+    "ACF-candidate": {
+      "title": "Candidate aircraft frame, used here to test the exchange",
+      "source": "The convention of three public conceptual-geometry tools read for this research (CPACS, the structural frame of JSBSim, OpenVSP): X toward the tail, Y toward the right wing, Z up. The origin is not chosen here",
+      "status": "candidate of this research, plane 3; not ruled",
+      "units": "mm",
+      "axes": {
+        "X": "aft",
+        "Y": "starboard",
+        "Z": "up"
+      },
+      "origin": "X: a transverse plane to be ruled; Y: the plane of symmetry; Z: a horizontal plane to be ruled"
+    }
+  },
+  "parameters": {
+    "FS_JP": {
+      "meaning": "position along X of the production join plane JP in the aircraft frame, its fuselage station",
+      "status": "not on record: no fuselage length and no aircraft datum is on record"
+    },
+    "WL_AXIS": {
+      "meaning": "height of the axis of the aft envelope above the vertical origin of the aircraft frame, its water line",
+      "status": "not on record: no vertical origin is on record"
+    }
+  },
+  "placements": [
+    {
+      "id": "as-built-to-aircraft",
+      "from": "STN-533001-as-built",
+      "to": "ACF-candidate",
+      "origin_of_from_in_to": [
+        "FS_JP",
+        0.0,
+        "WL_AXIS"
+      ]
+    },
+    {
+      "id": "declared-to-aircraft",
+      "from": "STN-533001-declared",
+      "to": "ACF-candidate",
+      "origin_of_from_in_to": [
+        "FS_JP",
+        0.0,
+        "WL_AXIS"
+      ]
+    }
+  ],
+  "exchange_test": {
+    "tolerance_mm": 1e-09,
+    "points": [
+      {
+        "id": "P1",
+        "model": "EWTW-533001-000",
+        "what": "centre of the outflow-valve cutout, on the envelope",
+        "source": "request, section 4, row -040: centre X = -1200, 30 degrees from Z- toward Y-; section 7: one lower-RH cutout",
+        "x": -1200.0,
+        "phi_deg": 210.0,
+        "declared_side": "RH",
+        "declared_height": "lower"
+      },
+      {
+        "id": "P2",
+        "model": "EWTW-533001-000",
+        "what": "first bracket of the systems-run row named LH, on the envelope",
+        "source": "generator, bracket_row_phi (145.0, 215.0), comment LH, RH; bracket_x0 -4200",
+        "x": -4200.0,
+        "phi_deg": 145.0,
+        "declared_side": "LH",
+        "declared_height": "lower"
+      },
+      {
+        "id": "P3",
+        "model": "EWTW-533001-000",
+        "what": "middle of the splice-ring segment named SIDE-LH, on the join plane",
+        "source": "request, section 4, row -013: 45 to 135 degrees",
+        "x": 0.0,
+        "phi_deg": 90.0,
+        "declared_side": "LH",
+        "declared_height": "level"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "D1",
+        "model": "EWTW-533001-000",
+        "what": "length of the envelope along X",
+        "from": {
+          "x": -4500.0,
+          "phi_deg": 0.0,
+          "radius": 0.0
+        },
+        "to": {
+          "x": 0.0,
+          "phi_deg": 0.0,
+          "radius": 0.0
+        },
+        "expected_mm": 4500.0
+      },
+      {
+        "id": "D2",
+        "model": "EWTW-533001-000",
+        "what": "diameter of the envelope at the join plane JP",
+        "from": {
+          "x": 0.0,
+          "phi_deg": 90.0
+        },
+        "to": {
+          "x": 0.0,
+          "phi_deg": 270.0
+        },
+        "expected_mm": 2200.0
+      },
+      {
+        "id": "D3",
+        "model": "EWTW-533001-000",
+        "what": "diameter of the envelope at its forward end",
+        "from": {
+          "x": -4500.0,
+          "phi_deg": 0.0
+        },
+        "to": {
+          "x": -4500.0,
+          "phi_deg": 180.0
+        },
+        "expected_mm": 3000.0
+      }
+    ]
+  },
+  "control_points": {
+    "source": "A point carried through a placement and back shows only that a placement is undone by its own inverse. Each control point is named by what it is on the aircraft; its coordinates in a station frame are the numbers that the frame gives to that place, and its expected coordinates in the aircraft frame are written from the same description and from the axes of that frame, not computed through the placement.",
+    "minimum": 4,
+    "least_offset_mm": 100.0,
+    "points": [
+      {
+        "id": "K1",
+        "model": "EWTW-533001-000",
+        "what": "the point of the axis of the envelope on the join plane JP",
+        "in_station": {
+          "STN-533001-declared": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "STN-533001-as-built": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "expected": {
+          "ACF-candidate": [
+            "FS_JP",
+            0.0,
+            "WL_AXIS"
+          ]
+        }
+      },
+      {
+        "id": "K2",
+        "model": "EWTW-533001-000",
+        "what": "the point of the axis of the envelope at its forward end, 4500 mm forward of JP",
+        "in_station": {
+          "STN-533001-declared": [
+            -4500.0,
+            0.0,
+            0.0
+          ],
+          "STN-533001-as-built": [
+            -4500.0,
+            0.0,
+            0.0
+          ]
+        },
+        "expected": {
+          "ACF-candidate": [
+            {
+              "parameter": "FS_JP",
+              "offset": -4500.0
+            },
+            0.0,
+            "WL_AXIS"
+          ]
+        }
+      },
+      {
+        "id": "K3",
+        "model": "EWTW-533001-000",
+        "what": "the top of the envelope on the join plane JP, 1100 mm above the axis",
+        "in_station": {
+          "STN-533001-declared": [
+            0.0,
+            0.0,
+            1100.0
+          ],
+          "STN-533001-as-built": [
+            0.0,
+            0.0,
+            1100.0
+          ]
+        },
+        "expected": {
+          "ACF-candidate": [
+            "FS_JP",
+            0.0,
+            {
+              "parameter": "WL_AXIS",
+              "offset": 1100.0
+            }
+          ]
+        }
+      },
+      {
+        "id": "K4",
+        "model": "EWTW-533001-000",
+        "what": "the starboard end of the horizontal diameter of the envelope on the join plane JP, 1100 mm from the axis",
+        "in_station": {
+          "STN-533001-declared": [
+            0.0,
+            -1100.0,
+            0.0
+          ],
+          "STN-533001-as-built": [
+            0.0,
+            1100.0,
+            0.0
+          ]
+        },
+        "expected": {
+          "ACF-candidate": [
+            "FS_JP",
+            1100.0,
+            "WL_AXIS"
+          ]
+        }
+      }
+    ]
+  },
+  "interfaces": [],
+  "angular_schedule": {
+    "model": "EWTW-533001-000",
+    "frame_right_handed": "STN-533001-as-built",
+    "source": "generator v0.2.2-concept: QUADS (lines 89 to 94), bracket_row_phi (line 67), ov_x and ov_phi (line 71), plug_phi0, plug_spacing and n_plugs (line 79), plug_d (line 80), ring_od and ring_flange_t (line 57), bracket_x0 (line 66); the test of a seat against an interval, _span_hit (lines 339 to 343), and its use (lines 363 to 375); request revision B, sections 4 and 7, D-4 and D-8",
+    "intervals": [
+      {
+        "id": "EWTW-533001-011",
+        "label": "SPLICE-RING-SEGMENT-UPPER",
+        "phi_lo": -45.0,
+        "phi_hi": 45.0,
+        "declared_side": null
+      },
+      {
+        "id": "EWTW-533001-013",
+        "label": "SPLICE-RING-SEGMENT-SIDE-LH",
+        "phi_lo": 45.0,
+        "phi_hi": 135.0,
+        "declared_side": "LH"
+      },
+      {
+        "id": "EWTW-533001-012",
+        "label": "SPLICE-RING-SEGMENT-LOWER",
+        "phi_lo": 135.0,
+        "phi_hi": 225.0,
+        "declared_side": null
+      },
+      {
+        "id": "EWTW-533001-014",
+        "label": "SPLICE-RING-SEGMENT-SIDE-RH",
+        "phi_lo": 225.0,
+        "phi_hi": 315.0,
+        "declared_side": "RH"
+      }
+    ],
+    "angles": [
+      {
+        "id": "bracket-row-LH",
+        "label": "systems-run bracket row noted LH",
+        "phi_deg": 145.0,
+        "x": -4200.0,
+        "declared_side": "LH"
+      },
+      {
+        "id": "bracket-row-RH",
+        "label": "systems-run bracket row noted RH",
+        "phi_deg": 215.0,
+        "x": -4200.0,
+        "declared_side": "RH"
+      },
+      {
+        "id": "valve-cutout",
+        "label": "centre of the lower-RH outflow-valve cutout",
+        "phi_deg": 210.0,
+        "x": -1200.0,
+        "declared_side": "RH"
+      }
+    ],
+    "seats": {
+      "what": "NDT plug seats in the aft flange of the splice ring",
+      "phi0_deg": 15.0,
+      "spacing_deg": 30.0,
+      "count": 12,
+      "seat_diameter": 40.0,
+      "seat_radius": 1097.5,
+      "margin_deg": 0.2
+    }
+  },
+  "artefact_check": {
+    "frame_as_built": "STN-533001-as-built",
+    "labelled_bodies": [
+      {
+        "occurrence": "EWTW-533001-013",
+        "label": "SPLICE-RING-SEGMENT-SIDE-LH",
+        "declared_side": "LH"
+      },
+      {
+        "occurrence": "EWTW-533001-014",
+        "label": "SPLICE-RING-SEGMENT-SIDE-RH",
+        "declared_side": "RH"
+      },
+      {
+        "occurrence": "EWTW-533001-041",
+        "label": "DOUBLER-OUTFLOW-VALVE-CUTOUT, of the lower-RH cutout",
+        "declared_side": "RH"
+      },
+      {
+        "occurrence": "EWTW-533001-042",
+        "label": "FRAME-SURROUND-OUTFLOW-VALVE, of the lower-RH cutout",
+        "declared_side": "RH"
+      }
+    ],
+    "taper": [
+      {
+        "occurrence_prefix": "EWTW-533001-031#",
+        "about": "the X axis of the root product"
+      }
+    ]
+  }
+}

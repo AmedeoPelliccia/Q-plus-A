@@ -1,0 +1,42 @@
+--- a/EWTW-533001-000_concept.py
++++ b/EWTW-533001-000_concept.py
+@@ -7 +7 @@
+-#  Frame      : X aft+ · Y left+ · Z up+ · mm · origin = join plane JP, centreline
++#  Frame      : X aft+ · Y starboard+ · Z up+ · mm · origin = join plane JP, centreline  [TRIAL OF WAY (b)]
+@@ -47 +47 @@
+-GENERATOR_VERSION = "v0.2.2-concept"     # rev C; 0.2.2: every leaf body one valid solid, AP242, run-record paths
++GENERATOR_VERSION = "v0.2.2-concept+way-b-trial-2"     # rev C; 0.2.2: every leaf body one valid solid, AP242, run-record paths
+@@ -96,0 +97,7 @@
++# TRIAL OF WAY (b), KNOT-EWTW-DAT-001, 2026-12-13 -- not a release.
++# SIDE is the one conversion between an angle of the model request and the geometry. The angles of the
++# request stand: zero at +Z, growing toward port. With SIDE = -1.0 the frame of the model is X aft+,
++# Y starboard+, Z up+, right-handed, and port is -Y. SIDE = +1.0 builds v0.2.2 again, whose +Y is port.
++# Comments of v0.2.2 that name +Y or -Y speak of the frame of v0.2.2.
++SIDE = -1.0
++
+@@ -324 +331 @@
+-        a, b = math.radians(phi_a), math.radians(phi_b)
++        a, b = sorted((math.radians(SIDE * phi_a), math.radians(SIDE * phi_b)))
+@@ -336 +343 @@
+-        return c.rotate((0.0, 0.0, 0.0), (1.0, 0.0, 0.0), -phi_deg)
++        return c.rotate((0.0, 0.0, 0.0), (1.0, 0.0, 0.0), -SIDE * phi_deg)
+@@ -403 +410 @@
+-            p = math.radians(phi)
++            p = math.radians(SIDE * phi)
+@@ -459 +466 @@
+-        p = math.radians(phi_deg)
++        p = math.radians(SIDE * phi_deg)
+@@ -466 +473 @@
+-        w = canon.rotate((0.0, 0.0, 0.0), (1.0, 0.0, 0.0), -phi_deg)
++        w = canon.rotate((0.0, 0.0, 0.0), (1.0, 0.0, 0.0), -SIDE * phi_deg)
+@@ -495 +502 @@
+-        beta_c = math.radians(P["ov_phi"]) * D["sin_g"]
++        beta_c = math.radians(SIDE * P["ov_phi"]) * D["sin_g"]
+@@ -499,0 +507 @@
++            v = SIDE * v                              # trial of way (b): +v toward growing angles of the request
+@@ -600 +608 @@
+-            body = body.rotate((0.0, 0.0, 0.0), (1.0, 0.0, 0.0), -phi)
++            body = body.rotate((0.0, 0.0, 0.0), (1.0, 0.0, 0.0), -SIDE * phi)
+@@ -718 +726 @@
+-            " AMPEL360 eWTW | X aft+ / Y left+ / Z up+ | mm | origin = JP on centreline",
++            " AMPEL360 eWTW | X aft+ / Y starboard+ / Z up+ [TRIAL OF WAY (b)] | mm | origin = JP on centreline",
