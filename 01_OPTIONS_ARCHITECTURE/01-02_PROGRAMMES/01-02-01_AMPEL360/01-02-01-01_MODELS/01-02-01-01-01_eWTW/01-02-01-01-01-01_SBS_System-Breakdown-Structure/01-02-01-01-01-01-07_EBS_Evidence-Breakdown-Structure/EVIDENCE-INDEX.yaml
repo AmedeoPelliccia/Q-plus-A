@@ -932,3 +932,59 @@ rows:
       conformity.
     citedBy:
       - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/000_General/KNOT-EWTW-CRZ-001/KNOT-EWTW-CRZ-001.yaml
+
+  - class: analysis-or-test-record
+    subject: KNOT-EWTW-DAT-001
+    path: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/053_Fuselage/KNOT-EWTW-DAT-001/evidence/dat001_frames.json
+    status: on-disk
+    note: >
+      The frames of EWTW-533001-000 as data, with its envelope values, its labelled bodies, its
+      control points and its reference lengths. A candidate for discussion: nothing in it is ratified.
+      RESEARCH.md of the dossier gives the commands and the results expected.
+    citedBy:
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/053_Fuselage/KNOT-EWTW-DAT-001/RESEARCH.md
+
+  - class: analysis-or-test-record
+    subject: KNOT-EWTW-DAT-001
+    path: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/053_Fuselage/KNOT-EWTW-DAT-001/evidence/dat001_step_sides.py
+    status: on-disk
+    note: >
+      Reads a STEP assembly and, with the frames file, compares the side of each labelled body with
+      the side its label declares. Standard library only.
+      RESEARCH.md of the dossier gives the commands and the results expected.
+    citedBy:
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/053_Fuselage/KNOT-EWTW-DAT-001/RESEARCH.md
+
+  - class: analysis-or-test-record
+    subject: KNOT-EWTW-DAT-001
+    path: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/053_Fuselage/KNOT-EWTW-DAT-001/evidence/dat001_glb_units.py
+    status: on-disk
+    note: >
+      Reads a glTF binary preview, composes the transform of every node and compares the span of the
+      envelope in world coordinates with its declared length. Standard library only.
+      RESEARCH.md of the dossier gives the commands and the results expected.
+    citedBy:
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/053_Fuselage/KNOT-EWTW-DAT-001/RESEARCH.md
+
+  - class: analysis-or-test-record
+    subject: KNOT-EWTW-DAT-001
+    path: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/053_Fuselage/KNOT-EWTW-DAT-001/evidence/dat001_way_b.patch
+    status: on-disk
+    note: >
+      Twelve edits of the generator v0.2.2-concept that build the mirror image of the model of record:
+      the trial of one way out, to be applied to a copy outside the repository. Not a revision of the
+      generator.
+      RESEARCH.md of the dossier gives the commands and the results expected.
+    citedBy:
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/053_Fuselage/KNOT-EWTW-DAT-001/RESEARCH.md
+
+  - class: analysis-or-test-record
+    subject: KNOT-EWTW-DAT-001
+    path: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/053_Fuselage/KNOT-EWTW-DAT-001/evidence/dat001_verify_solids.py
+    status: on-disk
+    note: >
+      Compares two STEP assemblies solid by solid, each solid with its namesake by the path of its
+      occurrence. Needs CadQuery 2.8.0.
+      RESEARCH.md of the dossier gives the commands and the results expected.
+    citedBy:
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/053_Fuselage/KNOT-EWTW-DAT-001/RESEARCH.md

@@ -43,7 +43,56 @@ knot:
     text: one fuselage frame, and a master surface model of the fuselage from which every station takes its envelope
     state: open
     pbs_footprint: []
-  criteria: []
+  criteria:
+  - id: M1
+    class: mandatory
+    text: Every 3D model of record declares the frame it is built in — unit, physical direction of each axis, origin — and that frame is right-handed
+    source: 'RESEARCH.md of this dossier, section 1, statements 1 and 2'
+    weight: null
+    threshold: null
+    state: PROPOSED
+  - id: M2
+    class: mandatory
+    text: A frame, a placement or an envelope value shared by two models is stated in one controlled record that has an identifier and a revision, with its owner and its status; a model names the record and the revision that it reads or is checked against, and does not restate a shared value as a value of its own
+    source: 'Context and obligation source of this KNOT; RESEARCH.md of this dossier, section 1, statements 10 and 14'
+    weight: null
+    threshold: null
+    state: PROPOSED
+  - id: M3
+    class: mandatory
+    text: The frame of each station model is related to the fuselage frame by a rotation and a translation recorded with their numbers; the matrix of the rotation is orthogonal and its determinant is +1 within a stated tolerance; the unit of length of each frame is stated, and a change of unit is a declared factor, apart from the placement; a value that is not on record is named, and is not assumed
+    source: 'RESEARCH.md of this dossier, section 1, statements 1, 2 and 12'
+    weight: null
+    threshold: null
+    state: PROPOSED
+  - id: M4
+    class: mandatory
+    text: Before a second station model is assembled, a test compares in the fuselage frame at least four control points that do not lie in one plane and that span the model; each is named by what it is on the aircraft, and its expected coordinates are written apart from the placement under test; the test also checks the handedness and the unit of each frame and the side and the height of each labelled feature, and its report is kept; a point carried there and back is not such a test
+    source: 'Field due of this KNOT; KNU-EWTW-DAT-001-03; RESEARCH.md of this dossier, section 1, statement 12'
+    weight: null
+    threshold: null
+    state: PROPOSED
+  - id: M5
+    class: mandatory
+    text: Each plane shared by two station models is defined once, in an interface record that has an identifier and a revision, by its position, its normal, the centre and the profile of the envelope section, the origin and the sense of the angle about the axis, the features that are not symmetric and the tolerance of the comparison; both models are checked against that record in the fuselage frame
+    source: 'Context of this KNOT; RESEARCH.md of this dossier, section 1, statements 8 and 12'
+    weight: null
+    threshold: null
+    state: PROPOSED
+  - id: M6
+    class: mandatory
+    text: LH and RH, and the origin and the sense of an angle about the fuselage axis, are defined once, by physical direction, for every model; where a sense is given as clockwise or counter-clockwise, the direction of view is stated with it
+    source: 'AMPEL360-PBS-PN-CM-001 Issue 2, section 4.1; RESEARCH.md of this dossier, section 1, statements 3 and 6'
+    weight: null
+    threshold: null
+    state: PROPOSED
+  - id: M7
+    class: mandatory
+    text: Each shared value carries its source, its owner and its status, concept assumption or ratified, and names what supersedes it and on what condition. A shared offset also names the surface it is taken from and the direction in which it is measured. A value that gives a body of record its place or its shape is not marked as preview only; a preview body may use an approximation that its record states
+    source: '3D model request EWTW-533001-000 revision B, sections 1 and 7; RESEARCH.md of this dossier, section 1, statements 14 and 15'
+    weight: null
+    threshold: null
+    state: PROPOSED
   maturity_required: []
   assumptions:
   - text: the join between the aft fuselage and the tailcone is a production join, and the frame of EWTW-533001-000 has its origin on that plane
@@ -71,11 +120,13 @@ knot:
     exit: Criteria declared in this record before the options are compared; ruling proposal with rationale
     owner: STK_SE
     lifecycle_phase: LC-A
-    progress: NOT_STARTED
+    progress: IN_PROGRESS
     created_date: '2026-11-13'
-    start_date: null
+    start_date: '2026-12-13'
     end_date: null
-    evidence_refs: []
+    evidence_refs:
+    - view: EBS
+      ref: 053_Fuselage/KNOT-EWTW-DAT-001/RESEARCH.md
   - knu_id: KNU-EWTW-DAT-001-02
     title: Envelope of record for the aft fuselage
     knu_class: CONTROLLED_ARTEFACT

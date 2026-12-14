@@ -34,7 +34,7 @@ No record says where the wing of the eWTW meets its fuselage. KNOT-EWTW-WNG-001 
 - **Scoring, rule 5 of CM-004.** The options may not be scored. Criteria: none declared. Maturity thresholds: none declared.
 - 2 options are `open`: A · B.
 
-The questions that the research records put to the authority are not fields of the record: `DECISIONS.md` is not yet written.
+The questions that the research records put to the authority are not fields of the record: [`DECISIONS.md`](DECISIONS.md) holds them.
 
 ### Units awaiting a start
 
@@ -44,15 +44,14 @@ At the actual start, set `progress` to `IN_PROGRESS`, set `start_date`, and supp
 
 | KNU | Work | Condition on record | Owner |
 |---|---|---|---|
-| `KNU-EWTW-WVP-001-01` | Launch research for uncovered questions — Which aircraft of 70 to 130 seats carry the wing low and which high, and which reasons do their manufacturers, design studies and investigation reports give: cabin and hold volume, clearance of propellers and engines from the ground, loading and servicing at the stand, field performance, noise? | — | `STK_SE` |
 | `KNU-EWTW-WVP-001-02` | Start work when inputs are ready — Decision criteria and maturity thresholds | — | `STK_SE` |
 
 ## In this dossier
 
 | Page | What it holds | How it is kept |
 |---|---|---|
-| `RESEARCH.md` | The research accepted for this KNOT, one dated section for each round | written — not yet written |
-| `DECISIONS.md` | The acts of the authority that are not rulings, the determinations of an agent and the questions open for the authority | written — not yet written |
+| [`RESEARCH.md`](RESEARCH.md) | The research accepted for this KNOT, one dated section for each round | written |
+| [`DECISIONS.md`](DECISIONS.md) | The acts of the authority that are not rulings, the determinations of an agent and the questions open for the authority | written |
 | [`SBS-EFFECTS.md`](SBS-EFFECTS.md) | The footprints, gates, authorised effects and embodiment that the record declares | generated, like this page |
 | `evidence/` | The evidence that this KNOT produces from the opening of its dossier; what was filed before stays where the units cite it | filed — nothing yet |
 
@@ -79,7 +78,7 @@ None recorded.
 
 | Unit | Title | Class | Progress | Owner | Serves |
 |---|---|---|---|---|---|
-| `KNU-EWTW-WVP-001-01` | High and low wings in the class and in published trades | `ANALYSIS_PACKAGE` | `NOT_STARTED` | `STK_SE` | [`KNOT-EWTW-MLG-001`](../../053_Fuselage/KNOT-EWTW-MLG-001/README.md) |
+| `KNU-EWTW-WVP-001-01` | High and low wings in the class and in published trades | `ANALYSIS_PACKAGE` | `IN_PROGRESS` | `STK_SE` | [`KNOT-EWTW-MLG-001`](../../053_Fuselage/KNOT-EWTW-MLG-001/README.md) |
 | `KNU-EWTW-WVP-001-02` | Decision criteria and maturity thresholds | `REQUIREMENT_SET` | `NOT_STARTED` | `STK_SE` | none |
 
 ### `KNU-EWTW-WVP-001-01` — High and low wings in the class and in published trades
@@ -87,8 +86,8 @@ None recorded.
 - **What it does.** Which aircraft of the class carry the wing low and which high, what published trades between the two have found, and which requirements bear differently on each
 - **Exit.** High and low wings of the class and the published trades between them, each statement with its source and with whether it was measured or calculated
 - **Outputs.** `EBS` to be created
-- **Evidence.** None on record.
-- **Dates.** created 2026-12-11 · not started · no end date; lifecycle phase `LC-A`
+- **Evidence.** `EBS` [`RESEARCH.md`](RESEARCH.md)
+- **Dates.** created 2026-12-11 · started 2026-12-13 · no end date; lifecycle phase `LC-A`
 - **Research brief.**
   1. Which aircraft of 70 to 130 seats carry the wing low and which high, and which reasons do their manufacturers, design studies and investigation reports give: cabin and hold volume, clearance of propellers and engines from the ground, loading and servicing at the stand, field performance, noise?
   2. What do published trade studies of regional aircraft, hybrid-electric and distributed-propulsion concepts included, find when they compare a high wing with a low wing: structure mass of the wing and of the fuselage, drag of the junction and of its fairings, length and mounting of the main gear, and the fuel or energy of the mission? Which results were measured, and which calculated?

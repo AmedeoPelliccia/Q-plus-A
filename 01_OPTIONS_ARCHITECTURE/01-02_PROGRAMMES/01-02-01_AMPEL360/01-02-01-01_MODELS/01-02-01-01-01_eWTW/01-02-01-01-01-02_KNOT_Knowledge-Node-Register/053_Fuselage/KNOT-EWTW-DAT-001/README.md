@@ -31,10 +31,11 @@ The only 3D model of record, EWTW-533001-000, sets its own frame: millimetres, X
 
 ## Where the decision stands, as the record shows it
 
-- **Scoring, rule 5 of CM-004.** The options may not be scored. Criteria: none declared. Maturity thresholds: none declared.
+- **Scoring, rule 5 of CM-004.** The options may not be scored. Criteria: 7 declared, 7 still `PROPOSED`. Maturity thresholds: none declared.
+- 7 criteria are `PROPOSED`: `M1` · `M2` · `M3` · `M4` · `M5` · `M6` · `M7`. To approve a criterion is an act of the authority.
 - 3 options are `open`: A · B · C.
 
-The questions that the research records put to the authority are not fields of the record: `DECISIONS.md` is not yet written.
+The questions that the research records put to the authority are not fields of the record: [`DECISIONS.md`](DECISIONS.md) holds them.
 
 ### Units awaiting a start
 
@@ -44,7 +45,6 @@ At the actual start, set `progress` to `IN_PROGRESS`, set `start_date`, and supp
 
 | KNU | Work | Condition on record | Owner |
 |---|---|---|---|
-| `KNU-EWTW-DAT-001-01` | Launch research for uncovered questions — How do transport-aircraft programmes define the fuselage reference frame — station, buttock-line and waterline datums — and where is its origin usually placed? Cite public sources. | — | `STK_SE` |
 | `KNU-EWTW-DAT-001-02` | Start work when inputs are ready — Envelope of record for the aft fuselage | — | `STK_SE` |
 | `KNU-EWTW-DAT-001-03` | Start work when inputs are ready — Assembly check across stations | — | `STK_SE` |
 
@@ -52,10 +52,10 @@ At the actual start, set `progress` to `IN_PROGRESS`, set `start_date`, and supp
 
 | Page | What it holds | How it is kept |
 |---|---|---|
-| `RESEARCH.md` | The research accepted for this KNOT, one dated section for each round | written — not yet written |
-| `DECISIONS.md` | The acts of the authority that are not rulings, the determinations of an agent and the questions open for the authority | written — not yet written |
+| [`RESEARCH.md`](RESEARCH.md) | The research accepted for this KNOT, one dated section for each round | written |
+| [`DECISIONS.md`](DECISIONS.md) | The acts of the authority that are not rulings, the determinations of an agent and the questions open for the authority | written |
 | [`SBS-EFFECTS.md`](SBS-EFFECTS.md) | The footprints, gates, authorised effects and embodiment that the record declares | generated, like this page |
-| `evidence/` | The evidence that this KNOT produces from the opening of its dossier; what was filed before stays where the units cite it | filed — nothing yet |
+| [`evidence/`](evidence/) | The evidence that this KNOT produces from the opening of its dossier; what was filed before stays where the units cite it | filed |
 
 ## Options
 
@@ -67,7 +67,17 @@ At the actual start, set `progress` to `IN_PROGRESS`, set `start_date`, and supp
 
 ## Criteria
 
-None declared.
+7 criteria: 0 `APPROVED`, 7 `PROPOSED`.
+
+| Criterion | Class | State | Order | Text | Source |
+|---|---|---|---|---|---|
+| `M1` | mandatory | `PROPOSED` | — | Every 3D model of record declares the frame it is built in — unit, physical direction of each axis, origin — and that frame is right-handed | RESEARCH.md of this dossier, section 1, statements 1 and 2 |
+| `M2` | mandatory | `PROPOSED` | — | A frame, a placement or an envelope value shared by two models is stated in one controlled record that has an identifier and a revision, with its owner and its status; a model names the record and the revision that it reads or is checked against, and does not restate a shared value as a value of its own | Context and obligation source of this KNOT; RESEARCH.md of this dossier, section 1, statements 10 and 14 |
+| `M3` | mandatory | `PROPOSED` | — | The frame of each station model is related to the fuselage frame by a rotation and a translation recorded with their numbers; the matrix of the rotation is orthogonal and its determinant is +1 within a stated tolerance; the unit of length of each frame is stated, and a change of unit is a declared factor, apart from the placement; a value that is not on record is named, and is not assumed | RESEARCH.md of this dossier, section 1, statements 1, 2 and 12 |
+| `M4` | mandatory | `PROPOSED` | — | Before a second station model is assembled, a test compares in the fuselage frame at least four control points that do not lie in one plane and that span the model; each is named by what it is on the aircraft, and its expected coordinates are written apart from the placement under test; the test also checks the handedness and the unit of each frame and the side and the height of each labelled feature, and its report is kept; a point carried there and back is not such a test | Field due of this KNOT; KNU-EWTW-DAT-001-03; RESEARCH.md of this dossier, section 1, statement 12 |
+| `M5` | mandatory | `PROPOSED` | — | Each plane shared by two station models is defined once, in an interface record that has an identifier and a revision, by its position, its normal, the centre and the profile of the envelope section, the origin and the sense of the angle about the axis, the features that are not symmetric and the tolerance of the comparison; both models are checked against that record in the fuselage frame | Context of this KNOT; RESEARCH.md of this dossier, section 1, statements 8 and 12 |
+| `M6` | mandatory | `PROPOSED` | — | LH and RH, and the origin and the sense of an angle about the fuselage axis, are defined once, by physical direction, for every model; where a sense is given as clockwise or counter-clockwise, the direction of view is stated with it | AMPEL360-PBS-PN-CM-001 Issue 2, section 4.1; RESEARCH.md of this dossier, section 1, statements 3 and 6 |
+| `M7` | mandatory | `PROPOSED` | — | Each shared value carries its source, its owner and its status, concept assumption or ratified, and names what supersedes it and on what condition. A shared offset also names the surface it is taken from and the direction in which it is measured. A value that gives a body of record its place or its shape is not marked as preview only; a preview body may use an approximation that its record states | 3D model request EWTW-533001-000 revision B, sections 1 and 7; RESEARCH.md of this dossier, section 1, statements 14 and 15 |
 
 ## Maturity required
 
@@ -81,7 +91,7 @@ None recorded.
 
 | Unit | Title | Class | Progress | Owner | Serves |
 |---|---|---|---|---|---|
-| `KNU-EWTW-DAT-001-01` | Datum and master-geometry practice | `ANALYSIS_PACKAGE` | `NOT_STARTED` | `STK_SE` | none |
+| `KNU-EWTW-DAT-001-01` | Datum and master-geometry practice | `ANALYSIS_PACKAGE` | `IN_PROGRESS` | `STK_SE` | none |
 | `KNU-EWTW-DAT-001-02` | Envelope of record for the aft fuselage | `CONTROLLED_ARTEFACT` | `NOT_STARTED` | `STK_SE` | none |
 | `KNU-EWTW-DAT-001-03` | Assembly check across stations | `VERIFICATION_OBJECT` | `NOT_STARTED` | `STK_SE` | none |
 
@@ -90,8 +100,8 @@ None recorded.
 - **What it does.** How structural models of several parts share a frame and an envelope, and what each option costs at concept maturity
 - **Exit.** Criteria declared in this record before the options are compared; ruling proposal with rationale
 - **Outputs.** `EBS` to be created
-- **Evidence.** None on record.
-- **Dates.** created 2026-11-13 · not started · no end date; lifecycle phase `LC-A`
+- **Evidence.** `EBS` [`RESEARCH.md`](RESEARCH.md)
+- **Dates.** created 2026-11-13 · started 2026-12-13 · no end date; lifecycle phase `LC-A`
 - **Research brief.**
   1. How do transport-aircraft programmes define the fuselage reference frame — station, buttock-line and waterline datums — and where is its origin usually placed? Cite public sources.
   2. What is a master geometry, or skeleton model, in top-down CAD design? What does it hold, and how do part models refer to it?
