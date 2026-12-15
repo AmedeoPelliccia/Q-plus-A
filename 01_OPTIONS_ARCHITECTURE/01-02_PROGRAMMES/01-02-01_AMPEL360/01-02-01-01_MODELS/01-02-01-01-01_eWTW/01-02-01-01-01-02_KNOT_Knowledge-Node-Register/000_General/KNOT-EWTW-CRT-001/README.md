@@ -114,6 +114,7 @@ None recorded.
 ## Assumptions
 
 1. CS-25 and the air operations rules of Regulation (EU) No 965/2012 are read as the basis; the certification basis of the eWTW and its amendment are not recorded — `model` AMPEL360-REL-CM-005 section 4, certification-basis
+2. working assumption of the first comparative study, taken by decision of the authority of 2026-12-15 and not as a choice among the options: CS-25 at Amendment 28 is read as the index of the requirements of the study, with the special condition SC E-19 on electric and hybrid propulsion and the air operations rules of Regulation (EU) No 965/2012 each read for what it covers; no basis is declared by this, and how a turbogenerator is classified, in which envelope it is restarted in flight and which requirements follow are questions of the study, not its premises. It falls when the basis is declared (KNOT-EWTW-CRT-001), and is taken again if KNOT-EWTW-GEN-001, KNOT-EWTW-SRC-001, KNOT-EWTW-ESS-001 or KNOT-EWTW-STO-001 changes the engine, its ignition or its starting — `model` README §5
 
 ## Couplings
 

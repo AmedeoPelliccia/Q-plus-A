@@ -93,7 +93,7 @@ None recorded.
 
 ## Assumptions
 
-None recorded.
+1. working assumption of the first comparative study, taken by decision of the authority of 2026-12-15 and not as a choice among the options: the lugs on the fuselage side are carried at station 053-200-010 and their counterparts on the wing in chapter 057, with one definition of the interface between them; this places masses and space for the study and rules no ownership. It falls when KNOT-EWTW-LUG-001 is ruled, and is taken again if KNOT-EWTW-WVP-001, KNOT-EWTW-WNG-001 or KNOT-EWTW-MLG-001 moves the load path or the place of the attachment — `model` README §5
 
 ## Couplings
 

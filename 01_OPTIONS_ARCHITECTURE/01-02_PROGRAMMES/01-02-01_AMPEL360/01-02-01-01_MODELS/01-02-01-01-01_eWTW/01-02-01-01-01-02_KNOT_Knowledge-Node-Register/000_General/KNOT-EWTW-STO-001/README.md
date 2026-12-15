@@ -135,7 +135,7 @@ None recorded.
 
 ## Assumptions
 
-None recorded.
+1. working assumption of the first comparative study, taken by decision of the authority of 2026-12-15 and not as a choice among the options: the normal propulsion of the study takes no energy and no shaft power from storage (option C); what supplies the starting of a gas turbine, on the ground and in flight, is determined apart and is not read from this option: storage that buffers a start is a subject of option B, with its own mass and energy, and if an analysis asks for it options B and C are read again together with KNOT-EWTW-NRG-001 and KNOT-EWTW-SRC-001. It falls when KNOT-EWTW-STO-001 is ruled, and is taken again if KNOT-EWTW-GEN-001, KNOT-EWTW-SRC-001, KNOT-EWTW-ESS-001 or KNOT-EWTW-AUX-001 changes the starting, the transients or the loss of a source — `model` README §5
 
 ## Couplings
 

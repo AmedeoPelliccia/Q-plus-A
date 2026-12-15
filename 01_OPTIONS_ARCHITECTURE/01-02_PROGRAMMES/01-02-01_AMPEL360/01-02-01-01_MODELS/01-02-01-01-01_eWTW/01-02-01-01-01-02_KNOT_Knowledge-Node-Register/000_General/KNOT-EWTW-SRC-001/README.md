@@ -123,7 +123,7 @@ None declared.
 
 ## Assumptions
 
-None recorded.
+1. working assumption of the first comparative study, taken by decision of the authority of 2026-12-15 and not as a choice among the options: the sources of the study follow the assumption on storage of KNOT-EWTW-STO-001: turbogenerators alone (option B), four of them on two branches of two; the three that remain after the loss of one share a demand only where the study shows a transfer between the branches, and the loss of one unit and the loss of every normal source are two cases, kept apart; the deferral of this KNOT stands. It falls when KNOT-EWTW-SRC-001 or KNOT-EWTW-STO-001 is ruled, and is taken again if KNOT-EWTW-GEN-001, KNOT-EWTW-ESS-001, KNOT-EWTW-AUX-001, KNOT-EWTW-PRP-001 or KNOT-EWTW-ACT-001 changes the units, the essential loads or the consumers — `model` README §5
 
 ## Couplings
 

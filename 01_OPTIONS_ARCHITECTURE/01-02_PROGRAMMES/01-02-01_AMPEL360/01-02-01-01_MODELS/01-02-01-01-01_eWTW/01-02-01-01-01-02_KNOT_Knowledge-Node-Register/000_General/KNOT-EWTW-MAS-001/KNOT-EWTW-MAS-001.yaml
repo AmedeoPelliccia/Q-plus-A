@@ -53,6 +53,10 @@ knot:
     ref:
       view: EBS
       ref: 000_General/evidence/KNOT-EWTW-MAS-001_structural-mass-and-additive_2026-11-18.md
+  - text: 'working assumption of the first comparative study, taken by decision of the authority of 2026-12-15 and not as a choice among the options: the masses of the study are those of the screening of the configurations, CFG-EWTW-AER-001, as it stands: wing and fuselage by its handbook method, the propulsion system as one multiple of a conventional one, 2.27 or 1.45 by technology set, with no figure of its own for a pod, a pylon, a harness or the attachments of a brace, and systems, furnishings and operating items starting from those of the reference type; every group is then multiplied by the empty-mass factor of the technology set, 1.00 for T0, 0.91 for T1 and 0.97 for T2; a mass that the study estimates for an installed unit replaces its share of that multiple, is counted once, and says whether that factor is already in it, so that it is not reduced twice. It falls when an empty mass of the eWTW by group replaces it (KNOT-EWTW-MAS-001), and is taken again if KNOT-EWTW-GEN-001, KNOT-EWTW-PRP-001, KNOT-EWTW-SRC-001, KNOT-EWTW-FUS-001, KNOT-EWTW-WNG-001 or KNOT-EWTW-MLG-001 changes a group'
+    ref:
+      view: model
+      ref: README §5
   couplings:
   - knot: KNOT-EWTW-AER-001
     note: 'the same dimensions give the drag and the mass, and the screening uses both'

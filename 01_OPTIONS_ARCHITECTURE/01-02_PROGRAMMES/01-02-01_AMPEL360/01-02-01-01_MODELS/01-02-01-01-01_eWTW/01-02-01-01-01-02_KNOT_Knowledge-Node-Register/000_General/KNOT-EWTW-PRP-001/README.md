@@ -138,6 +138,7 @@ None recorded.
 
 1. in a first screening the electrical chain costs about ten points of margin of the carbon dioxide metric against a mechanical drive on the same airframe, and no gain is credited to propulsors along the span; what they give back is still to be shown in figures — `EBS` [`CFG-EWTW-AER-001/README.md`](../evidence/CFG-EWTW-AER-001/README.md)
 2. the PBS skeleton holds a group for the thermal machine since 2026-11-14, with the turbogenerator chapter alone, beside the electric group — `PBS` eWTW-PBS-060
+3. working assumption of the first comparative study, taken by decision of the authority of 2026-12-15 and not as a choice among the options: eight electric propellers are drawn, four on each side of the wing (options B and D1), as a case of packaging and not as a sized number: the mission screening rates a motor at 750 kW and counts more than eight, so eight propellers imply a larger motor or more than one motor on a shaft, and the study states which; motors, shafts, turbogenerators and pods are counted apart, and which housings, pylons and cooling are shared is stated for each. It falls when KNOT-EWTW-PRP-001 is ruled, and is taken again if KNOT-EWTW-GEN-001, KNOT-EWTW-SRC-001, KNOT-EWTW-WNG-001, KNOT-EWTW-AER-001, KNOT-EWTW-MAS-001 or KNOT-EWTW-WVP-001 moves the number, the wing that carries them, the clearance from the ground or the drag — `model` README §5
 
 ## Couplings
 

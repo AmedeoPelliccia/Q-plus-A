@@ -372,6 +372,10 @@ knot:
     ref:
       view: EBS
       ref: 000_General/evidence/KNOT-EWTW-ACT-001_actuation-and-utility-power_2026-11-28.md
+  - text: 'working assumption of the first comparative study, taken by decision of the authority of 2026-12-15 and not as a choice among the options: one technology is tried for each function, so that the budgets by phase and the routing can be drawn: a branch of the central hydraulic systems, which electric motor pumps pressurise, for the primary flight controls, the spoilers, the high-lift devices, the landing gear and the steering (FC-H, SP-H, HL-H, LG-H, ST-H), and electromechanical actuators for the trim, the braking and the doors (TR-E, BR-E, DR-E); load L10 and event E04 of the essential-loads analysis stay assumptions until design values replace them. It falls for a function when KNOT-EWTW-ACT-001 is ruled for it, and is taken again if KNOT-EWTW-MLG-001, KNOT-EWTW-ESS-001, KNOT-EWTW-SRC-001, KNOT-EWTW-GEN-001 or KNOT-EWTW-PRP-001 changes a function or its supply'
+    ref:
+      view: model
+      ref: README §5
   couplings:
   - knot: KNOT-EWTW-ESS-001
     note: load L10 and event E04 of the essential-loads analysis are assumptions on this choice; it replaces them with design values and says which actuators stay powered

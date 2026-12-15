@@ -85,6 +85,10 @@ knot:
     ref:
       view: model
       ref: README §5
+  - text: 'working assumption of the first comparative study, taken by decision of the authority of 2026-12-15 and not as a choice among the options: the paired study starts from the gear carried by the wing (option A), with the leg in chapter 032, and records for each of the four pairings of KNU-EWTW-MLG-001-04 three things apart: where the trunnions are carried, how the leg retracts and where the wheels are stowed; no support is taken, and the depth pass of 053-200 is not applied on this assumption. It falls when KNOT-EWTW-MLG-001 is ruled, and is taken again if KNOT-EWTW-WVP-001, KNOT-EWTW-WNG-001, KNOT-EWTW-FUS-001, KNOT-EWTW-KEL-001, KNOT-EWTW-FUL-001, KNOT-EWTW-PRP-001 or KNOT-EWTW-ACT-001 moves the planform, the clearances, the wheelwell or the actuation'
+    ref:
+      view: model
+      ref: README §5
   couplings:
   - knot: KNOT-EWTW-WNG-001
     note: under option A the wing carries the trunnions; its planform is open there, and its vertical position is the question of KNOT-EWTW-WVP-001

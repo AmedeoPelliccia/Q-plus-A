@@ -121,6 +121,7 @@ None recorded.
 3. station 053-900-050 of the product tree records an auxiliary fuel tank deleted from the bay, with its footprint kept inert; the note predates ruling R2 — `PBS` eWTW-PBS-053-900-050
 4. the wing that would hold the fuel is not defined in any record; the mission screening keeps the airframe of its reference type — `EBS` [`KNOT-EWTW-FUL-001_fuel-location_2026-11-15.md`](../evidence/KNOT-EWTW-FUL-001_fuel-location_2026-11-15.md)
 5. about 6.8 t of fuel on the requirement mission at nominal values, from a first-order screening — `EBS` [`MSN-EWTW-NRG-001/README.md`](../evidence/MSN-EWTW-NRG-001/README.md)
+6. working assumption of the first comparative study, taken by decision of the authority of 2026-12-15 and not as a choice among the options: the study carries the fuel in the wing box only (option A) and leaves the energy-carrier bay of station 053-900 without contents, its disposition open; whether the box of the planform of KNOT-EWTW-WNG-001 holds the fuel of the requirement mission across the balance envelope is checked for both heights of the wing, because a box above the cabin and a box under the floor do not place the fuel alike with respect to the cabin and to the ground. It falls when KNOT-EWTW-FUL-001 is ruled, and is taken again if KNOT-EWTW-STO-001 brings back a propulsion battery, or if KNOT-EWTW-WNG-001, KNOT-EWTW-WVP-001, KNOT-EWTW-MLG-001, KNOT-EWTW-GEN-001 or KNOT-EWTW-NRG-001 moves the volume of the box or the fuel to carry — `model` README §5
 
 ## Couplings
 

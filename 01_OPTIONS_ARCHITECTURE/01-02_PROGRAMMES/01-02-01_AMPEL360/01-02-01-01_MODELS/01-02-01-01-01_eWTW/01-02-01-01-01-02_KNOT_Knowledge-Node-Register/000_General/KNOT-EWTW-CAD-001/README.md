@@ -116,7 +116,7 @@ None recorded.
 
 ## Assumptions
 
-None recorded.
+1. working assumption of the first comparative study, taken by decision of the authority of 2026-12-15 and not as a choice among the options: one generator script for each parametric station is the source of the models of the study (option A), under version control, with the STEP file for exchange, FreeCAD to open, assemble and check it, and a GLB file to preview it; the round trip of EWTW-533001-000 through FreeCAD, KNU-EWTW-CAD-001-02, and the checks of side, of units and of part identity come before a second station is written, and a failure there suspends this assumption. It falls when KNOT-EWTW-CAD-001 is ruled, and is taken again if KNOT-EWTW-DAT-001 changes the frame — `model` README §5
 
 ## Couplings
 

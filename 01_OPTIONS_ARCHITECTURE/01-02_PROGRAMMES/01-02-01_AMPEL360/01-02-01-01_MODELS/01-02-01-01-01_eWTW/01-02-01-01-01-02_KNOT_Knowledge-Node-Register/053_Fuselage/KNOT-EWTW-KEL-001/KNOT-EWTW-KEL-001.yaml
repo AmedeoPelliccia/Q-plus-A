@@ -40,7 +40,11 @@ knot:
     pbs_footprint: []
   criteria: []
   maturity_required: []
-  assumptions: []
+  assumptions:
+  - text: 'working assumption of the first comparative study, taken by decision of the authority of 2026-12-15 and not as a choice among the options: the keel beam stays at station 053-600-090, and its binding to an existing node of the taxonomy is tried first (option B), before an extension of 053-600 is asked; the study traces the load path around the wheelwell in the four pairings of KNU-EWTW-MLG-001-04, two of which have a wing box under the floor and two of which have none. It falls when KNOT-EWTW-KEL-001 is ruled, and is taken again if KNOT-EWTW-MLG-001, KNOT-EWTW-WVP-001 or KNOT-EWTW-FUS-001 moves the wheelwell, the wing box or the section'
+    ref:
+      view: model
+      ref: README §5
   couplings: []
   rulings: []
   reopen_if: []

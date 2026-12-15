@@ -63,6 +63,10 @@ knot:
     ref:
       view: EBS
       ref: 000_General/evidence/CRP-EWTW-CRZ-001/README.md
+  - text: 'working assumption of the first comparative study, taken by decision of the authority of 2026-12-15 and not as a choice among the options: the polar of the study is the polar of first order of the screening of the configurations, CFG-EWTW-AER-001, as it stands; it does not see the height of the wing, the support of the gear or the interference of a brace, and it carries the pods as one allowance for nacelles, 6 % of the other wetted areas, which does not respond to their number or their place; so it cannot separate the four pairings of wing height and gear support, and the study says so wherever it compares them. It falls when a polar of the eWTW replaces it (KNOT-EWTW-AER-001), and is taken again if KNOT-EWTW-FUS-001, KNOT-EWTW-WNG-001, KNOT-EWTW-WVP-001, KNOT-EWTW-MLG-001, KNOT-EWTW-GEN-001 or KNOT-EWTW-PRP-001 changes a wetted area'
+    ref:
+      view: model
+      ref: README §5
   couplings:
   - knot: KNOT-EWTW-MAS-001
     note: 'the same dimensions give the drag and the mass, and the screening uses both'

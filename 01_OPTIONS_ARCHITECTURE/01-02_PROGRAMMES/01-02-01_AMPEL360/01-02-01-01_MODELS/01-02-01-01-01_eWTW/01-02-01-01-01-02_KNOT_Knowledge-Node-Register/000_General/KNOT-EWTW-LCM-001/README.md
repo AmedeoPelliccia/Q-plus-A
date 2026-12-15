@@ -99,7 +99,7 @@ None recorded.
 
 ## Assumptions
 
-None recorded.
+1. working assumption of the first comparative study, taken by decision of the authority of 2026-12-15 and not as a choice among the options: the stages are written LC-A to LC-N, as the lifecycle registry writes them at version 0.7.1, revision I, a draft (option A); no identifier and no baseline of record is renamed for the study. It falls when KNOT-EWTW-LCM-001 is ruled, or when the registry is released with another notation — `model` README §5
 
 ## Couplings
 

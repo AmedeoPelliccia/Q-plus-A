@@ -112,6 +112,7 @@ None recorded.
 5. the cabin is four abreast with one aisle, by ruling R1 of KNOT-EWTW-FUS-001; the cabin width and the cross-section are open — `EBS` [`KNOT-EWTW-FUS-001_ruling-R1_2026-12-06.md`](../evidence/KNOT-EWTW-FUS-001_ruling-R1_2026-12-06.md)
 6. whether the propulsors are distributed along the span, and whether the turbogenerators are carried on the wing or in the rear fuselage, are open — `model` README §5
 7. where the fuel is carried is open: in the wing box, in the energy-carrier bay of the fuselage, or in both — `model` README §5
+8. working assumption of the first comparative study, taken by decision of the authority of 2026-12-15 and not as a choice among the options: the study draws the four pairings of wing height and gear support of KNU-EWTW-MLG-001-04 on one planform, the cantilever of KNOT-EWTW-WNG-001, and compares them in KNU-EWTW-MLG-001-05; the low wing with the gear on the wing is drawn first, because the subjects of chapter 053 come from a family of that arrangement, and the order of drawing gives it no standing; neither height is taken, and the pack bay, the wing-to-fuselage fairing, the wheelwell and the keel beam are drawn for each pairing. It falls when KNOT-EWTW-WVP-001 is ruled, and is taken again if KNOT-EWTW-MLG-001, KNOT-EWTW-WNG-001, KNOT-EWTW-FUS-001, KNOT-EWTW-FUL-001, KNOT-EWTW-KEL-001, KNOT-EWTW-PRP-001, KNOT-EWTW-GEN-001 or KNOT-EWTW-ECS-001 moves a pairing — `model` README §5
 
 ## Couplings
 

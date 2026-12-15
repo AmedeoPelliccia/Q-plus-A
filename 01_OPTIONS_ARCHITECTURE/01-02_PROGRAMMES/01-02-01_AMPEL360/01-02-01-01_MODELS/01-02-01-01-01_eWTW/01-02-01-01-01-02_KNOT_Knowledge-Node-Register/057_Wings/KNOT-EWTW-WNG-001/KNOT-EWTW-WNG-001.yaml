@@ -73,10 +73,14 @@ knot:
     ref:
       view: EBS
       ref: 000_General/evidence/MSN-EWTW-NRG-001/README.md
-  - text: 'working reference of ruling R2 of KNOT-EWTW-CRZ-001, of 2026-11-24, taken as an assumption: about 40 m of span in flight, which is code letter D with fixed tips; the brace, folding tips, the aspect ratio and the area stay open'
+  - text: 'working reference of ruling R2 of KNOT-EWTW-CRZ-001, of 2026-11-24, taken as an assumption: about 40 m of span in flight, which is code letter D with fixed tips; the brace, folding tips, the aspect ratio and the area stay open. Note of 2026-12-15, on the first comparative study: that study takes aspect ratio 17, 94.1 m² of area and a cantilever as a working assumption of this record; as decisions the brace, folding tips, the aspect ratio and the area stay open'
     ref:
       view: EBS
       ref: 000_General/evidence/KNOT-EWTW-CRZ-001_ruling-R2_2026-11-24.md
+  - text: 'working assumption of the first comparative study, taken by decision of the authority of 2026-12-15 and not as a choice among the options: the wing of the study has 40 m of span in flight at aspect ratio 17, which is 94.1 m² of area, the same for the four pairings of wing height and gear support; it is drawn as a cantilever with fixed tips, as the control of the comparison and not as a choice: option C, the one option beyond the span of the stands of the class, is worded with folding tips or a brace, and the study assesses each of them apart; the wing formula of the screening has no term for stiffness or flutter, so neither a braced wing nor a cantilever is shown to be buildable at its mass. It falls when KNOT-EWTW-WNG-001 is ruled, and is taken again if KNOT-EWTW-WVP-001, KNOT-EWTW-MLG-001, KNOT-EWTW-FUL-001, KNOT-EWTW-PRP-001, KNOT-EWTW-FUS-001, KNOT-EWTW-CRZ-001, KNOT-EWTW-AER-001 or KNOT-EWTW-MAS-001 moves the loads, the fuel volume, the section or the cruise point it rests on'
+    ref:
+      view: model
+      ref: README §5
   couplings:
   - knot: KNOT-EWTW-CRZ-001
     note: 'the wing loading follows the cruise point, and the lift-to-drag ratio at a cruise point follows the wing; the two are sized together'

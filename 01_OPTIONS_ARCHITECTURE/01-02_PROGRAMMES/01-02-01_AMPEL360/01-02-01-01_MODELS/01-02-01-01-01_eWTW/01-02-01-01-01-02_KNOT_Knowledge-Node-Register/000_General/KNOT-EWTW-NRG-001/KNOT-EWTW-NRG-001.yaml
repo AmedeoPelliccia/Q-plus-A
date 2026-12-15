@@ -230,6 +230,10 @@ knot:
     ref:
       view: baseline
       ref: BL-053-300-010-A2
+  - text: 'working assumption of the first comparative study, taken by decision of the authority of 2026-12-15 and not as a choice among the options: the study follows the assumption on storage of KNOT-EWTW-STO-001: conventional fuel for a thermal machine, without propulsive batteries (option B), on the three missions of the mission screening, MSN-EWTW-NRG-001, as they stand; the option is read from that assumption and not chosen here, and the deferral of this KNOT stands. It falls when KNOT-EWTW-NRG-001 or KNOT-EWTW-STO-001 is ruled, and is taken again if KNOT-EWTW-MAS-001, KNOT-EWTW-AER-001 or KNOT-EWTW-GEN-001 moves the fuel of a mission'
+    ref:
+      view: model
+      ref: README §5
   couplings:
   - knot: KNOT-MRTT-CMA-001
     note: targets commonality with the eWTW family under an LH₂ baseline — a premise the eWTW no longer offers
