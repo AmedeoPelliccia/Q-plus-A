@@ -988,3 +988,17 @@ rows:
       RESEARCH.md of the dossier gives the commands and the results expected.
     citedBy:
       - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/053_Fuselage/KNOT-EWTW-DAT-001/RESEARCH.md
+
+  - class: analysis-or-test-record
+    subject: KNOT-EWTW-FUS-001
+    path: ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/053_Fuselage/KNOT-EWTW-FUS-001/evidence/REF-EWTW-FUS-001/README.md
+    status: on-disk
+    note: >
+      Study cases at four abreast at the cruise point of ruling R2, 0.1.0: three sections,
+      two wing supports and two technology sets evaluated through the screening of the
+      configurations, on changed copies of its inputs. Input in reference-cases.yaml beside
+      it; written and checked by tools/reference_cases.py. It sizes nothing beyond the
+      screening, chooses no case and states no conformity.
+    citedBy:
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/053_Fuselage/KNOT-EWTW-FUS-001/KNOT-EWTW-FUS-001.yaml
+      - ../01-02-01-01-01-02_KNOT_Knowledge-Node-Register/README.md
