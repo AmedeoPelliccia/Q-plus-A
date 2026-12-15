@@ -127,6 +127,10 @@ knot:
     ref:
       view: model
       ref: AMPEL360-KNOT-CM-004 rule 18
+  - text: 'working assumption of the first comparative study, taken by decision of the authority of 2026-12-15 and not as a choice among the options: the study carries no auxiliary power module (option A): the stand is served from the ground and the first start is supplied from the ground, and the tailcone provisions of stations 053-400-020 and 053-400-030 stay declared and empty; a start in flight from a unit that still runs and a restart after the loss of every turbogenerator are two cases, kept apart, and the second has no source on record: the envelope in which a core restarts by windmilling, and the power and the energy to crank it outside that envelope, are to be shown. It falls when KNOT-EWTW-AUX-001 is ruled, and is taken again if KNOT-EWTW-GEN-001, KNOT-EWTW-ESS-001, KNOT-EWTW-SRC-001 or KNOT-EWTW-STO-001 gives or needs a source for that restart, or if a stand without ground supply is to be served'
+    ref:
+      view: model
+      ref: README §5
   couplings:
   - knot: KNOT-EWTW-ESS-001
     note: option D of that KNOT and option C of this one are one element at 049, which that KNOT owns; a module carried for essential power also serves the stand under option A or C of this KNOT, and essential power is decided first

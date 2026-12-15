@@ -1,0 +1,39 @@
+# Generated 2026-12-15 - Claude Fable 5.2 - first issue, for KNOT-EWTW-FUS-001
+# Read by tools/reference_cases.py. Every case is a list of changes of the inputs of the screening of the configurations,
+# CFG-EWTW-AER-001, by dotted path; the screening itself is read and not changed. Filed in evidence/ of the dossier of the
+# KNOT, as rule 20 of AMPEL360-KNOT-CM-004 asks of evidence produced after the dossier was opened.
+analysis:
+  id: REF-EWTW-FUS-001
+  version: '0.1.0'
+  date: 2026-12-15
+  knot: KNOT-EWTW-FUS-001
+  # The figures of the first budget, from the register: their solver is run, and the screening is read as they read it.
+  first_budget: 000_General/evidence/FIG-EWTW-CRZ-001
+  # The seats abreast of the study, by ruling R1 of the KNOT. The section that the reference names must seat as many.
+  abreast: 4
+
+  # The cruise point and the wing of the working reference of ruling R2 of KNOT-EWTW-CRZ-001, with the seating of ruling
+  # R1 of KNOT-EWTW-FUS-001: section F4 is the one section of the screening that seats four abreast.
+  reference: {section: F4, wing: WC, point: P2, span_m: 40.0, aspect_ratio: 17, altitude_ft: 31000, speed_kt: 360}
+  technology: [T0, T1]
+
+  sections:
+  - key: S274
+    label: 'Cabin 2.74 m wide, the cabin of the reference type; outer height 1.113 times the outer width, as section `F4`'
+    set: []
+  - key: S300
+    label: 'Cabin 3.00 m wide; outer height 1.113 times the outer width, as section `F4`'
+    set: [{path: sections.F4.cabin_width_m, value: 3.0}]
+  - key: S300C
+    label: 'Cabin 3.00 m wide; circular outer section'
+    set: [{path: sections.F4.cabin_width_m, value: 3.0}, {path: sections.F4.height_ratio, value: 1.0}]
+
+  supports:
+  - key: BR
+    label: 'Braced wing, as the working reference is solved in `FIG-EWTW-CRZ-001`'
+    set: []
+  - key: CA
+    label: 'Cantilever wing: no relief of the wing mass from a brace, and no wetted area of a brace'
+    set: [{path: mass.braced_factor, value: 1.0}, {path: drag.brace_wetted_share, value: 0.0}]
+
+  control: {section: S274, support: CA}

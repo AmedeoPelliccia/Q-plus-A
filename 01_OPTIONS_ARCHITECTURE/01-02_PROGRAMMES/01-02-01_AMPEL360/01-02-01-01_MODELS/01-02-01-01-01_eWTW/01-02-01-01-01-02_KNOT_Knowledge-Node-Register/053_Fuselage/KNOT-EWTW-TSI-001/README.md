@@ -89,7 +89,7 @@ None recorded.
 
 ## Assumptions
 
-None recorded.
+1. working assumption of the first comparative study, taken by decision of the authority of 2026-12-15 and not as a choice among the options: a structural provision for the tail strike is placed at station 053-300-030, the sensing is kept apart from the indication, with chapter 031 considered for the indication, and no credit of protection is taken; this places an interface for the study and rules no owner. It falls when KNOT-EWTW-TSI-001 is ruled, and is taken again if KNOT-EWTW-MLG-001, KNOT-EWTW-FUS-001 or KNOT-EWTW-DAT-001 moves the geometry of the rotation or the rear fuselage — `model` README §5
 
 ## Couplings
 

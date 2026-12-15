@@ -93,7 +93,7 @@ None recorded.
 
 ## Assumptions
 
-None recorded.
+1. working assumption of the first comparative study, taken by decision of the authority of 2026-12-15 and not as a choice among the options: the root fairing of the dorsal fin is carried once, at station 053-400-040 on the fuselage (option A), with its mating surface shared with chapter 055; the product tree titles that station Rudder Root Aft Fairing, and no record says that the two names are one item; this places a mass and a surface for the study and rules no ownership. It falls when KNOT-EWTW-DFN-001 is ruled, and is taken again if KNOT-EWTW-FUS-001 or KNOT-EWTW-DAT-001 moves the rear fuselage or its frame — `model` README §5
 
 ## Couplings
 

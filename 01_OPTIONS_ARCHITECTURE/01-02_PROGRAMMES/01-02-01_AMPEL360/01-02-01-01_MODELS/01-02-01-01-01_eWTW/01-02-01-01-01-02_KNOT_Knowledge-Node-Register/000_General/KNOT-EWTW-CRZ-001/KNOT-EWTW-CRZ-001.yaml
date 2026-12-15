@@ -188,10 +188,14 @@ knot:
     ref:
       view: EBS
       ref: 000_General/evidence/KNOT-EWTW-CRZ-001_ruling-R2_2026-11-24.md
-  - text: 'the seating of the working reference of ruling R2, five abreast, is superseded by ruling R1 of KNOT-EWTW-FUS-001, of 2026-12-06, which fixes four abreast, two and two; no cabin width is taken in its place, and the figures computed on the reference are those of five abreast until they are computed again; its cruise point and its wing stand'
+  - text: 'the seating of the working reference of ruling R2, five abreast, is superseded by ruling R1 of KNOT-EWTW-FUS-001, of 2026-12-06, which fixes four abreast, two and two; no cabin width is taken in its place, and the figures computed on the reference are those of five abreast until they are computed again; its cruise point and its wing stand. Note of 2026-12-15, on the first comparative study: that study tries a cabin 3.00 m wide as a working assumption, recorded in KNOT-EWTW-FUS-001; it is no choice of a width, and the figures computed on the reference of five abreast stay as they are'
     ref:
       view: EBS
       ref: 000_General/evidence/KNOT-EWTW-FUS-001_ruling-R1_2026-12-06.md
+  - text: 'working assumption of the first comparative study, taken by decision of the authority of 2026-12-15 and not as a choice among the options: the study flies the cruise point of the working reference of ruling R2, 360 kt at 31,000 ft, and changes nothing in it or in criterion M5: the study gives central estimates of the margin, for both wing supports and with the fuel of the scoring mission beside each, and says of no case that it meets or misses the criterion; as ruling R2 has it, the margin is taken against the new-type level of 2017 at the same maximum take-off mass, the gap is recorded at the concept baseline, and at the release of the preliminary-design baseline the justified upper limit of the margin is at or below −26 %; the method that builds that limit is not ratified. It falls when KNOT-EWTW-CRZ-001 is ruled, and is taken again if KNOT-EWTW-GEN-001, KNOT-EWTW-AER-001, KNOT-EWTW-MAS-001, KNOT-EWTW-FUS-001 or KNOT-EWTW-WNG-001 moves the power, the drag, the mass or the dimensions it rests on'
+    ref:
+      view: model
+      ref: README §5
   couplings:
   - knot: KNOT-EWTW-WNG-001
     note: 'the wing loading follows the cruise point, and the lift-to-drag ratio at a cruise point follows the wing; the two are sized together'

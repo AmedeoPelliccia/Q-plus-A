@@ -50,7 +50,7 @@ knot:
     ref:
       view: EBS
       ref: 000_General/evidence/CFG-EWTW-AER-001/README.md
-  - text: 'the widths read at a manufacturer are 2.74 m for four seats abreast, 3.28 m for five and 3.63 m for six; two aisles start at seven abreast and are not found to pay below about 180 seats, so the wide tube at 100 seats is of five or six abreast with one aisle. Note of 2026-12-06, on ruling R1: the cabin is four abreast, two and two, so neither is taken; a cabin wider than 2.74 m for four abreast is a case that no record sizes'
+  - text: 'the widths read at a manufacturer are 2.74 m for four seats abreast, 3.28 m for five and 3.63 m for six; two aisles start at seven abreast and are not found to pay below about 180 seats, so the wide tube at 100 seats is of five or six abreast with one aisle. Note of 2026-12-06, on ruling R1: the cabin is four abreast, two and two, so neither is taken; a cabin wider than 2.74 m for four abreast is a case that no record sizes. Note of 2026-12-15, on REF-EWTW-FUS-001: that analysis runs a cabin 3.00 m wide for four abreast through the screening, with two outer shapes, as study cases; no record derives that width, and no section is added to the screening'
     ref:
       view: EBS
       ref: 000_General/evidence/KNOT-EWTW-FUS-001_wide-sections-and-hydrogen-tanks_2026-11-18.md
@@ -90,7 +90,7 @@ knot:
     ref:
       view: EBS
       ref: 000_General/evidence/MSN-EWTW-NRG-001/README.md
-  - text: 'working reference of ruling R2 of KNOT-EWTW-CRZ-001, of 2026-11-24, taken as an assumption: five abreast, two and three, in a cabin 3.28 m wide; the section is not chosen, and the measures proposed for its two purposes are not approved. Note of 2026-12-06, on ruling R1: the seating of this reference, two and three, is superseded by four abreast, two and two; no cabin width is taken in its place, and the figures computed on the reference are those of five abreast until they are computed again'
+  - text: 'working reference of ruling R2 of KNOT-EWTW-CRZ-001, of 2026-11-24, taken as an assumption: five abreast, two and three, in a cabin 3.28 m wide; the section is not chosen, and the measures proposed for its two purposes are not approved. Note of 2026-12-06, on ruling R1: the seating of this reference, two and three, is superseded by four abreast, two and two; no cabin width is taken in its place, and the figures computed on the reference are those of five abreast until they are computed again. Note of 2026-12-15, on the first comparative study: that study tries a cabin 3.00 m wide as a working assumption of this record; it is no choice of a width, and the figures computed on the reference of five abreast stay as they are'
     ref:
       view: EBS
       ref: 000_General/evidence/KNOT-EWTW-CRZ-001_ruling-R2_2026-11-24.md
@@ -98,6 +98,10 @@ knot:
     ref:
       view: EBS
       ref: 000_General/evidence/KNOT-EWTW-FUS-001_ruling-R1_2026-12-06.md
+  - text: 'working assumption of the first comparative study, taken by decision of the authority of 2026-12-15 and not as a choice among the options: a cabin 3.00 m wide is tried for the four seats abreast of ruling R1, beside the cabin of the reference type, 2.74 m wide, which stays as the comparison; the 3.00 m are an allocation and not a measured cabin: 500 mm for each of four seats, 520 mm of aisle, six armrests of 60 mm and 60 mm at each wall, with 25 rows at a pitch of 0.82 m; the drawing of the section states the height at which the 3.00 m are read, and the height at which the 2.74 m of the reference type are read is to be verified; the outer shape is not taken, and the study carries two, the ratio of height to width of the section of four abreast of the screening and a circle, compared on the room at the shoulders, on the floor and on the hold; no measure of comfort is approved by this, and no option is restated or written. It falls when KNOT-EWTW-FUS-001 is ruled on the width or the section, and is taken again if KNOT-EWTW-WVP-001, KNOT-EWTW-WNG-001, KNOT-EWTW-MAS-001, KNOT-EWTW-AER-001 or KNOT-EWTW-DAT-001 moves the wing box, the floor or the frame'
+    ref:
+      view: model
+      ref: README §5
   couplings:
   - knot: KNOT-EWTW-WNG-001
     note: 'a section that carries lift changes the wing the aircraft needs; the two are sized together'

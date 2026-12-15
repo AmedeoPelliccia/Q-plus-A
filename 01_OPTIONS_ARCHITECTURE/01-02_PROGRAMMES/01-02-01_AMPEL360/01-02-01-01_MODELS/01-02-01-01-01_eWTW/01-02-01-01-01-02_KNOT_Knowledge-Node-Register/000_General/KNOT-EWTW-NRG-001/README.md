@@ -269,6 +269,7 @@ A threshold is the level that a decision requires of an element. The level on re
 
 1. CS-25 and the air operations rules of Regulation (EU) No 965/2012 are read as the basis; the certification basis of the eWTW and its amendment are not recorded yet — `model` AMPEL360-REL-CM-005 section 4, certification-basis
 2. the carrier is not aft of the rear pressure bulkhead — `baseline` BL-053-300-010-A2
+3. working assumption of the first comparative study, taken by decision of the authority of 2026-12-15 and not as a choice among the options: the study follows the assumption on storage of KNOT-EWTW-STO-001: conventional fuel for a thermal machine, without propulsive batteries (option B), on the three missions of the mission screening, MSN-EWTW-NRG-001, as they stand; the option is read from that assumption and not chosen here, and the deferral of this KNOT stands. It falls when KNOT-EWTW-NRG-001 or KNOT-EWTW-STO-001 is ruled, and is taken again if KNOT-EWTW-MAS-001, KNOT-EWTW-AER-001 or KNOT-EWTW-GEN-001 moves the fuel of a mission — `model` README §5
 
 ## Couplings
 

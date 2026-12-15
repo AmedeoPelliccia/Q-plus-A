@@ -161,6 +161,10 @@ knot:
     ref:
       view: EBS
       ref: 000_General/evidence/KNOT-EWTW-ECS-001_cooling-cycle-of-the-packs_2026-11-28.md
+  - text: 'working assumption of the first comparative study, taken by decision of the authority of 2026-12-15 and not as a choice among the options: two electric air-cycle packs are studied (option A), with the 104 occupants and the fresh air per person that the assumptions of this record already take, and with the loss of one pack in flight as the design case; the flows, the volume of the packs and their load by phase are estimates of the study. It falls when KNOT-EWTW-ECS-001 is ruled, and is taken again if KNOT-EWTW-WVP-001 moves the pack bay, or if KNOT-EWTW-CRZ-001, KNOT-EWTW-AUX-001 or KNOT-EWTW-SRC-001 changes the altitude, the supply at the stand or the supply of the packs'
+    ref:
+      view: model
+      ref: README §5
   couplings:
   - knot: KNOT-EWTW-STO-001
     note: whether this system also cools a propulsion battery is an open input of the concept of operations, decided with the role of storage

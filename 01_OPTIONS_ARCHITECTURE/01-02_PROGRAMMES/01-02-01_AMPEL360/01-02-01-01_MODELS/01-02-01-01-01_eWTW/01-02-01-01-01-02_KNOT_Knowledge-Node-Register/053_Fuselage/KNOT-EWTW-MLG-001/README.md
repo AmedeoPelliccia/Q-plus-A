@@ -160,6 +160,7 @@ None recorded.
 1. the vertical position of the wing on the fuselage is open (KNOT-EWTW-WVP-001), and so is its planform (KNOT-EWTW-WNG-001); the model declares an unpressurised pack bay in a wing-to-fuselage fairing that it calls a belly fairing — `model` README §2
 2. where the fuel is carried is open — in the wing box, in the energy-carrier bay of the fuselage, or in both — and a propulsion battery is carried only if one is retained — `model` README §5
 3. CS-25 at Amendment 28 is read as the certification basis, and no record declares the basis — `model` README §5
+4. working assumption of the first comparative study, taken by decision of the authority of 2026-12-15 and not as a choice among the options: the paired study starts from the gear carried by the wing (option A), with the leg in chapter 032, and records for each of the four pairings of KNU-EWTW-MLG-001-04 three things apart: where the trunnions are carried, how the leg retracts and where the wheels are stowed; no support is taken, and the depth pass of 053-200 is not applied on this assumption. It falls when KNOT-EWTW-MLG-001 is ruled, and is taken again if KNOT-EWTW-WVP-001, KNOT-EWTW-WNG-001, KNOT-EWTW-FUS-001, KNOT-EWTW-KEL-001, KNOT-EWTW-FUL-001, KNOT-EWTW-PRP-001 or KNOT-EWTW-ACT-001 moves the planform, the clearances, the wheelwell or the actuation — `model` README §5
 
 ## Couplings
 

@@ -133,6 +133,7 @@ None recorded.
 ## Assumptions
 
 1. the rods are structure, and their rigging values are maintenance data — `PBS` eWTW-PBS-053-300-020
+2. working assumption of the first comparative study, taken by decision of the authority of 2026-12-15 and not as a choice among the options: the set of rods stays at station 053-300-020 as a claim of space and a mass not yet quantified; no load is credited to it in the study, its five options stay open, and the model EWTW-533002-000 is not requested on this assumption. It falls when KNOT-EWTW-ROD-001 is ruled, and is taken again if KNOT-EWTW-DAT-001 or KNOT-EWTW-FUS-001 moves the rear fuselage or its frame — `model` README §5
 
 ## Couplings
 

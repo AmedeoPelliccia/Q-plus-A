@@ -131,6 +131,7 @@ None recorded.
 ## Assumptions
 
 1. CS-25 with its acceptable means of compliance is read as the certification basis; the basis of the eWTW and its amendment are not recorded yet — `model` AMPEL360-REL-CM-005 section 4, certification-basis
+2. working assumption of the first comparative study, taken by decision of the authority of 2026-12-15 and not as a choice among the options: a dedicated essential battery is studied (option A) for the scenario of the essential-loads analysis, ELA-EWTW-ESS-001, as it stands; its event E05 covers the ignition of a gas turbine and not the cranking of its core, and no assistance to a start is credited to this battery until the interface with the core, the envelope of windmilling and of assisted starts, the number of attempts, the voltage, the peak power and the endurance left to the essential loads are on record. It falls when KNOT-EWTW-ESS-001 is ruled, and is taken again if KNOT-EWTW-GEN-001, KNOT-EWTW-SRC-001, KNOT-EWTW-STO-001, KNOT-EWTW-AUX-001, KNOT-EWTW-ACT-001 or KNOT-EWTW-ICE-001 changes a load or asks the battery for a start — `model` README §5
 
 ## Couplings
 

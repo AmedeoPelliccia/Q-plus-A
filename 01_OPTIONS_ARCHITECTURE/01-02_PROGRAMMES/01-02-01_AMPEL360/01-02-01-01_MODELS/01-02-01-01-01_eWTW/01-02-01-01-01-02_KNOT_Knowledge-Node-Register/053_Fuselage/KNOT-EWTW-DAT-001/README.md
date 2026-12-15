@@ -127,6 +127,7 @@ None recorded.
 ## Assumptions
 
 1. the join between the aft fuselage and the tailcone is a production join, and the frame of EWTW-533001-000 has its origin on that plane — `PBS` eWTW-PBS-053-300-010
+2. working assumption of the first comparative study, taken by decision of the authority of 2026-12-15 and not as a choice among the options: the study uses one right-handed frame for the aircraft and for every station of the fuselage, in millimetres, with X aft, Y to starboard and Z up (option B), and one shared record of the envelope values and of the interfaces between stations; whether the geometry and the names of the sides of the model of record agree with that frame is checked on a copy, and the model of record is not changed by the study. It falls when KNOT-EWTW-DAT-001 is ruled, and is taken again if KNOT-EWTW-CAD-001 or KNOT-EWTW-FUS-001 changes the model or the section — `model` README §5
 
 ## Couplings
 
