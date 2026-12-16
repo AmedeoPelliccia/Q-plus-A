@@ -1,7 +1,9 @@
+---
 # Generated 2026-11-06 - pbs_report.py (0.1.0)
 # Read-only report on the eWTW PBS on disk: station and part-node counts, station-record fields,
 # CSN derivation, part roles, catalog identity and short-code collisions. Facts and counts only.
 # Exit 0 whenever the report is produced; non-zero only for a usage error or a missing target.
+---
 import argparse, json, os, re, subprocess, sys
 from pathlib import Path, PurePath
 
